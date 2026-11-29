@@ -24,8 +24,8 @@ const ICON_SIZE = 56;
 const slideColors = (c: AppTheme): Record<OnboardingSlideId, string> => ({
   quickMatch: c.success,
   arbitrage: c.accentSecondary,
-  tournament: '#D4AF37',
-  tactical: '#E63946', // feature colour, fixed like the others
+  tournament: c.gold,
+  tactical: c.color,
   teams: c.warning,
 });
 

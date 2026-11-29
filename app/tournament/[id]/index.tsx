@@ -229,7 +229,7 @@ export default function TournamentScreen() {
               ))}
               {phases.some((ph) => ph.screen?.kind === 'levels') && (
                 <Pressable style={styles.phaseRow} onPress={() => router.push(`/tournament/${id}/levels`)} accessibilityRole="button">
-                  <View style={[styles.statusDot, { backgroundColor: '#D4AF37' }]} />
+                  <View style={[styles.statusDot, { backgroundColor: colors.gold }]} />
                   <Text style={styles.phaseRowLabel}>{t('tournament.levels.title')}</Text>
                   <ChevronRight size={16} color={colors.textMuted} />
                 </Pressable>

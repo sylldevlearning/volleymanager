@@ -15,7 +15,6 @@ import type { CourtMap } from '../../stores/scoringStore';
 import type { LiberoState, SubstitutionPair } from '../../models/substitution';
 import type { MatchConfig, MatchFormat } from '../../models/match';
 import type { MatchEvent } from '../../models/event';
-import { palette } from '../../theme/tokens';
 import { validateSubstitution, validateLiberoSubstitution } from '../../utils/substitutionRules';
 import {
   validateRegularSubstitution,
@@ -30,7 +29,6 @@ import { InfoTooltip } from '../ui/InfoTooltip';
 import { courtSize, substitutionsAllowed } from '../../features/match/formatProfile';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 
-const LIBERO_COLOR = palette.libero;
 
 interface SubstitutionSheetProps {
   visible: boolean;
@@ -287,8 +285,8 @@ export function SubstitutionSheet({
                 );
                 const isOut = playerOutId === playerId;
                 const isLib = libero?.liberoId === playerId;
-                const bgColor = isLib ? LIBERO_COLOR + '30' : teamColor + '20';
-                const borderColor = isOut ? colors.error : isLib ? LIBERO_COLOR : teamColor;
+                const bgColor = isLib ? colors.libero + '30' : teamColor + '20';
+                const borderColor = isOut ? colors.error : isLib ? colors.libero : teamColor;
                 return (
                   <Pressable
                     key={pos}
@@ -298,7 +296,7 @@ export function SubstitutionSheet({
                     accessibilityState={{ selected: isOut }}
                   >
                     <Text style={subStyles.slotPosLabel}>P{pos}</Text>
-                    <Text style={[subStyles.slotNum, { color: isLib ? LIBERO_COLOR : teamColor }]}>
+                    <Text style={[subStyles.slotNum, { color: isLib ? colors.libero : teamColor }]}>
                       {player.number}
                     </Text>
                     <Text style={subStyles.slotName} numberOfLines={1}>
@@ -380,11 +378,12 @@ export function SubstitutionSheet({
 function LiberoRow({
   player, isSelected, error, onPress,
 }: { player: Player; isSelected: boolean; error: string | null; onPress: () => void }) {
+  const colors = useAppTheme();
   const subStyles = useThemedStyles(makeSubStyles);
   return (
     <Pressable
       style={[subStyles.benchRow, isSelected && subStyles.benchRowSelected, !!error && subStyles.benchRowDisabled,
-        { borderColor: isSelected ? LIBERO_COLOR : 'transparent', backgroundColor: LIBERO_COLOR + '15' }]}
+        { borderColor: isSelected ? colors.libero : 'transparent', backgroundColor: colors.libero + '15' }]}
       onPress={error ? undefined : onPress}
       accessibilityRole="radio"
       accessibilityState={{ selected: isSelected }}
@@ -392,7 +391,7 @@ function LiberoRow({
       <View style={[subStyles.liberoTag]}>
         <Text style={subStyles.liberoTagText}>⚡ L</Text>
       </View>
-      <Text style={[subStyles.benchNum, { color: LIBERO_COLOR }]}>#{player.number}</Text>
+      <Text style={[subStyles.benchNum, { color: colors.libero }]}>#{player.number}</Text>
       <View style={subStyles.benchInfo}>
         <Text style={subStyles.benchName} numberOfLines={1}>
           {player.lastName ?? player.firstName ?? `#${player.number}`}
@@ -559,12 +558,12 @@ const makeSubStyles = (a: AppTheme) => StyleSheet.create({
   benchError: { fontSize: 12, lineHeight: 16, fontFamily: 'Inter_400Regular', color: a.error, flexShrink: 1 },
   benchErrorExceptional: { color: a.warning, fontFamily: 'Inter_600SemiBold' },
   liberoTag: {
-    backgroundColor: LIBERO_COLOR + '30',
+    backgroundColor: a.libero + '30',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
   },
-  liberoTagText: { fontSize: 11, fontFamily: 'Inter_700Bold', color: LIBERO_COLOR },
+  liberoTagText: { fontSize: 11, fontFamily: 'Inter_700Bold', color: a.libero },
   emptyBench: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted, textAlign: 'center', paddingVertical: 16 },
   confirmBtn: {
     marginHorizontal: 20,

@@ -21,6 +21,7 @@ import {
   type ExportContent,
   type ExportFormat,
 } from '../../../src/features/tournament/exportDoc';
+import { palette } from '../../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 
 /** Gives the shared file a readable name (mail attachment, Drive…). */
@@ -149,8 +150,8 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   hint: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 18 },
   warning: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.warning, lineHeight: 18 },
-  preview: { flex: 1, marginHorizontal: 16, borderRadius: 12, backgroundColor: '#FFFFFF' },
-  previewContent: { backgroundColor: '#FFFFFF' },
+  preview: { flex: 1, marginHorizontal: 16, borderRadius: 12, backgroundColor: palette.white },
+  previewContent: { backgroundColor: palette.white },
   footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   primary: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,

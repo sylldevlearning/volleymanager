@@ -18,7 +18,6 @@ import type { StatEventType, MatchEvent } from '../../../src/models/event';
 import type { PlayerStats } from '../../../src/models/stats';
 import { StatButton } from '../../../src/components/stats/StatButton';
 import { useResponsive } from '../../../src/hooks/useResponsive';
-import { palette } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 
@@ -199,8 +198,8 @@ export default function CoachScreen() {
         renderItem={({ item }) => {
           const isSelected = selectedPlayer?.id === item.id;
           const isLibero = item.position === 'libero';
-          const chipBorder = isLibero ? palette.libero : (isSelected ? colors.color : 'transparent');
-          const chipBg = isLibero ? palette.libero + '20' : (isSelected ? colors.muted : colors.backgroundSurface);
+          const chipBorder = isLibero ? colors.libero : (isSelected ? colors.color : 'transparent');
+          const chipBg = isLibero ? colors.libero + '20' : (isSelected ? colors.muted : colors.backgroundSurface);
           return (
             <Pressable
               style={[styles.playerChip, { borderColor: chipBorder, backgroundColor: chipBg }]}
@@ -209,7 +208,7 @@ export default function CoachScreen() {
               accessibilityState={{ selected: isSelected }}
               accessibilityLabel={`${item.firstName ?? ''} ${item.lastName ?? ''}`}
             >
-              <Text style={[styles.playerChipNum, { color: isLibero ? palette.libero : isSelected ? colors.color : colors.textMuted }]}>
+              <Text style={[styles.playerChipNum, { color: isLibero ? colors.libero : isSelected ? colors.color : colors.textMuted }]}>
                 {isLibero ? '⚡' : ''}#{item.number}
               </Text>
               <Text style={[styles.playerChipName, isSelected && styles.playerChipNameActive]} numberOfLines={1}>

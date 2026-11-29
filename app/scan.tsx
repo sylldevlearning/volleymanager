@@ -82,7 +82,7 @@ export default function ScanMatchQrScreen() {
                 disabled={starting}
                 accessibilityRole="button"
               >
-                {starting ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{t('scan.start')}</Text>}
+                {starting ? <ActivityIndicator color={colors.onFill} /> : <Text style={styles.primaryText}>{t('scan.start')}</Text>}
               </Pressable>
             )}
             <Pressable style={({ pressed }) => [styles.secondary, pressed && styles.pressed]} onPress={rescan} accessibilityRole="button">

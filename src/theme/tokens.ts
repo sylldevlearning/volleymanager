@@ -28,6 +28,12 @@ export const palette = {
   teamHome: '#1D4ED8',
   teamAway: '#E63946',
 
+  // Fixed neutrals: text on team / jersey colours, QR codes, exported paper
+  white: '#FFFFFF',
+  black: '#000000',
+  /** Dark text on bright fixed colours (tournament level headers) */
+  ink: '#0D1117',
+
   // Light mode
   lightBackground: '#FFFFFF',
   lightSurface: '#F6F8FA',
@@ -36,6 +42,12 @@ export const palette = {
   lightTextSecondary: '#656D76',
   lightBorder: '#D0D7DE',
 } as const;
+
+/** Jersey colours offered when creating a team (data: identical in both modes) */
+export const jerseyColors = [
+  '#1D4ED8', '#E63946', '#2EA043', '#F59E0B',
+  '#8B5CF6', '#EC4899', '#06B6D4', '#F97316',
+] as const;
 
 export const spacing = {
   0: 0,

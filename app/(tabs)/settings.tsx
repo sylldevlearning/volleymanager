@@ -17,6 +17,7 @@ import { isPrivacyOptionsRequired, openPrivacyOptions } from '../../src/features
 import type { Appearance } from '../../src/theme/colors';
 import { DriveBackupSection } from '../../src/components/settings/DriveBackupSection';
 import { isDriveAvailable } from '../../src/features/backup/googleAccount';
+import { palette } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 
 const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
@@ -122,7 +123,7 @@ export default function SettingsScreen() {
                 value={hapticsEnabled}
                 onValueChange={setHapticsEnabled}
                 trackColor={{ false: colors.backgroundHover, true: colors.secondaryFill }}
-                thumbColor="#fff"
+                thumbColor={palette.white}
               />
             }
           />

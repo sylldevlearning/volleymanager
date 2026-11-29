@@ -754,7 +754,7 @@ function AttributionStrip({
           renderItem={({ item }) => {
             const isSelected = item.id === selectedPlayerId;
             const isLibero = item.position === 'libero';
-            const activeChipColor = isLibero ? palette.libero : chipColor;
+            const activeChipColor = isLibero ? colors.libero : chipColor;
             return (
               <Pressable
                 style={[attrStyles.playerChip, isSelected && { borderColor: activeChipColor, backgroundColor: activeChipColor + '20' }]}
@@ -1064,7 +1064,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   setEndBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#2EA043',
+    backgroundColor: a.success,
     paddingHorizontal: 16,
     paddingVertical: 10,
     gap: 12,
@@ -1072,7 +1072,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   setEndBannerTitle: {
     fontSize: 14,
     fontFamily: 'Inter_700Bold',
-    color: '#fff',
+    color: a.onFill,
   },
   setEndBannerSubtitle: {
     fontSize: 11,
@@ -1089,7 +1089,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   setEndBannerBtnText: {
     fontSize: 13,
     fontFamily: 'Inter_600SemiBold',
-    color: '#fff',
+    color: a.onFill,
   },
   changeEndsOverlay: {
     flex: 1,

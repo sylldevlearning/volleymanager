@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getTournamentBundle, type TournamentBundle } from '../../../src/services/tournamentService';
 import { levelsSummary } from '../../../src/features/tournament/phases';
+import { palette } from '../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 
 /**
@@ -58,8 +59,8 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   hint: { fontSize: 16, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 24, textAlign: 'center', paddingVertical: 40 },
   card: { borderRadius: 16, borderWidth: 2, overflow: 'hidden', backgroundColor: a.backgroundSurface },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12 },
-  levelName: { fontSize: 24, fontFamily: 'Inter_900Black', color: '#0D1117' },
-  count: { fontSize: 14, fontFamily: 'Inter_700Bold', color: '#0D1117' },
+  levelName: { fontSize: 24, fontFamily: 'Inter_900Black', color: palette.ink },
+  count: { fontSize: 14, fontFamily: 'Inter_700Bold', color: palette.ink },
   row: {
     flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 10,
     borderTopWidth: 1, borderTopColor: a.backgroundElevated,

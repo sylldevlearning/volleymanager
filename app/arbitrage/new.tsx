@@ -22,6 +22,7 @@ import { FORMAT_PROFILES, applyPreset, defaultArbitrageConfig, isOfficial, prese
 import { validateAdHocTeam, validateAdHocRules, type AdHocTeamDraft } from '../../src/utils/adHocSetupValidation';
 import { createAdHocMatch } from '../../src/services/adHocMatchService';
 import type { AdHocTeamInput } from '../../src/services/adHocMatchService';
+import { palette } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 
 type Tab = 'home' | 'away' | 'rules';
@@ -548,7 +549,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   presetChipActive: { backgroundColor: a.secondaryFill, borderColor: a.secondaryFill },
   presetChipText: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  presetChipTextActive: { color: '#fff' },
+  presetChipTextActive: { color: a.onSecondaryFill },
   tabBar: {
     flexDirection: 'row',
     marginHorizontal: 16,
@@ -598,7 +599,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   numberCellText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   numberCellToggle: { borderStyle: 'dashed', borderColor: a.textMuted },
-  numberCellTextActive: { color: '#fff' },
+  numberCellTextActive: { color: palette.white }, // on the team colour
 
   emptyHint: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textMuted, paddingVertical: 8 },
   playerRow: {

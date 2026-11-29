@@ -166,7 +166,7 @@ export default function ScanResultScreen() {
             accessibilityRole="button"
           >
             {saving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={colors.onFill} />
               : <Text style={styles.primaryText}>{ready.alreadyPlayed ? t('scanResult.replace') : t('scanResult.validate')}</Text>}
           </Pressable>
         )}

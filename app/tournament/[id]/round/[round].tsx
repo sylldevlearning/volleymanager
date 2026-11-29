@@ -114,7 +114,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   poolTeam: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   link: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderRadius: 14,
-    backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: '#D4AF37',
+    backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.gold,
   },
   linkText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   pressed: { opacity: 0.85 },

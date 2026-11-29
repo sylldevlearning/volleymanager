@@ -11,12 +11,10 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createTeam } from '../../src/services/teamService';
+import { jerseyColors } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 
-const PRESET_COLORS = [
-  '#1D4ED8', '#E63946', '#2EA043', '#F59E0B',
-  '#8B5CF6', '#EC4899', '#06B6D4', '#F97316',
-];
+const PRESET_COLORS: readonly string[] = jerseyColors;
 
 export default function NewTeamScreen() {
   const colors = useAppTheme();

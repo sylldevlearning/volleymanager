@@ -9,7 +9,6 @@ import type { SubstitutionPair } from '../../models/substitution';
 import type { Player } from '../../models/player';
 import type { Team } from '../../models/team';
 import type { MatchSet } from '../../models/match';
-import { palette } from '../../theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 
 interface SubstitutionRecapSheetProps {
@@ -122,6 +121,7 @@ function TeamRecap({
   roster: Player[];
   t: (key: string, opts?: Record<string, unknown>) => string;
 }) {
+  const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
   if (pairs.length === 0) return null;
   const regular = pairs.filter((p) => !p.isLibero);
@@ -151,7 +151,7 @@ function TeamRecap({
             const isEntry = outPlayer?.position !== 'libero';
             return (
               <View key={pair.id} style={styles.row}>
-                <Text style={[styles.rowText, { color: palette.libero }]}>
+                <Text style={[styles.rowText, { color: colors.libero }]}>
                   {isEntry
                     ? `N°${numberOf(pair.playerInId, roster)} ${t('arbitrage.recapLiberoIn')} (N°${numberOf(pair.playerOutId, roster)})`
                     : `N°${numberOf(pair.playerOutId, roster)} ${t('arbitrage.recapLiberoOut')} (N°${numberOf(pair.playerInId, roster)})`}
@@ -196,5 +196,5 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   row: { paddingVertical: 2, paddingLeft: 14 },
   rowText: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   liberoBlock: { marginTop: 2 },
-  liberoLabel: { fontSize: 11, fontFamily: 'Inter_600SemiBold', color: palette.libero, paddingLeft: 14, textTransform: 'uppercase', letterSpacing: 0.3 },
+  liberoLabel: { fontSize: 11, fontFamily: 'Inter_600SemiBold', color: a.libero, paddingLeft: 14, textTransform: 'uppercase', letterSpacing: 0.3 },
 });

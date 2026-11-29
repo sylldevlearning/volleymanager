@@ -1,6 +1,5 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import Svg, { Line, Rect, Circle, Text as SvgText, G } from 'react-native-svg';
-import { palette } from '../../theme/tokens';
 import type { PlayerInPosition } from './IndoorCourt';
 import type { MatchFormat } from '../../models/match';
 import { courtSize } from '../../features/match/formatProfile';
@@ -118,7 +117,7 @@ export function FullCourt({ left, right, leftColor, rightColor, width, height, f
   }
 
   function renderSide(side: FullCourtSide, isLeft: boolean, color: string) {
-    const liberoColor = side.liberoColor ?? palette.libero;
+    const liberoColor = side.liberoColor ?? colors.libero;
     const playerMap = new Map(side.players.map((p) => [p.position, p]));
     return positions.map((pos) => {
       const { x: cx, y: cy } = coords(pos, isLeft);

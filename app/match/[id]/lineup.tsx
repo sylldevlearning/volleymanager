@@ -424,7 +424,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   badgeStarter: { backgroundColor: a.muted, borderWidth: 1, borderColor: a.color },
   badgeBench: { backgroundColor: a.backgroundElevated },
   badgeAbsent: { backgroundColor: 'transparent', borderWidth: 1, borderColor: a.backgroundElevated },
-  badgeLibero: { backgroundColor: palette.libero + '25', borderWidth: 1, borderColor: palette.libero },
+  badgeLibero: { backgroundColor: a.libero + '25', borderWidth: 1, borderColor: a.libero },
 
   emptyText: { fontSize: 13, color: a.textMuted, padding: 14, textAlign: 'center' },
 

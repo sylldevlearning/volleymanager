@@ -1,7 +1,6 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import { Text } from '../ui/Text';
 import Svg, { Line, Rect, Circle, Text as SvgText, G } from 'react-native-svg';
-import { palette } from '../../theme/tokens';
 import { useAppTheme } from '../../theme/useAppTheme';
 
 export interface PlayerInPosition {
@@ -113,14 +112,14 @@ export function IndoorCourt({
                 r={r}
                 fill={player
                   ? player.isLibero
-                    ? palette.libero + '40'
+                    ? colors.libero + '40'
                     : colors.accentSecondary + '30'
                   : colors.backgroundHover}
                 stroke={isServing
                   ? colors.color
                   : player
                     ? player.isLibero
-                      ? palette.libero
+                      ? colors.libero
                       : colors.accentSecondary
                     : colors.backgroundHover}
                 strokeWidth={isServing ? 2.5 : 1.5}

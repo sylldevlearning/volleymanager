@@ -19,7 +19,6 @@ import type { Team } from '../../src/models/team';
 import type { Player, PlayerPosition as PPos } from '../../src/models/player';
 import { getPlayerDisplayName } from '../../src/features/players/player-helpers';
 import { ScannerSheet } from '../../src/features/scanner/ScannerSheet';
-import { palette } from '../../src/theme/tokens';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 
@@ -112,7 +111,7 @@ export default function TeamDetailScreen() {
         accessibilityLabel={t('scanner.title')}
         accessibilityRole="button"
       >
-        <ScanLine size={20} color="#fff" />
+        <ScanLine size={20} color={colors.onSecondaryFill} />
         <Text style={styles.fabScannerText}>{t('scanner.hint')}</Text>
       </Pressable>
 
@@ -161,7 +160,7 @@ function PlayerRow({ player, onDelete }: { player: Player; onDelete: () => void 
       <View style={styles.playerInfo}>
         <Text style={styles.playerName}>{name}</Text>
         {player.position && (
-          <Text style={[styles.playerPosition, player.position === 'libero' && { color: palette.libero }]}>
+          <Text style={[styles.playerPosition, player.position === 'libero' && { color: colors.libero }]}>
             {t(`player.positions.${player.position}`)}
           </Text>
         )}
@@ -414,8 +413,8 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'center',
   },
   numberText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  liberoBadge: { backgroundColor: palette.libero + '25', borderWidth: 1.5, borderColor: palette.libero },
-  liberoText: { color: palette.libero, fontSize: 13 },
+  liberoBadge: { backgroundColor: a.libero + '25', borderWidth: 1.5, borderColor: a.libero },
+  liberoText: { color: a.libero, fontSize: 13 },
   playerInfo: { flex: 1 },
   playerName: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   playerPosition: {
@@ -446,7 +445,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   fabScannerText: {
     fontSize: 12,
     fontFamily: 'Inter_500Medium',
-    color: '#FFFFFF', // on the blue button
+    color: a.onSecondaryFill,
     maxWidth: 160,
   },
   fab: {

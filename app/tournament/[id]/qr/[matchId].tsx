@@ -8,6 +8,7 @@ import QRCode from 'react-native-qrcode-svg';
 import { getTournamentBundle, type TournamentBundle } from '../../../../src/services/tournamentService';
 import { matchTitle } from '../../../../src/features/tournament/display';
 import { encodeMatchQr, matchQrOf } from '../../../../src/features/tournament/matchQr';
+import { palette } from '../../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../../src/theme/useAppTheme';
 
 /** Organiser: QR of an upcoming match, scanned by the referee to open a filled quick match. */
@@ -49,7 +50,7 @@ export default function TournamentMatchQrScreen() {
 
         {/* White background and margin: readable by the camera even on a dark screen */}
         <View style={styles.qrBox}>
-          <QRCode value={encodeMatchQr(qr)} size={size} color="#000000" backgroundColor="#FFFFFF" ecl="M" />
+          <QRCode value={encodeMatchQr(qr)} size={size} color={palette.black} backgroundColor={palette.white} ecl="M" />
         </View>
         <Text style={styles.scanWith}>{t('tournament.qr.scanWith')}</Text>
         <Text style={styles.hint}>{t('tournament.qr.hint')}</Text>
@@ -67,7 +68,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   dot: { width: 14, height: 14, borderRadius: 7 },
   teamName: { flexShrink: 1, fontSize: 16, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   meta: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 8, textAlign: 'center' },
-  qrBox: { marginTop: 20, padding: 20, borderRadius: 16, backgroundColor: '#FFFFFF' },
+  qrBox: { marginTop: 20, padding: 20, borderRadius: 16, backgroundColor: palette.white },
   scanWith: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: 16, textAlign: 'center' },
   hint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 8, lineHeight: 20, textAlign: 'center' },
 });

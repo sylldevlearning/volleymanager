@@ -69,7 +69,7 @@ describe('libero jersey colour', () => {
   });
 
   it('is drawn on the arbitrage court for that team', () => {
-    expect(read('src/components/court/FullCourt.tsx')).toContain('side.liberoColor ?? palette.libero');
+    expect(read('src/components/court/FullCourt.tsx')).toContain('side.liberoColor ?? colors.libero');
     expect(read('app/match/[id]/arbitrage.tsx').match(/liberoColor: (left|right)Data\.team\.liberoColor/g)).toHaveLength(2);
   });
 
