@@ -24,6 +24,8 @@ import { LineChart } from '../../../../src/components/charts/LineChart';
 import { StatCard } from '../../../../src/components/charts/StatCard';
 import { getPlayerDisplayName } from '../../../../src/features/players/player-helpers';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
+import { font } from '../../../../src/theme/typography';
+import { spacing, radius } from '../../../../src/theme/tokens';
 
 export default function PlayerStatsScreen() {
   const colors = useAppTheme();
@@ -277,21 +279,21 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    gap: spacing[3],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  backBtn: { padding: 4 },
+  backBtn: { padding: spacing[1] },
   headerInfo: { flex: 1 },
-  playerName: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  playerMeta: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
-  scroll: { padding: 16, gap: 12, paddingBottom: 40 },
-  summaryRow: { flexDirection: 'row', gap: 10 },
+  playerName: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  playerMeta: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
+  scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
+  summaryRow: { flexDirection: 'row', gap: spacing[2] },
   section: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
@@ -300,29 +302,29 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
   sectionExtra: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
-  catBody: { padding: 14 },
-  detailRow: { flexDirection: 'row', gap: 16, marginTop: 10, flexWrap: 'wrap' },
+  catBody: { padding: spacing[4] },
+  detailRow: { flexDirection: 'row', gap: spacing[4], marginTop: spacing[2], flexWrap: 'wrap' },
   detailStat: { alignItems: 'center', minWidth: 44 },
-  detailValue: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  detailLabel: { fontSize: 10, fontFamily: 'Inter_500Medium', color: a.textMuted, marginTop: 2 },
-  radarWrap: { alignItems: 'center', paddingVertical: 12 },
-  lineChartWrap: { paddingHorizontal: 4, paddingVertical: 8 },
-  emptyText: { color: a.textMuted, fontFamily: 'Inter_400Regular', textAlign: 'center', padding: 20 },
+  detailValue: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  detailLabel: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textMuted, marginTop: spacing.half },
+  radarWrap: { alignItems: 'center', paddingVertical: spacing[3] },
+  lineChartWrap: { paddingHorizontal: spacing[1], paddingVertical: spacing[2] },
+  emptyText: { color: a.textMuted, fontFamily: 'Inter_400Regular', textAlign: 'center', padding: spacing[5] },
 });

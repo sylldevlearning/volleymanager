@@ -7,6 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Info } from 'lucide-react-native';
 import { APP_VERSION, COMPANY } from '../src/utils/constants';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../src/theme/useAppTheme';
+import { font } from '../src/theme/typography';
+import { spacing, radius } from '../src/theme/tokens';
 
 export default function AboutScreen() {
   const colors = useAppTheme();
@@ -40,23 +42,23 @@ export default function AboutScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  heroBlock: { alignItems: 'center', paddingVertical: 36, gap: 6 },
+  heroBlock: { alignItems: 'center', paddingVertical: spacing[10], gap: spacing[1] },
   heroEmoji: { width: 72, height: 72 },
-  heroName: { fontSize: 26, fontFamily: 'Inter_900Black', color: a.textPrimary, marginTop: 8 },
-  heroVersion: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted },
-  section: { paddingHorizontal: 16, gap: 16 },
+  heroName: { fontSize: font.display, fontFamily: 'Inter_900Black', color: a.textPrimary, marginTop: spacing[2] },
+  heroVersion: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textMuted },
+  section: { paddingHorizontal: spacing[4], gap: spacing[4] },
   card: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
-  rowLabel: { flex: 1, fontSize: 15, fontFamily: 'Inter_400Regular', color: a.textPrimary },
-  rowValue: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], padding: spacing[4] },
+  rowLabel: { flex: 1, fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textPrimary },
+  rowValue: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   storeHint: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
     textAlign: 'center',

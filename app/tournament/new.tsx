@@ -27,6 +27,9 @@ import {
 } from '../../src/services/tournamentService';
 import type { TournamentTemplate } from '../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius } from '../../src/theme/tokens';
+import { Button } from '../../src/components/ui/Button';
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
@@ -163,19 +166,10 @@ export default function NewTournamentScreen() {
 
         <View style={styles.footer}>
           {step > 1 && (
-            <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-              onPress={() => goTo((step - 1) as WizardStep)} accessibilityRole="button">
-              <Text style={styles.backText}>{t('common.back')}</Text>
-            </Pressable>
+            <Button label={t('common.back')} variant="outline" size="lg" onPress={() => goTo((step - 1) as WizardStep)} />
           )}
           {step < 4 ? (
-            <Pressable
-              style={({ pressed }) => [styles.nextButton, pressed && styles.pressed]}
-              onPress={handleNext}
-              accessibilityRole="button"
-            >
-              <Text style={styles.nextText}>{t('common.next')}</Text>
-            </Pressable>
+            <Button label={t('common.next')} onPress={handleNext} size="lg" style={styles.nextButton} />
           ) : (
             <Pressable
               style={({ pressed }) => [styles.laterButton, pressed && styles.pressed, !!creating && styles.disabled]}
@@ -191,16 +185,14 @@ export default function NewTournamentScreen() {
         </View>
         {step === 4 && (
           <View style={styles.launchRow}>
-            <Pressable
-              style={({ pressed }) => [styles.nextButton, pressed && styles.pressed, !!creating && styles.disabled]}
+            <Button
+              label={t('tournament.wizard.createAndLaunch')}
               onPress={() => handleCreate('launch')}
               disabled={!!creating}
-              accessibilityRole="button"
-            >
-              <Text style={styles.nextText}>
-                {creating === 'launch' ? t('tournament.wizard.creating') : t('tournament.wizard.createAndLaunch')}
-              </Text>
-            </Pressable>
+              loading={creating === 'launch'}
+              size="lg"
+              style={styles.nextButton}
+            />
           </View>
         )}
       </KeyboardAvoidingView>
@@ -211,29 +203,23 @@ export default function NewTournamentScreen() {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   flex: { flex: 1 },
-  progress: { paddingHorizontal: 16, paddingBottom: 8, gap: 8 },
-  progressBar: { flexDirection: 'row', gap: 6 },
-  progressSegment: { flex: 1, height: 4, borderRadius: 2, backgroundColor: a.backgroundElevated },
+  progress: { paddingHorizontal: spacing[4], paddingBottom: spacing[2], gap: spacing[2] },
+  progressBar: { flexDirection: 'row', gap: spacing[1] },
+  progressSegment: { flex: 1, height: 4, borderRadius: radius[1], backgroundColor: a.backgroundElevated },
   progressSegmentDone: { backgroundColor: a.fill },
-  progressText: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  scroll: { padding: 16, paddingBottom: 32 },
-  errors: { paddingHorizontal: 16, paddingVertical: 10, gap: 2, backgroundColor: 'rgba(248, 81, 73, 0.12)' },
-  errorsTitle: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.error, marginBottom: 2 },
-  errorText: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 20 },
-  footer: { flexDirection: 'row', gap: 10, padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  backButton: {
-    paddingVertical: 16, paddingHorizontal: 20, borderRadius: 14, alignItems: 'center',
-    backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
-  },
-  backText: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
-  nextButton: { flex: 1, paddingVertical: 16, borderRadius: 14, alignItems: 'center', backgroundColor: a.fill },
-  nextText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  progressText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  scroll: { padding: spacing[4], paddingBottom: spacing[8] },
+  errors: { paddingHorizontal: spacing[4], paddingVertical: spacing[3], gap: spacing.half, backgroundColor: 'rgba(248, 81, 73, 0.12)' },
+  errorsTitle: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.error, marginBottom: spacing.half },
+  errorText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 20 },
+  footer: { flexDirection: 'row', gap: spacing[2], padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  nextButton: { flex: 1 },
   laterButton: {
-    flex: 1, paddingVertical: 16, paddingHorizontal: 12, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
+    flex: 1, paddingVertical: spacing[4], paddingHorizontal: spacing[3], borderRadius: radius[4], alignItems: 'center', justifyContent: 'center',
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.color,
   },
-  laterText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
-  launchRow: { flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 16 },
+  laterText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
+  launchRow: { flexDirection: 'row', paddingHorizontal: spacing[4], paddingBottom: spacing[4] },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

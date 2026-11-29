@@ -20,6 +20,8 @@ import { StatButton } from '../../../src/components/stats/StatButton';
 import { useResponsive } from '../../../src/hooks/useResponsive';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius } from '../../../src/theme/tokens';
 
 interface StatAction {
   type: StatEventType;
@@ -258,21 +260,21 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
-    gap: 10,
+    gap: spacing[2],
   },
-  backBtn: { padding: 4 },
-  statsBtn: { padding: 8 },
-  headerTitle: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  headerSubtitle: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  playerList: { paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
+  backBtn: { padding: spacing[1] },
+  statsBtn: { padding: spacing[2] },
+  headerTitle: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  playerList: { paddingHorizontal: spacing[3], paddingVertical: spacing[3], gap: spacing[2] },
   playerChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    borderRadius: radius[5],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -280,26 +282,26 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     alignItems: 'center',
   },
   playerChipActive: { borderColor: a.color, backgroundColor: a.muted },
-  playerChipNum: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textMuted },
+  playerChipNum: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textMuted },
   playerChipNumActive: { color: a.color },
-  playerChipName: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  playerChipName: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   playerChipNameActive: { color: a.textPrimary },
-  statsScroll: { padding: 16, gap: 16 },
-  statsScrollTablet: { paddingHorizontal: 32 },
+  statsScroll: { padding: spacing[4], gap: spacing[4] },
+  statsScrollTablet: { paddingHorizontal: spacing[8] },
   category: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
-    padding: 14,
+    borderRadius: radius[4],
+    padding: spacing[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   categoryTitle: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 10,
+    marginBottom: spacing[2],
   },
-  categoryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  categoryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
 });

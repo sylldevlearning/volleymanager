@@ -10,6 +10,8 @@ import type { Player } from '../../models/player';
 import type { Team } from '../../models/team';
 import type { MatchSet } from '../../models/match';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface SubstitutionRecapSheetProps {
   visible: boolean;
@@ -58,7 +60,7 @@ export function SubstitutionRecapSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} />
-      <View style={[styles.sheet, { paddingBottom: 24 + insets.bottom }]}>
+      <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('arbitrage.recapTitle')}</Text>
           <Pressable onPress={onClose} accessibilityRole="button">
@@ -169,32 +171,32 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     maxHeight: '80%',
-    paddingBottom: 24,
+    paddingBottom: spacing[6],
   },
   header: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 20, paddingVertical: 16,
+    paddingHorizontal: spacing[5], paddingVertical: spacing[4],
     borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
-  title: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  body: { padding: 16, gap: 16 },
-  emptyText: { fontSize: 14, color: a.textMuted, textAlign: 'center', paddingVertical: 24 },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  body: { padding: spacing[4], gap: spacing[4] },
+  emptyText: { fontSize: font.label, color: a.textMuted, textAlign: 'center', paddingVertical: spacing[6] },
   setBlock: {
     backgroundColor: a.backgroundElevated,
-    borderRadius: 14,
-    padding: 14,
-    gap: 10,
+    borderRadius: radius[4],
+    padding: spacing[3],
+    gap: spacing[2],
   },
-  setTitle: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary, textTransform: 'uppercase', letterSpacing: 0.5 },
-  teamBlock: { gap: 4 },
-  teamHeader: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 },
-  teamDot: { width: 8, height: 8, borderRadius: 4 },
-  teamName: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  row: { paddingVertical: 2, paddingLeft: 14 },
-  rowText: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  liberoBlock: { marginTop: 2 },
-  liberoLabel: { fontSize: 11, fontFamily: 'Inter_600SemiBold', color: a.libero, paddingLeft: 14, textTransform: 'uppercase', letterSpacing: 0.3 },
+  setTitle: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary, textTransform: 'uppercase', letterSpacing: 0.5 },
+  teamBlock: { gap: spacing[1] },
+  teamHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing[1], marginBottom: spacing.half },
+  teamDot: { width: 8, height: 8, borderRadius: radius[1] },
+  teamName: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  row: { paddingVertical: spacing.half, paddingLeft: spacing[3] },
+  rowText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  liberoBlock: { marginTop: spacing.half },
+  liberoLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.libero, paddingLeft: spacing[3], textTransform: 'uppercase', letterSpacing: 0.3 },
 });

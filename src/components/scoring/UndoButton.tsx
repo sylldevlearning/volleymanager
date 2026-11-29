@@ -3,6 +3,8 @@ import { Text } from '../ui/Text';
 import { RotateCcw } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface UndoButtonProps {
   onPress: () => void;
@@ -36,10 +38,10 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 10,
+    gap: spacing[1],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -47,7 +49,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   buttonPressed: { opacity: 0.7 },
   buttonDisabled: { opacity: 0.4 },
   text: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_500Medium',
     color: a.textSecondary,
   },

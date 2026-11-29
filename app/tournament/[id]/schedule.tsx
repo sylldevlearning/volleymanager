@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../../../src/components/ui/Text';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,9 @@ import { getTournamentBundle, rescheduleTournament } from '../../../src/services
 import { dateFromTime, timeFromDate } from '../../../src/features/tournament/wizard';
 import type { TournamentSchedule } from '../../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius } from '../../../src/theme/tokens';
+import { Button } from '../../../src/components/ui/Button';
 
 /** Courts and times changed during the day: matches still to play are placed again. */
 export default function TournamentScheduleScreen() {
@@ -56,10 +59,7 @@ export default function TournamentScheduleScreen() {
           onChange={(restMinutes) => setSchedule({ ...schedule, restMinutes })} />
       </ScrollView>
       <View style={styles.footer}>
-        <Pressable style={({ pressed }) => [styles.button, pressed && styles.pressed, saving && styles.disabled]}
-          onPress={apply} disabled={saving} accessibilityRole="button">
-          <Text style={styles.buttonText}>{t('tournament.scheduleScreen.apply')}</Text>
-        </Pressable>
+        <Button label={t('tournament.scheduleScreen.apply')} onPress={apply} loading={saving} size="lg" />
       </View>
     </SafeAreaView>
   );
@@ -67,16 +67,12 @@ export default function TournamentScheduleScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: 16 },
-  hint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: 12 },
+  scroll: { padding: spacing[4] },
+  hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: spacing[3] },
   inline: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 8,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing[3], paddingVertical: spacing[2],
     borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
-  label: { flex: 1, fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  button: { backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14, alignItems: 'center' },
-  buttonText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
-  pressed: { opacity: 0.85 },
-  disabled: { opacity: 0.5 },
+  label: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

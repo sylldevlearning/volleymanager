@@ -1,5 +1,6 @@
 import React from 'react';
 import Svg, { Rect, Line, Text as SvgText } from 'react-native-svg';
+import { font } from '../../theme/typography';
 
 interface CourtSVGProps {
   width: number;
@@ -86,7 +87,7 @@ export function CourtSVG({ width, height, format }: CourtSVGProps) {
       <SvgText
         x={cx} y={padY + ch * 0.10}
         textAnchor="middle" alignmentBaseline="middle"
-        fontSize={10} fill="rgba(230,57,70,0.45)"
+        fontSize={font.caption} fill="rgba(230,57,70,0.45)"
         fontWeight="700" letterSpacing={2}
       >
         EXTÉRIEUR
@@ -94,7 +95,7 @@ export function CourtSVG({ width, height, format }: CourtSVGProps) {
       <SvgText
         x={cx} y={padY + ch * 0.90}
         textAnchor="middle" alignmentBaseline="middle"
-        fontSize={10} fill="rgba(29,78,216,0.45)"
+        fontSize={font.caption} fill="rgba(29,78,216,0.45)"
         fontWeight="700" letterSpacing={2}
       >
         DOMICILE

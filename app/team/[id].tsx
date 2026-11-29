@@ -21,6 +21,9 @@ import { getPlayerDisplayName } from '../../src/features/players/player-helpers'
 import { ScannerSheet } from '../../src/features/scanner/ScannerSheet';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius } from '../../src/theme/tokens';
+import { Button } from '../../src/components/ui/Button';
 
 const POSITIONS: PPos[] = ['setter', 'outside', 'opposite', 'middle', 'libero', 'universal'];
 
@@ -327,32 +330,14 @@ function AddPlayerModal({
         </View>
 
         <View style={styles.modalButtons}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.batchBtn,
-              pressed && styles.batchBtnPressed,
-              loading && styles.btnDisabled,
-            ]}
+          <Button
+            label={t('player.addAnother')}
+            variant="outline"
             onPress={() => handleAdd(true)}
             disabled={loading}
-            accessibilityRole="button"
-          >
-            <Text style={styles.batchBtnText}>{t('player.addAnother')}</Text>
-          </Pressable>
-          <Pressable
-            style={({ pressed }) => [
-              styles.addButton,
-              pressed && styles.addButtonPressed,
-              loading && styles.btnDisabled,
-            ]}
-            onPress={() => handleAdd(false)}
-            disabled={loading}
-            accessibilityRole="button"
-          >
-            <Text style={styles.addButtonText}>
-              {loading ? t('common.loading') : t('player.done')}
-            </Text>
-          </Pressable>
+            style={styles.modalButton}
+          />
+          <Button label={t('player.done')} onPress={() => handleAdd(false)} loading={loading} style={styles.modalButton} />
         </View>
       </SafeAreaView>
     </Modal>
@@ -364,77 +349,77 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    margin: 16,
+    margin: spacing[4],
     backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
+    borderRadius: radius[4],
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   colorBand: { width: 8, alignSelf: 'stretch' },
-  headerContent: { flex: 1, padding: 16 },
-  teamName: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerContent: { flex: 1, padding: spacing[4] },
+  teamName: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   shortName: {
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_500Medium',
     color: a.textSecondary,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
   playerCount: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
-    marginTop: 4,
+    marginTop: spacing[1],
   },
-  deleteBtn: { padding: 16 },
-  list: { padding: 16, gap: 8, paddingBottom: 80 },
+  deleteBtn: { padding: spacing[4] },
+  list: { padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
   emptyText: {
     textAlign: 'center',
     color: a.textMuted,
     fontFamily: 'Inter_400Regular',
-    marginTop: 40,
+    marginTop: spacing[10],
   },
   playerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: spacing[3],
     backgroundColor: a.backgroundSurface,
-    padding: 14,
-    borderRadius: 12,
+    padding: spacing[4],
+    borderRadius: radius[3],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   numberBadge: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  numberText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  numberText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   liberoBadge: { backgroundColor: a.libero + '25', borderWidth: 1.5, borderColor: a.libero },
-  liberoText: { color: a.libero, fontSize: 13 },
+  liberoText: { color: a.libero, fontSize: font.label },
   playerInfo: { flex: 1 },
-  playerName: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  playerName: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   playerPosition: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textSecondary,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
-  statsRowBtn: { padding: 8 },
-  deleteRowBtn: { padding: 8 },
+  statsRowBtn: { padding: spacing[2] },
+  deleteRowBtn: { padding: spacing[2] },
   fabScanner: {
     position: 'absolute',
     bottom: 92,
     right: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 24,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
+    borderRadius: radius[6],
     backgroundColor: a.secondaryFill,
     shadowColor: a.secondaryFill,
     shadowOffset: { width: 0, height: 3 },
@@ -443,7 +428,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     elevation: 6,
   },
   fabScannerText: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_500Medium',
     color: a.onSecondaryFill,
     maxWidth: 160,
@@ -454,7 +439,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     right: 20,
     width: 56,
     height: 56,
-    borderRadius: 28,
+    borderRadius: radius.full,
     backgroundColor: a.fill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -466,46 +451,46 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    padding: 20,
+    padding: spacing[5],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  modalTitle: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  modalTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   batchCount: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_500Medium',
     color: a.success,
-    marginTop: 3,
+    marginTop: spacing.half,
   },
-  modalBody: { flex: 1, padding: 20 },
-  row: { flexDirection: 'row', gap: 12, marginBottom: 0 },
+  modalBody: { flex: 1, padding: spacing[5] },
+  row: { flexDirection: 'row', gap: spacing[3], marginBottom: 0 },
   numberInput: { width: 72 },
   fieldLabel: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 6,
-    marginTop: 14,
+    marginBottom: spacing[1],
+    marginTop: spacing[3],
   },
   input: {
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.backgroundHover,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 11,
-    fontSize: 15,
+    borderRadius: radius[3],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
   },
-  inputCenter: { textAlign: 'center', fontSize: 20, fontFamily: 'Inter_700Bold' },
-  positionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 2 },
+  inputCenter: { textAlign: 'center', fontSize: font.title, fontFamily: 'Inter_700Bold' },
+  positionsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2], marginTop: spacing.half },
   positionChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 20,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: 'transparent',
@@ -514,38 +499,14 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderColor: a.color,
     backgroundColor: a.muted,
   },
-  positionChipText: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  positionChipText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   positionChipTextActive: { color: a.textPrimary },
   modalButtons: {
     flexDirection: 'row',
-    gap: 10,
-    padding: 20,
+    gap: spacing[2],
+    padding: spacing[5],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
   },
-  batchBtn: {
-    flex: 1,
-    backgroundColor: a.backgroundElevated,
-    paddingVertical: 14,
-    borderRadius: 14,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: a.backgroundHover,
-  },
-  batchBtnPressed: { opacity: 0.8 },
-  batchBtnText: {
-    fontSize: 14,
-    fontFamily: 'Inter_600SemiBold',
-    color: a.textSecondary,
-  },
-  addButton: {
-    flex: 1,
-    backgroundColor: a.fill,
-    paddingVertical: 14,
-    borderRadius: 14,
-    alignItems: 'center',
-  },
-  addButtonPressed: { opacity: 0.85 },
-  btnDisabled: { opacity: 0.5 },
-  addButtonText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.onFill },
+  modalButton: { flex: 1 },
 });

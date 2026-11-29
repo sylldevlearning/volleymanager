@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './Text';
 import { Minus, Plus } from 'lucide-react-native';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 // Form rows shared by the setup screens (arbitrage, tournament)
 
@@ -63,34 +65,34 @@ export function FormField({ label, required, children }: { label: string; requir
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  field: { marginBottom: 20 },
+  field: { marginBottom: spacing[5] },
   fieldLabel: {
-    fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary,
-    marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.5,
+    fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary,
+    marginBottom: spacing[2], textTransform: 'uppercase', letterSpacing: 0.5,
   },
   required: { color: a.color },
   stepperRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
+    paddingVertical: spacing[3], borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
-  stepperLabel: { flex: 1, fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary, paddingRight: 12 },
-  stepperControls: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  stepperLabel: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, paddingRight: spacing[3] },
+  stepperControls: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
   stepperBtn: {
-    width: 32, height: 32, borderRadius: 8,
+    width: 32, height: 32, borderRadius: radius[2],
     alignItems: 'center', justifyContent: 'center',
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
   stepperBtnDisabled: { opacity: 0.4 },
-  stepperValue: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary, minWidth: 32, textAlign: 'center' },
+  stepperValue: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, minWidth: 32, textAlign: 'center' },
   toggleRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
+    paddingVertical: spacing[3], borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
   toggleTrack: {
-    width: 44, height: 26, borderRadius: 13, backgroundColor: a.backgroundElevated,
-    padding: 3, justifyContent: 'center',
+    width: 44, height: 26, borderRadius: radius[4], backgroundColor: a.backgroundElevated,
+    padding: spacing[1], justifyContent: 'center',
   },
   toggleTrackActive: { backgroundColor: a.fill },
-  toggleThumb: { width: 20, height: 20, borderRadius: 10, backgroundColor: '#fff', alignSelf: 'flex-start' },
+  toggleThumb: { width: 20, height: 20, borderRadius: radius[3], backgroundColor: '#fff', alignSelf: 'flex-start' },
   toggleThumbActive: { alignSelf: 'flex-end' },
 });

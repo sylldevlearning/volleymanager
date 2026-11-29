@@ -24,6 +24,9 @@ import {
 } from '../../src/models/match';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius } from '../../src/theme/tokens';
+import { Button } from '../../src/components/ui/Button';
 
 type FormatOption = { id: MatchFormat; label: string };
 type ModeOption = { id: MatchMode; label: string };
@@ -146,17 +149,7 @@ export default function NewMatchScreen() {
         {/* Config preview */}
         <ConfigPreview format={format} mode={mode} />
 
-        <Pressable
-          style={({ pressed }) => [styles.startButton, pressed && styles.startButtonPressed, loading && styles.startButtonDisabled]}
-          onPress={handleStart}
-          disabled={loading}
-          accessibilityLabel={t('match.start')}
-          accessibilityRole="button"
-        >
-          <Text style={styles.startButtonText}>
-            {loading ? t('common.loading') : t('match.start')}
-          </Text>
-        </Pressable>
+        <Button label={t('match.start')} onPress={handleStart} loading={loading} size="lg" />
       </ScrollView>
     </SafeAreaView>
   );
@@ -312,89 +305,80 @@ function ConfigRow({ label, value }: { label: string; value: string }) {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 16, paddingTop: 8 },
-  scroll: { padding: 20, gap: 0, paddingBottom: 40 },
-  section: { marginBottom: 20 },
+  topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing[4], paddingTop: spacing[2] },
+  scroll: { padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
+  section: { marginBottom: spacing[5] },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   segmentRow: {
     flexDirection: 'row',
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
-    padding: 4,
-    gap: 4,
+    borderRadius: radius[3],
+    padding: spacing[1],
+    gap: spacing[1],
   },
   segment: {
     flex: 1,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingVertical: spacing[3],
+    borderRadius: radius[2],
     alignItems: 'center',
   },
   segmentActive: { backgroundColor: a.fill },
-  segmentText: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  segmentText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   segmentTextActive: { color: a.onFill, fontFamily: 'Inter_700Bold' },
-  teamPicker: { gap: 8 },
+  teamPicker: { gap: spacing[2] },
   teamOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: spacing[2],
     backgroundColor: a.backgroundSurface,
-    padding: 14,
-    borderRadius: 12,
+    padding: spacing[4],
+    borderRadius: radius[3],
     borderWidth: 2,
     borderColor: 'transparent',
   },
   teamOptionActive: { borderColor: a.color, backgroundColor: a.muted },
-  teamDot: { width: 12, height: 12, borderRadius: 6 },
-  teamOptionText: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  teamDot: { width: 12, height: 12, borderRadius: radius[2] },
+  teamOptionText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   teamOptionTextActive: { color: a.textPrimary, fontFamily: 'Inter_600SemiBold' },
-  noTeamText: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted, padding: 12 },
-  serveRow: { flexDirection: 'row', gap: 10 },
+  noTeamText: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textMuted, padding: spacing[3] },
+  serveRow: { flexDirection: 'row', gap: spacing[2] },
   serveOption: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: spacing[2],
     backgroundColor: a.backgroundSurface,
-    padding: 14,
-    borderRadius: 12,
+    padding: spacing[4],
+    borderRadius: radius[3],
     borderWidth: 2,
     borderColor: 'transparent',
   },
-  serveOptionText: { flex: 1, fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  serveOptionText: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   serveOptionTextActive: { color: a.textPrimary, fontFamily: 'Inter_700Bold' },
   serveIcon: { width: 22, height: 22 },
   configPreview: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 24,
+    borderRadius: radius[4],
+    padding: spacing[4],
+    marginBottom: spacing[6],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   configTitle: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
-    marginBottom: 10,
+    marginBottom: spacing[2],
   },
-  configRows: { gap: 6 },
+  configRows: { gap: spacing[1] },
   configRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  configLabel: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  configValue: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  startButton: {
-    backgroundColor: a.fill,
-    paddingVertical: 18,
-    borderRadius: 16,
-    alignItems: 'center',
-  },
-  startButtonPressed: { opacity: 0.85 },
-  startButtonDisabled: { opacity: 0.5 },
-  startButtonText: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.onFill },
+  configLabel: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  configValue: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
 });

@@ -8,6 +8,8 @@ import { ChevronRight, CircleCheck } from 'lucide-react-native';
 import { getTournamentBundle, type TournamentBundle } from '../../../../src/services/tournamentService';
 import { roundSummary } from '../../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
+import { font } from '../../../../src/theme/typography';
+import { spacing, radius } from '../../../../src/theme/tokens';
 
 /**
  * "Tour N terminé": ranking of the mixing round and the pools of the next one.
@@ -88,34 +90,34 @@ export default function TournamentRoundScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: 16, gap: 12, paddingBottom: 32 },
+  scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[8] },
   banner: {
-    flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 14,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[2], padding: spacing[4], borderRadius: radius[4],
     backgroundColor: 'rgba(46, 160, 67, 0.12)',
   },
-  bannerText: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.success },
-  hint: { fontSize: 15, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 22 },
+  bannerText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.success },
+  hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 22 },
   card: {
-    backgroundColor: a.backgroundSurface, borderRadius: 14, borderWidth: 1,
-    borderColor: a.backgroundElevated, padding: 12,
+    backgroundColor: a.backgroundSurface, borderRadius: radius[4], borderWidth: 1,
+    borderColor: a.backgroundElevated, padding: spacing[3],
   },
-  cardTitle: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginBottom: 6 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  rank: { width: 28, fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  name: { flex: 1, fontSize: 16, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  pool: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  sectionTitle: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: 6 },
-  pools: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cardTitle: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginBottom: spacing[1] },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingVertical: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  rank: { width: 28, fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  name: { flex: 1, fontSize: font.headline, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  pool: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  sectionTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: spacing[1] },
+  pools: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   poolCard: {
-    flexBasis: '47%', flexGrow: 1, padding: 12, borderRadius: 12, gap: 4,
+    flexBasis: '47%', flexGrow: 1, padding: spacing[3], borderRadius: radius[3], gap: spacing[1],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  poolTitle: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textSecondary, textTransform: 'uppercase', marginBottom: 2 },
-  poolTeam: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  poolTitle: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textSecondary, textTransform: 'uppercase', marginBottom: spacing.half },
+  poolTeam: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   link: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderRadius: 14,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: spacing[4], borderRadius: radius[4],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.gold,
   },
-  linkText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  linkText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   pressed: { opacity: 0.85 },
 });

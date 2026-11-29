@@ -13,6 +13,9 @@ import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { normalizeTeamName, TEAM_NAME_MAX_LENGTH } from '../../features/match/teamRename';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
+import { Button } from '../ui/Button';
 
 interface TeamNameSheetProps {
   visible: boolean;
@@ -54,7 +57,7 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
       <View style={styles.overlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('common.close')} />
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.kav}>
-          <View style={[styles.sheet, { paddingBottom: 32 + insets.bottom }]}>
+          <View style={[styles.sheet, { paddingBottom: spacing[8] + insets.bottom }]}>
             <View style={styles.header}>
               <View style={[styles.headerDot, { backgroundColor: teamColor }]} />
               <Text style={styles.title}>{t('referee.renameTeamTitle')}</Text>
@@ -87,20 +90,8 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
             )}
 
             <View style={styles.actions}>
-              <Pressable
-                style={({ pressed }) => [styles.button, styles.cancelBtn, pressed && styles.pressed]}
-                onPress={onClose}
-                accessibilityRole="button"
-              >
-                <Text style={styles.cancelText}>{t('common.cancel')}</Text>
-              </Pressable>
-              <Pressable
-                style={({ pressed }) => [styles.button, styles.saveBtn, pressed && styles.pressed]}
-                onPress={handleSave}
-                accessibilityRole="button"
-              >
-                <Text style={styles.saveText}>{t('common.save')}</Text>
-              </Pressable>
+              <Button label={t('common.cancel')} variant="outline" onPress={onClose} style={styles.button} />
+              <Button label={t('common.save')} onPress={handleSave} style={styles.button} />
             </View>
           </View>
         </KeyboardAvoidingView>
@@ -118,39 +109,28 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   kav: { width: '100%' },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 20,
-    paddingBottom: 32,
-    gap: 16,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
+    padding: spacing[5],
+    paddingBottom: spacing[8],
+    gap: spacing[4],
   },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  headerDot: { width: 12, height: 12, borderRadius: 6 },
-  title: { flex: 1, fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  closeBtn: { padding: 6 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  headerDot: { width: 12, height: 12, borderRadius: radius[2] },
+  title: { flex: 1, fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  closeBtn: { padding: spacing[1] },
   input: {
     backgroundColor: a.backgroundElevated,
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 1,
     borderColor: a.backgroundHover,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
+    fontSize: font.body,
     fontFamily: 'Inter_500Medium',
     color: a.textPrimary,
   },
-  error: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.error },
-  actions: { flexDirection: 'row', gap: 12 },
-  button: {
-    flex: 1,
-    minHeight: 48,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cancelBtn: { backgroundColor: a.backgroundElevated },
-  saveBtn: { backgroundColor: a.fill },
-  pressed: { opacity: 0.8 },
-  cancelText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
-  saveText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.onFill },
+  error: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.error },
+  actions: { flexDirection: 'row', gap: spacing[3] },
+  button: { flex: 1 },
 });

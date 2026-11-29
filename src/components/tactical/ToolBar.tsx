@@ -4,6 +4,8 @@ import { Text } from '../ui/Text';
 import { useTranslation } from 'react-i18next';
 import type { TacticalTool, ArrowThickness } from '../../models/tactical';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface ToolBarProps {
   selectedTool: TacticalTool;
@@ -153,23 +155,23 @@ export function ToolBar({
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: {
     backgroundColor: a.backgroundSurface,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[3],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
   },
   toolsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingRight: 4,
+    gap: spacing[1],
+    paddingRight: spacing[1],
   },
   toolBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 10,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     minWidth: 44,
   },
@@ -177,16 +179,16 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.fill,
   },
   toolIcon: {
-    fontSize: 18,
+    fontSize: font.headline,
   },
   toolIconActive: {
     color: a.onFill,
   },
   toolLabel: {
-    fontSize: 9,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textMuted,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
   toolLabelActive: {
     color: a.onFill,
@@ -194,7 +196,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   undoBtn: {
     width: 36,
     height: 36,
-    borderRadius: 9,
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -203,7 +205,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     opacity: 0.35,
   },
   undoIcon: {
-    fontSize: 18,
+    fontSize: font.headline,
     color: a.textMuted,
   },
   undoIconActive: {
@@ -212,13 +214,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   groupBtn: {
     height: 36,
     minWidth: 44,
-    paddingHorizontal: 10,
-    borderRadius: 9,
+    paddingHorizontal: spacing[2],
+    borderRadius: radius[3],
     alignItems: 'center',
     justifyContent: 'center',
   },
   groupBtnText: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: '#FFFFFF',
     letterSpacing: 0.3,
@@ -229,51 +231,51 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   syncBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 10,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.accentSecondary + '20',
     borderWidth: 1,
     borderColor: a.accentSecondary + '50',
   },
-  syncBtnIcon: { fontSize: 16 },
+  syncBtnIcon: { fontSize: font.body },
   syncBtnText: {
-    fontSize: 9,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.accentSecondary,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
   applyBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 10,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.success + '20',
     borderWidth: 1,
     borderColor: a.success + '50',
   },
   applyBtnText: {
-    fontSize: 9,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.success,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
   clearBtn: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 10,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.error + '30',
   },
-  clearBtnIcon: { fontSize: 16 },
+  clearBtnIcon: { fontSize: font.body },
   clearBtnText: {
-    fontSize: 9,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.error,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
 });

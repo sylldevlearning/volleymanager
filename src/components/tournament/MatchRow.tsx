@@ -7,6 +7,8 @@ import { matchTitle, sideName } from '../../features/tournament/display';
 import type { TournamentBundle } from '../../features/tournament/bundle';
 import type { TournamentMatch } from '../../models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface Props {
   match: TournamentMatch;
@@ -56,20 +58,20 @@ export function MatchRow({ match, bundle, onPress, showTime = true }: Props) {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   row: {
-    flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 12,
-    backgroundColor: a.backgroundSurface, borderRadius: 12, borderWidth: 1, borderColor: a.backgroundElevated,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[3], paddingVertical: spacing[3], paddingHorizontal: spacing[3],
+    backgroundColor: a.backgroundSurface, borderRadius: radius[3], borderWidth: 1, borderColor: a.backgroundElevated,
   },
   pressed: { opacity: 0.8 },
-  when: { width: 44, alignItems: 'center', gap: 2 },
-  time: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  court: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  body: { flex: 1, gap: 2 },
-  title: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  team: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  when: { width: 44, alignItems: 'center', gap: spacing.half },
+  time: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  court: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  body: { flex: 1, gap: spacing.half },
+  title: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  team: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   unknown: { color: a.textSecondary, fontFamily: 'Inter_400Regular', fontStyle: 'italic' },
   winner: { fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  score: { alignItems: 'center', gap: 2, minWidth: 20 },
-  scoreText: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  status: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  score: { alignItems: 'center', gap: spacing.half, minWidth: 20 },
+  scoreText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  status: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   statusLive: { color: a.success },
 });

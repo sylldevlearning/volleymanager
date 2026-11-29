@@ -11,6 +11,8 @@ import { getPlayersByTeam } from '../../src/services/playerService';
 import type { Team } from '../../src/models/team';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius } from '../../src/theme/tokens';
 
 interface TeamWithCount {
   team: Team;
@@ -89,33 +91,33 @@ export default function TeamsScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 16, paddingTop: 8 },
-  list: { padding: 16, gap: 10, paddingBottom: 80 },
-  empty: { alignItems: 'center', paddingTop: 80, gap: 12 },
-  emptyTitle: { fontSize: 18, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  emptyDesc: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted },
+  topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing[4], paddingTop: spacing[2] },
+  list: { padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
+  empty: { alignItems: 'center', paddingTop: spacing[20], gap: spacing[3] },
+  emptyTitle: { fontSize: font.headline, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  emptyDesc: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textMuted },
   card: {
     backgroundColor: a.backgroundSurface,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 14,
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   cardPressed: { opacity: 0.8 },
-  colorDot: { width: 14, height: 14, borderRadius: 7 },
+  colorDot: { width: 14, height: 14, borderRadius: radius[2] },
   cardContent: { flex: 1 },
-  teamName: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
-  playerCount: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
+  teamName: { fontSize: font.headline, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  playerCount: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
   fab: {
     position: 'absolute',
     bottom: 24,
     right: 20,
     width: 56,
     height: 56,
-    borderRadius: 28,
+    borderRadius: radius.full,
     backgroundColor: a.fill,
     alignItems: 'center',
     justifyContent: 'center',

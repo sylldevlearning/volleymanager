@@ -21,8 +21,9 @@ import {
   type ExportContent,
   type ExportFormat,
 } from '../../../src/features/tournament/exportDoc';
-import { palette } from '../../../src/theme/tokens';
+import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
 
 /** Gives the shared file a readable name (mail attachment, Drive…). */
 async function renamed(uri: string, name: string): Promise<string> {
@@ -145,19 +146,19 @@ export default function TournamentExportScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  choices: { padding: 16, paddingBottom: 8, gap: 8 },
-  label: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  hint: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 18 },
-  warning: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.warning, lineHeight: 18 },
-  preview: { flex: 1, marginHorizontal: 16, borderRadius: 12, backgroundColor: palette.white },
+  choices: { padding: spacing[4], paddingBottom: spacing[2], gap: spacing[2] },
+  label: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
+  hint: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 18 },
+  warning: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.warning, lineHeight: 18 },
+  preview: { flex: 1, marginHorizontal: spacing[4], borderRadius: radius[3], backgroundColor: palette.white },
   previewContent: { backgroundColor: palette.white },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   primary: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing[2],
+    backgroundColor: a.fill, paddingVertical: spacing[4], borderRadius: radius[4],
   },
-  primaryText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  primaryText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

@@ -4,6 +4,8 @@ import type { PlayerInPosition } from './IndoorCourt';
 import type { MatchFormat } from '../../models/match';
 import { courtSize } from '../../features/match/formatProfile';
 import { useAppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { radius } from '../../theme/tokens';
 
 export interface FullCourtSide {
   players: PlayerInPosition[];
@@ -137,7 +139,7 @@ export function FullCourt({ left, right, leftColor, rightColor, width, height, f
           />
           <SvgText
             x={cx} y={cy + 1} textAnchor="middle" alignmentBaseline="middle"
-            fontSize={12} fontWeight="700" fill={player ? colors.textPrimary : colors.textMuted}
+            fontSize={font.label} fontWeight="700" fill={player ? colors.textPrimary : colors.textMuted}
           >
             {player ? player.number : `P${pos}`}
           </SvgText>
@@ -197,6 +199,6 @@ export function FullCourt({ left, right, leftColor, rightColor, width, height, f
 }
 
 const styles = StyleSheet.create({
-  container: { borderRadius: 12, overflow: 'hidden', position: 'relative' },
-  touchTarget: { position: 'absolute', borderRadius: 999 },
+  container: { borderRadius: radius[3], overflow: 'hidden', position: 'relative' },
+  touchTarget: { position: 'absolute', borderRadius: radius.full },
 });

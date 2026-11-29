@@ -1,6 +1,7 @@
 import React from 'react';
 import Svg, { Polyline, Circle, Line, Text as SvgText, G } from 'react-native-svg';
 import { useAppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
 
 interface LineChartPoint {
   label: string;
@@ -56,7 +57,7 @@ export function LineChart({
               stroke={colors.textPrimary + '10'}
               strokeWidth={1}
             />
-            <SvgText x={padL - 2} y={gy + 3} textAnchor="end" fontSize={8} fill={colors.textMuted}>
+            <SvgText x={padL - 2} y={gy + 3} textAnchor="end" fontSize={font.caption} fill={colors.textMuted}>
               {g}
             </SvgText>
           </G>
@@ -79,7 +80,7 @@ export function LineChart({
             x={p.x}
             y={p.y - 7}
             textAnchor="middle"
-            fontSize={9}
+            fontSize={font.caption}
             fill={color}
             fontWeight="700"
           >
@@ -89,7 +90,7 @@ export function LineChart({
             x={p.x}
             y={padT + chartH + 14}
             textAnchor="middle"
-            fontSize={9}
+            fontSize={font.caption}
             fill={colors.textSecondary}
           >
             {p.label}

@@ -11,6 +11,9 @@ import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { getTournaments } from '../../src/services/tournamentService';
 import type { Tournament } from '../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius } from '../../src/theme/tokens';
+import { Button } from '../../src/components/ui/Button';
 
 export default function TournamentListScreen() {
   const colors = useAppTheme();
@@ -80,14 +83,12 @@ export default function TournamentListScreen() {
         )}
       />
       <View style={styles.footer}>
-        <Pressable
-          style={({ pressed }) => [styles.newButton, pressed && styles.newButtonPressed]}
+        <Button
+          label={t('tournament.list.new')}
+          icon={<Plus size={20} color={colors.onFill} />}
           onPress={() => router.push('/tournament/new')}
-          accessibilityRole="button"
-        >
-          <Plus size={20} color={colors.onFill} />
-          <Text style={styles.newButtonText}>{t('tournament.list.new')}</Text>
-        </Pressable>
+          size="lg"
+        />
       </View>
     </SafeAreaView>
   );
@@ -95,35 +96,29 @@ export default function TournamentListScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  list: { padding: 16, gap: 12, flexGrow: 1 },
+  list: { padding: spacing[4], gap: spacing[3], flexGrow: 1 },
   scanButton: {
-    flexDirection: 'row', alignItems: 'center', gap: 14, marginHorizontal: 16, marginTop: 16,
-    padding: 16, borderRadius: 16, backgroundColor: 'rgba(46, 160, 67, 0.10)',
+    flexDirection: 'row', alignItems: 'center', gap: spacing[3], marginHorizontal: spacing[4], marginTop: spacing[4],
+    padding: spacing[4], borderRadius: radius[4], backgroundColor: 'rgba(46, 160, 67, 0.10)',
     borderWidth: 1, borderColor: 'rgba(46, 160, 67, 0.35)',
   },
-  scanContent: { flex: 1, gap: 2 },
-  scanTitle: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  scanDesc: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 24, paddingVertical: 48 },
-  emptyTitle: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
-  emptyHint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center', lineHeight: 20 },
+  scanContent: { flex: 1, gap: spacing.half },
+  scanTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  scanDesc: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing[2], paddingHorizontal: spacing[6], paddingVertical: spacing[12] },
+  emptyTitle: { fontSize: font.headline, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
+  emptyHint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center', lineHeight: 20 },
   card: {
-    backgroundColor: a.backgroundSurface, borderRadius: 16, borderWidth: 1,
-    borderColor: a.backgroundElevated, padding: 16, gap: 4,
+    backgroundColor: a.backgroundSurface, borderRadius: radius[4], borderWidth: 1,
+    borderColor: a.backgroundElevated, padding: spacing[4], gap: spacing[1],
   },
   cardPressed: { opacity: 0.85 },
-  cardHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 2 },
-  cardTitle: { flex: 1, fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  cardLine: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  status: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: 'rgba(46, 160, 67, 0.15)' },
+  cardHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing[2], marginBottom: spacing.half },
+  cardTitle: { flex: 1, fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  cardLine: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  status: { paddingHorizontal: spacing[2], paddingVertical: spacing[1], borderRadius: radius[2], backgroundColor: 'rgba(46, 160, 67, 0.15)' },
   statusFinished: { backgroundColor: a.backgroundElevated },
-  statusText: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.success },
+  statusText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.success },
   statusTextFinished: { color: a.textSecondary },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  newButton: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14,
-  },
-  newButtonPressed: { opacity: 0.85 },
-  newButtonText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

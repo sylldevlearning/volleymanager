@@ -2,6 +2,8 @@ import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../src/components/ui/Text';
 import { useThemedStyles, type AppTheme } from '../src/theme/useAppTheme';
+import { font } from '../src/theme/typography';
+import { spacing } from '../src/theme/tokens';
 
 export default function NotFoundScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -18,8 +20,8 @@ export default function NotFoundScreen() {
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, backgroundColor: a.background },
-  title: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  link: { marginTop: 16 },
-  linkText: { fontSize: 15, color: a.accentSecondary, fontFamily: 'Inter_500Medium' },
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing[5], backgroundColor: a.background },
+  title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  link: { marginTop: spacing[4] },
+  linkText: { fontSize: font.body, color: a.accentSecondary, fontFamily: 'Inter_500Medium' },
 });

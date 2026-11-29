@@ -49,8 +49,10 @@ export const jerseyColors = [
   '#8B5CF6', '#EC4899', '#06B6D4', '#F97316',
 ] as const;
 
+/** 4 pt grid; `half` (2) only for hairline gaps between stacked labels */
 export const spacing = {
   0: 0,
+  half: 2,
   1: 4,
   2: 8,
   3: 12,
@@ -61,6 +63,7 @@ export const spacing = {
   10: 40,
   12: 48,
   16: 64,
+  20: 80,
 } as const;
 
 export const radius = {
@@ -70,5 +73,6 @@ export const radius = {
   3: 12,
   4: 16,
   5: 20,
+  6: 24,
   full: 9999,
 } as const;

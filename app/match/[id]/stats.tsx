@@ -13,9 +13,10 @@ import type { Match, MatchSet } from '../../../src/models/match';
 import { MirrorBar } from '../../../src/components/charts/MirrorBar';
 import { TopPerformerCard } from '../../../src/components/charts/TopPerformerCard';
 import { StatCard } from '../../../src/components/charts/StatCard';
-import { palette } from '../../../src/theme/tokens';
+import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
 
 export default function MatchStatsScreen() {
   const colors = useAppTheme();
@@ -221,7 +222,7 @@ export default function MatchStatsScreen() {
           <View key={team.teamId} style={styles.section}>
             <Text style={styles.sectionTitle}>{team.teamName}</Text>
             {team.players.length === 0 ? (
-              <Text style={[styles.emptyText, { padding: 14 }]}>{t('stats.noData')}</Text>
+              <Text style={[styles.emptyText, { padding: spacing[4] }]}>{t('stats.noData')}</Text>
             ) : (
               team.players.map((p) => (
                 <PlayerRow
@@ -372,20 +373,20 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    gap: spacing[3],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  backBtn: { padding: 4 },
+  backBtn: { padding: spacing[1] },
   headerInfo: { flex: 1 },
-  headerTitle: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  headerSubtitle: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
-  scroll: { padding: 16, gap: 16, paddingBottom: 40 },
+  headerTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
+  scroll: { padding: spacing[4], gap: spacing[4], paddingBottom: spacing[10] },
   section: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
@@ -394,51 +395,51 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
-    padding: 14,
+    padding: spacing[4],
   },
-  legendRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  legendText: { fontSize: 10, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  dot: { width: 8, height: 8, borderRadius: 4 },
+  legendRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
+  legendText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  dot: { width: 8, height: 8, borderRadius: radius[1] },
   emptyText: {
     color: a.textMuted,
     fontFamily: 'Inter_400Regular',
     textAlign: 'center',
-    padding: 20,
+    padding: spacing[5],
   },
   // Set breakdown
   setRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    gap: 8,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    gap: spacing[2],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   setLabel: {
     width: 20,
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textSecondary,
   },
-  setBarWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  setTotal: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textPrimary, width: 20, textAlign: 'center' },
+  setBarWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
+  setTotal: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary, width: 20, textAlign: 'center' },
   segBar: {
     flex: 1,
     height: 16,
-    borderRadius: 4,
+    borderRadius: radius[1],
     overflow: 'hidden',
     flexDirection: 'row',
     backgroundColor: a.backgroundElevated,
@@ -448,34 +449,34 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   pointTypeLegend: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 10,
-    padding: 12,
+    gap: spacing[2],
+    padding: spacing[3],
     justifyContent: 'center',
   },
   // Player row
   playerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    gap: 10,
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[4],
+    gap: spacing[2],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   playerRowPressed: { opacity: 0.7 },
-  teamStripe: { width: 3, height: 20, borderRadius: 2 },
+  teamStripe: { width: 3, height: 20, borderRadius: radius[1] },
   playerNum: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  playerNumText: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  playerName: { flex: 1, fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  playerStats: { flexDirection: 'row', gap: 8 },
+  playerNumText: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  playerName: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  playerStats: { flexDirection: 'row', gap: spacing[2] },
   statCell: { alignItems: 'center', minWidth: 36 },
-  statValue: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  statLabel: { fontSize: 9, fontFamily: 'Inter_400Regular', color: a.textMuted, textTransform: 'uppercase' },
+  statValue: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  statLabel: { fontSize: font.caption, fontFamily: 'Inter_400Regular', color: a.textMuted, textTransform: 'uppercase' },
 });

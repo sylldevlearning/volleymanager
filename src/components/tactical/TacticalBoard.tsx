@@ -40,11 +40,12 @@ import type { MatchFormat } from '../../models/match';
 import type { CourtMap } from '../../stores/scoringStore';
 import type { LiberoState } from '../../models/substitution';
 import { getPlayerShortName } from '../../features/players/player-helpers';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius } from '../../theme/tokens';
 import { InfoTooltip } from '../ui/InfoTooltip';
 import { CoachMarks } from '../ui/CoachMarks';
 import * as Haptics from 'expo-haptics';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
 
 const BENCH_TOKEN_SIZE = 30;
 /** Halo around the token selected for an arrow */
@@ -147,7 +148,7 @@ const benchStyles = StyleSheet.create({
   },
   tokenLabel: {
     color: '#fff',
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
   },
 });
@@ -1572,54 +1573,54 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    gap: 4,
+    paddingHorizontal: spacing[2],
+    gap: spacing[1],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   headerBtn: {
     width: 36,
     height: 36,
-    borderRadius: 10,
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerBtnText: {
-    fontSize: 14,
+    fontSize: font.label,
     color: a.textSecondary,
     fontFamily: 'Inter_700Bold',
   },
   formatChip: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.accentSecondary + '25',
     borderWidth: 1,
     borderColor: a.accentSecondary + '50',
   },
   formatChipText: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.accentSecondary,
   },
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
   scorePill: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.color + '40',
   },
   scorePillText: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
@@ -1639,7 +1640,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     // Long labels (German…) wrap instead of running off the left edge
     maxWidth: '92%',
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     shadowColor: '#000',
@@ -1652,40 +1653,40 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
   },
-  menuItemIcon: { fontSize: 16 },
+  menuItemIcon: { fontSize: font.body },
   menuItemText: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
   },
   menuDivider: {
     height: 1,
     backgroundColor: a.backgroundElevated,
-    marginHorizontal: 12,
+    marginHorizontal: spacing[3],
   },
   courtContainer: {
     flex: 1,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
+    paddingVertical: spacing[2],
     overflow: 'visible',
   },
   benchStrip: {
     flexDirection: 'row',
-    marginHorizontal: 16,
-    paddingVertical: 6,
+    marginHorizontal: spacing[4],
+    paddingVertical: spacing[1],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
     overflow: 'visible',
   },
   benchHalf: {
     flex: 1,
-    paddingHorizontal: 4,
+    paddingHorizontal: spacing[1],
     overflow: 'visible',
   },
   benchDivider: {
@@ -1693,19 +1694,19 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.backgroundElevated,
   },
   benchTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
-    marginBottom: 4,
+    marginBottom: spacing[1],
   },
   benchTokens: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: spacing[1],
     overflow: 'visible',
   },
   benchEmptyLabel: {
-    fontSize: 16,
+    fontSize: font.body,
     color: a.textMuted,
     fontFamily: 'Inter_400Regular',
   },
@@ -1713,7 +1714,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     position: 'relative',
     overflow: 'visible',
   },
-  zoomedFrame: { overflow: 'hidden', borderRadius: 4 },
+  zoomedFrame: { overflow: 'hidden', borderRadius: radius[1] },
   selectionHalo: {
     position: 'absolute', width: HALO_SIZE, height: HALO_SIZE, borderRadius: HALO_SIZE / 2,
     borderWidth: 3, borderColor: '#FFD60A', backgroundColor: 'rgba(255, 214, 10, 0.18)',

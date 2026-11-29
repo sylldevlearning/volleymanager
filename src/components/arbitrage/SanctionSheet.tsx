@@ -7,6 +7,8 @@ import { X } from 'lucide-react-native';
 import type { Player } from '../../models/player';
 import type { SanctionType } from '../../utils/sanctionRules';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface SanctionSheetProps {
   visible: boolean;
@@ -56,7 +58,7 @@ export function SanctionSheet({ visible, onClose, teamName, teamColor, players, 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
       <Pressable style={styles.backdrop} onPress={handleClose} />
-      <View style={[styles.sheet, { paddingBottom: 24 + insets.bottom }]}>
+      <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>
           <View>
             <Text style={styles.title}>{t('sanction.title')}</Text>
@@ -87,7 +89,7 @@ export function SanctionSheet({ visible, onClose, teamName, teamColor, players, 
             })}
           </View>
 
-          <Text style={[styles.sectionTitle, { marginTop: 16 }]}>{t('sanction.target')}</Text>
+          <Text style={[styles.sectionTitle, { marginTop: spacing[4] }]}>{t('sanction.target')}</Text>
           <View style={styles.targetList}>
             <Pressable
               style={[styles.targetRow, playerId === null && [styles.targetRowSelected, { borderColor: teamColor, backgroundColor: teamColor + '15' }]]}
@@ -131,69 +133,69 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     maxHeight: '85%',
-    paddingBottom: 24,
+    paddingBottom: spacing[6],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 12,
+    paddingHorizontal: spacing[5],
+    paddingTop: spacing[5],
+    paddingBottom: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  title: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  teamName: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
-  closeBtn: { padding: 4 },
-  body: { padding: 16, gap: 8 },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  teamName: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
+  closeBtn: { padding: spacing[1] },
+  body: { padding: spacing[4], gap: spacing[2] },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
-  targetList: { gap: 6 },
+  targetList: { gap: spacing[1] },
   targetRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 12,
+    gap: spacing[2],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1.5,
     borderColor: 'transparent',
   },
   targetRowSelected: {},
-  targetNum: { fontSize: 15, fontFamily: 'Inter_700Bold', width: 36 },
-  targetName: { flex: 1, fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  typeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  targetNum: { fontSize: font.body, fontFamily: 'Inter_700Bold', width: 36 },
+  targetName: { flex: 1, fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  typeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   typeChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 10,
+    gap: spacing[1],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+    borderRadius: radius[3],
     borderWidth: 1.5,
     backgroundColor: a.backgroundElevated,
   },
-  typeDot: { width: 10, height: 10, borderRadius: 5 },
-  typeLabel: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  typeDot: { width: 10, height: 10, borderRadius: radius[2] },
+  typeLabel: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   confirmBtn: {
-    marginHorizontal: 20,
-    marginTop: 12,
+    marginHorizontal: spacing[5],
+    marginTop: spacing[3],
     backgroundColor: a.fill,
-    borderRadius: 14,
-    paddingVertical: 16,
+    borderRadius: radius[4],
+    paddingVertical: spacing[4],
     alignItems: 'center',
   },
   confirmBtnDisabled: { opacity: 0.4 },
-  confirmText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  confirmText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
 });

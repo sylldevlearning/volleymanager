@@ -28,6 +28,8 @@ import {
 import { InfoTooltip } from '../ui/InfoTooltip';
 import { courtSize, substitutionsAllowed } from '../../features/match/formatProfile';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 
 interface SubstitutionSheetProps {
@@ -242,7 +244,7 @@ export function SubstitutionSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
       <Pressable style={subStyles.backdrop} onPress={handleClose} />
-      <View style={[subStyles.sheet, { paddingBottom: 24 + insets.bottom }]}>
+      <View style={[subStyles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         {/* Header */}
         <View style={subStyles.header}>
           <View>
@@ -312,7 +314,7 @@ export function SubstitutionSheet({
             {/* ── BENCH ── */}
             {step === 'selectIn' && (
               <>
-                <Text style={[subStyles.sectionTitle, { marginTop: 16 }]}>{t('substitution.bench')}</Text>
+                <Text style={[subStyles.sectionTitle, { marginTop: spacing[4] }]}>{t('substitution.bench')}</Text>
 
                 {/* Libero(s) on the bench — special row(s); up to 2 registered liberos */}
                 {benchLiberos.map((lp) => (
@@ -450,58 +452,58 @@ const makeSubStyles = (a: AppTheme) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     maxHeight: '85%',
-    paddingBottom: 24,
+    paddingBottom: spacing[6],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 12,
+    paddingHorizontal: spacing[5],
+    paddingTop: spacing[5],
+    paddingBottom: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  title: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  teamName: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
-  headerRight: { alignItems: 'flex-end', gap: 6 },
-  counter: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textMuted },
-  closeBtn: { padding: 4 },
-  beachMsg: { padding: 24, alignItems: 'center' },
-  beachMsgText: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted, textAlign: 'center' },
-  body: { padding: 16, gap: 8 },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  teamName: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
+  headerRight: { alignItems: 'flex-end', gap: spacing[1] },
+  counter: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textMuted },
+  closeBtn: { padding: spacing[1] },
+  beachMsg: { padding: spacing[6], alignItems: 'center' },
+  beachMsgText: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textMuted, textAlign: 'center' },
+  body: { padding: spacing[4], gap: spacing[2] },
   stepHint: {
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 4,
+    marginBottom: spacing[1],
   },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
   courtGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: spacing[2],
   },
   slot: {
     width: '30%',
     flexBasis: '30%',
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 1.5,
-    padding: 8,
+    padding: spacing[2],
     alignItems: 'center',
-    gap: 2,
+    gap: spacing.half,
     minHeight: 72,
     justifyContent: 'center',
   },
@@ -518,61 +520,62 @@ const makeSubStyles = (a: AppTheme) => StyleSheet.create({
     left: 4,
     width: 14,
     height: 14,
-    borderRadius: 7,
+    borderRadius: radius[2],
     backgroundColor: '#E63946',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  liberoBadgeText: { fontSize: 8, fontFamily: 'Inter_700Bold', color: '#fff' },
-  slotPosLabel: { fontSize: 9, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 0.5 },
-  slotNum: { fontSize: 18, fontFamily: 'Inter_700Bold' },
-  slotName: { fontSize: 10, fontFamily: 'Inter_400Regular', color: a.textSecondary, maxWidth: 80 },
+  liberoBadgeText: { fontSize: 8, // glyph badge: "L" in a 14 px circle
+    fontFamily: 'Inter_700Bold', color: '#fff' },
+  slotPosLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 0.5 },
+  slotNum: { fontSize: font.headline, fontFamily: 'Inter_700Bold' },
+  slotName: { fontSize: font.caption, fontFamily: 'Inter_400Regular', color: a.textSecondary, maxWidth: 80 },
   outBadge: {
     position: 'absolute',
     top: 4,
     right: 4,
     backgroundColor: a.error + '30',
-    paddingHorizontal: 4,
-    paddingVertical: 1,
-    borderRadius: 4,
+    paddingHorizontal: spacing[1],
+    paddingVertical: 0,
+    borderRadius: radius[1],
   },
-  outBadgeText: { fontSize: 8, fontFamily: 'Inter_700Bold', color: a.error },
+  outBadgeText: { fontSize: font.caption, fontFamily: 'Inter_700Bold', color: a.error },
   benchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderRadius: 12,
+    gap: spacing[2],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1.5,
     borderColor: 'transparent',
-    marginBottom: 6,
+    marginBottom: spacing[1],
   },
   benchRowSelected: { backgroundColor: a.muted },
   benchRowDisabled: { opacity: 0.4 },
   benchRowExceptional: { borderColor: a.warning, borderStyle: 'dashed' },
-  benchNum: { fontSize: 16, fontFamily: 'Inter_700Bold', width: 36 },
-  benchInfo: { flex: 1, minWidth: 0, gap: 2 },
-  benchName: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  benchError: { fontSize: 12, lineHeight: 16, fontFamily: 'Inter_400Regular', color: a.error, flexShrink: 1 },
+  benchNum: { fontSize: font.body, fontFamily: 'Inter_700Bold', width: 36 },
+  benchInfo: { flex: 1, minWidth: 0, gap: spacing.half },
+  benchName: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  benchError: { fontSize: font.caption, lineHeight: 16, fontFamily: 'Inter_400Regular', color: a.error, flexShrink: 1 },
   benchErrorExceptional: { color: a.warning, fontFamily: 'Inter_600SemiBold' },
   liberoTag: {
     backgroundColor: a.libero + '30',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 6,
+    paddingHorizontal: spacing[1],
+    paddingVertical: spacing.half,
+    borderRadius: radius[2],
   },
-  liberoTagText: { fontSize: 11, fontFamily: 'Inter_700Bold', color: a.libero },
-  emptyBench: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textMuted, textAlign: 'center', paddingVertical: 16 },
+  liberoTagText: { fontSize: font.caption, fontFamily: 'Inter_700Bold', color: a.libero },
+  emptyBench: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textMuted, textAlign: 'center', paddingVertical: spacing[4] },
   confirmBtn: {
-    marginHorizontal: 20,
-    marginTop: 12,
+    marginHorizontal: spacing[5],
+    marginTop: spacing[3],
     backgroundColor: a.fill,
-    borderRadius: 14,
-    paddingVertical: 16,
+    borderRadius: radius[4],
+    paddingVertical: spacing[4],
     alignItems: 'center',
   },
   confirmBtnExceptional: { backgroundColor: a.warning },
-  confirmText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  confirmText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
 });

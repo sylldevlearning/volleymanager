@@ -22,8 +22,10 @@ import { FORMAT_PROFILES, applyPreset, defaultArbitrageConfig, isOfficial, prese
 import { validateAdHocTeam, validateAdHocRules, type AdHocTeamDraft } from '../../src/utils/adHocSetupValidation';
 import { createAdHocMatch } from '../../src/services/adHocMatchService';
 import type { AdHocTeamInput } from '../../src/services/adHocMatchService';
-import { palette } from '../../src/theme/tokens';
+import { palette, spacing, radius } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { Button } from '../../src/components/ui/Button';
 
 type Tab = 'home' | 'away' | 'rules';
 
@@ -164,16 +166,7 @@ export default function ArbitrageSetupScreen() {
       {tab === 'rules' && <RulesTab format={format} config={config} onChange={setConfig} t={t} />}
 
       <View style={styles.footer}>
-        <Pressable
-          style={({ pressed }) => [styles.startButton, pressed && styles.startButtonPressed, submitting && styles.startButtonDisabled]}
-          onPress={handleStart}
-          disabled={submitting}
-          accessibilityRole="button"
-        >
-          <Text style={styles.startButtonText}>
-            {submitting ? t('common.loading') : t('arbitrageSetup.startMatch')}
-          </Text>
-        </Pressable>
+        <Button label={t('arbitrageSetup.startMatch')} onPress={handleStart} loading={submitting} size="lg" />
       </View>
     </SafeAreaView>
   );
@@ -534,107 +527,103 @@ function SmallFormatRules({
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
 
-  formatRow: { flexDirection: 'row', gap: 6, marginHorizontal: 16, marginTop: 8, marginBottom: 8 },
+  formatRow: { flexDirection: 'row', gap: spacing[1], marginHorizontal: spacing[4], marginTop: spacing[2], marginBottom: spacing[2] },
   formatChip: {
-    flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center',
+    flex: 1, paddingVertical: spacing[3], borderRadius: radius[3], alignItems: 'center',
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
   formatChipActive: { backgroundColor: a.fill, borderColor: a.fill },
-  formatChipText: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textSecondary },
+  formatChipText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textSecondary },
   formatChipTextActive: { color: a.onFill },
-  presetRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
+  presetRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2], marginBottom: spacing[3] },
   presetChip: {
-    paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10,
+    paddingHorizontal: spacing[4], paddingVertical: spacing[3], borderRadius: radius[3],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
   presetChipActive: { backgroundColor: a.secondaryFill, borderColor: a.secondaryFill },
-  presetChipText: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  presetChipText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   presetChipTextActive: { color: a.onSecondaryFill },
   tabBar: {
     flexDirection: 'row',
-    marginHorizontal: 16,
-    marginBottom: 8,
+    marginHorizontal: spacing[4],
+    marginBottom: spacing[2],
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
-    padding: 4,
-    gap: 4,
+    borderRadius: radius[3],
+    padding: spacing[1],
+    gap: spacing[1],
   },
   tabButton: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 10,
-    borderRadius: 8,
+    gap: spacing[1],
+    paddingVertical: spacing[3],
+    borderRadius: radius[2],
   },
   tabButtonActive: { backgroundColor: a.backgroundElevated },
-  tabButtonText: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  tabButtonText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   tabButtonTextActive: { color: a.textPrimary, fontFamily: 'Inter_700Bold' },
-  tabDot: { width: 8, height: 8, borderRadius: 4 },
+  tabDot: { width: 8, height: 8, borderRadius: radius[1] },
 
-  scroll: { padding: 20, paddingBottom: 40 },
+  scroll: { padding: spacing[5], paddingBottom: spacing[10] },
   input: {
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-    fontSize: 15,
+    borderRadius: radius[3],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
   },
-  colorGrid: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
-  colorSwatch: { width: 40, height: 40, borderRadius: 20, borderWidth: 3, borderColor: 'transparent' },
+  colorGrid: { flexDirection: 'row', gap: spacing[3], flexWrap: 'wrap' },
+  colorSwatch: { width: 40, height: 40, borderRadius: radius[5], borderWidth: 3, borderColor: 'transparent' },
   colorSwatchActive: { borderColor: a.textPrimary, transform: [{ scale: 1.1 }] },
   colorSwatchDisabled: { opacity: 0.25 },
 
-  numberGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  numberGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
   numberCell: {
-    width: 44, height: 44, borderRadius: 10,
+    width: 44, height: 44, borderRadius: radius[3],
     alignItems: 'center', justifyContent: 'center',
     backgroundColor: a.backgroundSurface,
     borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  numberCellText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  numberCellText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   numberCellToggle: { borderStyle: 'dashed', borderColor: a.textMuted },
   numberCellTextActive: { color: palette.white }, // on the team colour
 
-  emptyHint: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textMuted, paddingVertical: 8 },
+  emptyHint: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textMuted, paddingVertical: spacing[2] },
   playerRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 8,
-    paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[2],
+    paddingVertical: spacing[2], borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
   playerNumBadge: {
-    width: 36, height: 36, borderRadius: 10, borderWidth: 1.5,
+    width: 36, height: 36, borderRadius: radius[3], borderWidth: 1.5,
     alignItems: 'center', justifyContent: 'center',
   },
-  playerNumText: { fontSize: 14, fontFamily: 'Inter_700Bold' },
+  playerNumText: { fontSize: font.body, fontFamily: 'Inter_700Bold' },
   playerNameInput: {
-    flex: 1, fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textPrimary,
-    paddingVertical: 6, paddingHorizontal: 10,
-    backgroundColor: a.backgroundSurface, borderRadius: 8,
+    flex: 1, fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textPrimary,
+    paddingVertical: spacing[2], paddingHorizontal: spacing[3],
+    backgroundColor: a.backgroundSurface, borderRadius: radius[2],
   },
   tagBtn: {
-    width: 32, height: 32, borderRadius: 8,
+    width: 32, height: 32, borderRadius: radius[2],
     alignItems: 'center', justifyContent: 'center',
     backgroundColor: a.backgroundSurface,
     borderWidth: 1, borderColor: a.backgroundElevated,
   },
   tagBtnCaptainActive: { backgroundColor: a.fill, borderColor: a.fill },
   tagBtnDisabled: { opacity: 0.35 },
-  tagBtnText: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textSecondary },
+  tagBtnText: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textSecondary },
   tagBtnTextActive: { color: a.onFill },
 
   rulesPreset: {
-    fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textMuted,
-    marginBottom: 16, textTransform: 'uppercase', letterSpacing: 0.5,
+    fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textMuted,
+    marginBottom: spacing[4], textTransform: 'uppercase', letterSpacing: 0.5,
   },
 
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  startButton: { backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14, alignItems: 'center' },
-  startButtonPressed: { opacity: 0.85 },
-  startButtonDisabled: { opacity: 0.5 },
-  startButtonText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

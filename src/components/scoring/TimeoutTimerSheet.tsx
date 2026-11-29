@@ -7,6 +7,8 @@ import { useAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { useTranslation } from 'react-i18next';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { timeoutSheetLayout } from './timeoutSheetLayout';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 const TIMEOUT_DURATION = 30;
 
@@ -149,27 +151,27 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   card: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 24,
-    padding: 32,
+    borderRadius: radius[6],
+    padding: spacing[8],
     alignItems: 'center',
-    gap: 16,
+    gap: spacing[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   title: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
   teamName: {
-    fontSize: 18,
+    fontSize: font.headline,
     fontFamily: 'Inter_700Bold',
   },
   timerContainer: {
     alignItems: 'center',
-    gap: 12,
+    gap: spacing[3],
     width: '100%',
   },
   timer: {
@@ -184,44 +186,44 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     width: '100%',
     height: 6,
     backgroundColor: a.backgroundElevated,
-    borderRadius: 3,
+    borderRadius: radius[1],
     overflow: 'hidden',
   },
   progressFill: {
     height: '100%',
-    borderRadius: 3,
+    borderRadius: radius[1],
   },
   buzzerText: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.error,
   },
   endBtn: {
-    marginTop: 8,
+    marginTop: spacing[2],
     backgroundColor: a.backgroundElevated,
-    paddingHorizontal: 32,
-    paddingVertical: 14,
-    borderRadius: 14,
+    paddingHorizontal: spacing[8],
+    paddingVertical: spacing[3],
+    borderRadius: radius[4],
     width: '100%',
     alignItems: 'center',
   },
   endBtnPressed: { opacity: 0.7 },
   endBtnText: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
   },
   cancelBtn: {
-    paddingHorizontal: 32,
-    paddingVertical: 10,
-    borderRadius: 14,
+    paddingHorizontal: spacing[8],
+    paddingVertical: spacing[2],
+    borderRadius: radius[4],
     width: '100%',
     alignItems: 'center',
     borderWidth: 1,
     borderColor: a.error + '50',
   },
   cancelBtnText: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_500Medium',
     color: a.error,
   },

@@ -9,6 +9,8 @@ import { decodeMatchQr, type MatchQr, type MatchQrError } from '../src/features/
 import { createMatchFromQr } from '../src/services/qrMatchService';
 import { QrScanner } from '../src/components/qr/QrScanner';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../src/theme/useAppTheme';
+import { font } from '../src/theme/typography';
+import { spacing, radius } from '../src/theme/tokens';
 
 /** Referee: reads the "QR du match" of a tournament and opens a filled quick match. */
 export default function ScanMatchQrScreen() {
@@ -99,26 +101,26 @@ export default function ScanMatchQrScreen() {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   flex: { flex: 1 },
-  result: { padding: 16, justifyContent: 'center', gap: 16 },
-  text: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
+  result: { padding: spacing[4], justifyContent: 'center', gap: spacing[4] },
+  text: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
   errorBox: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 14, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'flex-start', gap: spacing[2], padding: spacing[4], borderRadius: radius[3],
     backgroundColor: a.muted,
   },
-  errorText: { flex: 1, fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 21 },
+  errorText: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 21 },
   card: {
-    padding: 16, borderRadius: 16, gap: 12,
+    padding: spacing[4], borderRadius: radius[4], gap: spacing[3],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  format: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, textTransform: 'uppercase' },
-  teamRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dot: { width: 16, height: 16, borderRadius: 8 },
-  teamName: { flex: 1, fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  actions: { gap: 10 },
-  primary: { backgroundColor: a.fill, paddingVertical: 16, paddingHorizontal: 24, borderRadius: 14, alignItems: 'center', alignSelf: 'stretch' },
-  primaryText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
-  secondary: { paddingVertical: 14, borderRadius: 14, alignItems: 'center', borderWidth: 1, borderColor: a.backgroundElevated },
-  secondaryText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  format: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, textTransform: 'uppercase' },
+  teamRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  dot: { width: 16, height: 16, borderRadius: radius[2] },
+  teamName: { flex: 1, fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  actions: { gap: spacing[2] },
+  primary: { backgroundColor: a.fill, paddingVertical: spacing[4], paddingHorizontal: spacing[6], borderRadius: radius[4], alignItems: 'center', alignSelf: 'stretch' },
+  primaryText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
+  secondary: { paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center', borderWidth: 1, borderColor: a.backgroundElevated },
+  secondaryText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

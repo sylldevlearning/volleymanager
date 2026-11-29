@@ -2,6 +2,8 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../ui/Text';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface TopPerformerCardProps {
   category: string;
@@ -35,41 +37,41 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    gap: 12,
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[4],
+    gap: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   badge: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeText: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
   info: { flex: 1 },
   category: {
-    fontSize: 10,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
   name: {
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
-    marginTop: 1,
+    marginTop: 0,
   },
   value: {
-    fontSize: 16,
+    fontSize: font.headline,
     fontFamily: 'Inter_700Bold',
     color: a.warning,
   },

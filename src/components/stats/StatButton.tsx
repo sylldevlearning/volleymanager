@@ -3,6 +3,8 @@ import { Text } from '../ui/Text';
 import * as Haptics from 'expo-haptics';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useAppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 type StatVariant = 'success' | 'error' | 'warning' | 'neutral';
 
@@ -52,15 +54,15 @@ const styles = StyleSheet.create({
   button: {
     flex: 1,
     minWidth: 80,
-    paddingVertical: 12,
-    paddingHorizontal: 8,
-    borderRadius: 10,
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[2],
+    borderRadius: radius[3],
     borderWidth: 1.5,
     alignItems: 'center',
-    gap: 2,
+    gap: spacing.half,
   },
   buttonPressed: { opacity: 0.7, transform: [{ scale: 0.96 }] },
-  emoji: { fontSize: 18 },
-  label: { fontSize: 10, fontFamily: 'Inter_600SemiBold', textAlign: 'center', letterSpacing: 0.2 },
-  count: { fontSize: 14, fontFamily: 'Inter_700Bold', marginTop: 2 },
+  emoji: { fontSize: font.headline },
+  label: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', textAlign: 'center', letterSpacing: 0.2 },
+  count: { fontSize: font.body, fontFamily: 'Inter_700Bold', marginTop: spacing.half },
 });

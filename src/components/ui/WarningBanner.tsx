@@ -3,6 +3,8 @@ import { Animated, StyleSheet } from 'react-native';
 import { Text } from './Text';
 import { AlertTriangle } from 'lucide-react-native';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 const VISIBLE_MS = 3500;
 
@@ -52,13 +54,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     elevation: 6,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.warning + '60',
   },
-  text: { flex: 1, fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  text: { flex: 1, fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
 });

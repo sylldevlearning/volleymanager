@@ -11,8 +11,10 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createTeam } from '../../src/services/teamService';
-import { jerseyColors } from '../../src/theme/tokens';
+import { jerseyColors, spacing, radius } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { Button } from '../../src/components/ui/Button';
 
 const PRESET_COLORS: readonly string[] = jerseyColors;
 
@@ -91,17 +93,7 @@ export default function NewTeamScreen() {
           </View>
         </FormField>
 
-        <Pressable
-          style={({ pressed }) => [styles.saveButton, pressed && styles.saveButtonPressed, loading && styles.saveButtonDisabled]}
-          onPress={handleSave}
-          disabled={loading}
-          accessibilityLabel={t('common.save')}
-          accessibilityRole="button"
-        >
-          <Text style={styles.saveButtonText}>
-            {loading ? t('common.loading') : t('common.save')}
-          </Text>
-        </Pressable>
+        <Button label={t('common.save')} onPress={handleSave} loading={loading} size="lg" style={styles.saveButton} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -130,13 +122,13 @@ function FormField({
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: 20, gap: 0, paddingBottom: 40 },
-  field: { marginBottom: 20 },
+  scroll: { padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
+  field: { marginBottom: spacing[5] },
   fieldLabel: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
-    marginBottom: 8,
+    marginBottom: spacing[2],
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -145,18 +137,18 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-    fontSize: 15,
+    borderRadius: radius[3],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
   },
-  colorGrid: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
+  colorGrid: { flexDirection: 'row', gap: spacing[3], flexWrap: 'wrap' },
   colorSwatch: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: radius[6],
     borderWidth: 3,
     borderColor: 'transparent',
   },
@@ -164,14 +156,5 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderColor: a.textPrimary,
     transform: [{ scale: 1.1 }],
   },
-  saveButton: {
-    backgroundColor: a.fill,
-    paddingVertical: 17,
-    borderRadius: 14,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  saveButtonPressed: { opacity: 0.85 },
-  saveButtonDisabled: { opacity: 0.5 },
-  saveButtonText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  saveButton: { marginTop: spacing[3] },
 });

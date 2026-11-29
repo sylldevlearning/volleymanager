@@ -16,6 +16,8 @@ import { useResponsive } from '../../hooks/useResponsive';
 import { ANIMATION_DURATION_SHORT } from '../../utils/constants';
 import { fitScoreButton } from '../../features/match/scoreLayout';
 import { useAppTheme, useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface ScoreButtonProps {
   teamName: string;
@@ -157,17 +159,17 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
+    gap: spacing[3],
   },
-  containerCompact: { gap: 6 },
+  containerCompact: { gap: spacing[1] },
   nameButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: spacing[1],
     maxWidth: '90%',
   },
   teamName: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textTransform: 'uppercase',
@@ -179,7 +181,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     aspectRatio: 1,
     // Never wider than the team's column (arbitrage screen on 360 dp phones)
     maxWidth: '100%',
-    borderRadius: 24,
+    borderRadius: radius[6],
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
@@ -191,27 +193,27 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   badgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: spacing[2],
   },
   addBadge: {
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 20,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[1],
+    borderRadius: radius[5],
   },
   addText: {
-    fontSize: 16,
+    fontSize: font.body,
     fontFamily: 'Inter_700Bold',
     color: '#fff',
   },
   minusBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[1],
+    borderRadius: radius[5],
     borderWidth: 1.5,
     backgroundColor: a.backgroundSurface,
   },
   minusText: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
   },
 });

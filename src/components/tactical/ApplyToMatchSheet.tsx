@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react-native';
 import type { ApplyPlan, BoardCheckResult, TeamLineupPlan } from '../../features/tactical/applyToMatch';
 import type { Player } from '../../models/player';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius } from '../../theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
 
 type ShownPlan = Exclude<ApplyPlan, { kind: 'none' }>;
 
@@ -36,7 +37,7 @@ export function ApplyToMatchSheet({
   return (
     <Modal visible={plan !== null} transparent animationType="slide" onRequestClose={onCancel}>
       <Pressable style={styles.backdrop} onPress={onCancel} />
-      <View style={[styles.sheet, { paddingBottom: 24 + insets.bottom }]}>
+      <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('tactical.apply.title')}</Text>
           <Pressable onPress={onCancel} accessibilityRole="button" accessibilityLabel={t('common.cancel')}>
@@ -131,33 +132,33 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     maxHeight: '80%',
-    paddingBottom: 24,
+    paddingBottom: spacing[6],
   },
   header: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 20, paddingVertical: 16,
+    paddingHorizontal: spacing[5], paddingVertical: spacing[4],
     borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
-  title: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  body: { padding: 16, gap: 12 },
-  sectionTitle: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary, textTransform: 'uppercase', letterSpacing: 0.5 },
-  teamBlock: { backgroundColor: a.backgroundElevated, borderRadius: 14, padding: 14, gap: 6 },
-  teamName: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  row: { gap: 2 },
-  rowText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  body: { padding: spacing[4], gap: spacing[3] },
+  sectionTitle: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary, textTransform: 'uppercase', letterSpacing: 0.5 },
+  teamBlock: { backgroundColor: a.backgroundElevated, borderRadius: radius[4], padding: spacing[3], gap: spacing[1] },
+  teamName: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  row: { gap: spacing.half },
+  rowText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   liberoText: { color: palette.libero },
-  error: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.error },
-  zones: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  zoneText: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textPrimary, minWidth: 64 },
-  refused: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textMuted, textAlign: 'center' },
-  actions: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 8 },
-  btn: { flex: 1, minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  error: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.error },
+  zones: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[3] },
+  zoneText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary, minWidth: 64 },
+  refused: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textMuted, textAlign: 'center' },
+  actions: { flexDirection: 'row', gap: spacing[3], paddingHorizontal: spacing[4], paddingTop: spacing[2] },
+  btn: { flex: 1, minHeight: 48, borderRadius: radius[3], alignItems: 'center', justifyContent: 'center' },
   btnSecondary: { backgroundColor: a.backgroundElevated },
-  btnSecondaryText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  btnSecondaryText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   btnPrimary: { backgroundColor: a.fill },
-  btnPrimaryText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.onFill },
+  btnPrimaryText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
   btnDisabled: { opacity: 0.4 },
 });

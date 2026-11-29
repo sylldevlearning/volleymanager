@@ -7,6 +7,8 @@ import { useSettingsStore, type HelpTipId } from '../../stores/settingsStore';
 import { useSettingsHydrated } from '../../hooks/useSettingsHydrated';
 import { placeBubble, tipTextKey, type Rect } from '../../features/onboarding/helpTips';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 export interface CoachMarkStep {
   id: string;
@@ -127,21 +129,21 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   spotBorder: {
     position: 'absolute',
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 2,
     borderColor: a.color,
   },
   bubble: {
     position: 'absolute',
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    padding: 16,
-    gap: 12,
+    padding: spacing[4],
+    gap: spacing[3],
   },
   text: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
     lineHeight: 22,
@@ -152,19 +154,19 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'space-between',
   },
   counter: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_500Medium',
     color: a.textSecondary,
   },
   btn: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 10,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    borderRadius: radius[3],
     backgroundColor: a.fill,
   },
   btnPressed: { opacity: 0.85 },
   btnText: {
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_700Bold',
     color: a.onFill,
   },

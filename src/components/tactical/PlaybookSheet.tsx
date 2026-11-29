@@ -14,6 +14,9 @@ import { getAllPlays, savePlay, updatePlay, deletePlay } from '../../features/ta
 import type { TacticalPlay, PlayerPosition, Arrow, TacticalCategory } from '../../models/tactical';
 import type { MatchFormat } from '../../models/match';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
+import { Button } from '../ui/Button';
 
 interface PlaybookSheetProps {
   visible: boolean;
@@ -133,7 +136,7 @@ export function PlaybookSheet({
       onRequestClose={onClose}
     >
       <Pressable style={styles.backdrop} onPress={onClose} />
-      <View style={[styles.sheet, { paddingBottom: 32 + insets.bottom }]}>
+      <View style={[styles.sheet, { paddingBottom: spacing[8] + insets.bottom }]}>
         <View style={styles.handle} />
 
         <View style={styles.sheetHeader}>
@@ -181,19 +184,12 @@ export function PlaybookSheet({
                 ))}
               </View>
             )}
-            <Pressable
-              style={[styles.saveBtn, (!saveName.trim() || saving) && styles.saveBtnDisabled]}
+            <Button
+              label={saveMode === 'update' ? '✅ ' + t('tactical.playbook.update') : '💾 ' + t('common.save')}
               onPress={handleSave}
-              disabled={!saveName.trim() || saving}
-            >
-              <Text style={styles.saveBtnText}>
-                {saving
-                  ? t('common.loading')
-                  : saveMode === 'update'
-                    ? '✅ ' + t('tactical.playbook.update')
-                    : '💾 ' + t('common.save')}
-              </Text>
-            </Pressable>
+              disabled={!saveName.trim()}
+              loading={saving}
+            />
           </View>
         ) : (
           <FlatList
@@ -288,28 +284,28 @@ const makeRowStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingLeft: 4,
-    gap: 10,
+    paddingVertical: spacing[3],
+    paddingLeft: spacing[1],
+    gap: spacing[2],
   },
-  emoji: { fontSize: 20, width: 28, textAlign: 'center' },
+  emoji: { fontSize: font.title, width: 28, textAlign: 'center' },
   info: { flex: 1 },
   name: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
   },
   meta: {
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
-  chevron: { fontSize: 20, color: a.textMuted, marginRight: 4 },
+  chevron: { fontSize: font.title, color: a.textMuted, marginRight: spacing[1] },
   actions: { flexDirection: 'row' },
-  actionBtn: { padding: 10 },
-  editText: { fontSize: 16 },
-  deleteText: { fontSize: 16 },
+  actionBtn: { padding: spacing[2] },
+  editText: { fontSize: font.body },
+  deleteText: { fontSize: font.body },
 });
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
@@ -319,87 +315,87 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   sheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 16,
-    paddingBottom: 32,
+    borderTopLeftRadius: radius[6],
+    borderTopRightRadius: radius[6],
+    paddingHorizontal: spacing[4],
+    paddingBottom: spacing[8],
     maxHeight: '75%',
   },
   handle: {
     width: 40,
     height: 4,
     backgroundColor: a.backgroundHover,
-    borderRadius: 2,
+    borderRadius: radius[1],
     alignSelf: 'center',
-    marginTop: 12,
-    marginBottom: 16,
+    marginTop: spacing[3],
+    marginBottom: spacing[4],
   },
   sheetHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
-    gap: 12,
+    marginBottom: spacing[4],
+    gap: spacing[3],
   },
   title: {
     flex: 1,
-    fontSize: 17,
+    fontSize: font.headline,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
   modeToggle: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.backgroundElevated,
   },
   modeToggleText: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textSecondary,
   },
   list: { maxHeight: 460 },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textMuted,
     letterSpacing: 0.5,
-    paddingVertical: 8,
+    paddingVertical: spacing[2],
   },
   sectionDivider: {
     height: 1,
     backgroundColor: a.backgroundElevated,
-    marginVertical: 8,
+    marginVertical: spacing[2],
   },
   emptyText: {
     color: a.textMuted,
     fontFamily: 'Inter_400Regular',
     textAlign: 'center',
-    paddingVertical: 24,
+    paddingVertical: spacing[6],
   },
-  saveForm: { gap: 12 },
+  saveForm: { gap: spacing[3] },
   input: {
     backgroundColor: a.backgroundElevated,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    borderRadius: radius[3],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
     color: a.textPrimary,
     fontFamily: 'Inter_400Regular',
-    fontSize: 15,
+    fontSize: font.body,
     borderWidth: 1,
     borderColor: a.backgroundHover,
   },
   categoryRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: spacing[1],
   },
   catChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
+    gap: spacing[1],
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
   },
   catChipActive: {
@@ -407,24 +403,11 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderWidth: 1,
     borderColor: a.color + '50',
   },
-  catEmoji: { fontSize: 13 },
+  catEmoji: { fontSize: font.label },
   catText: {
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textMuted,
   },
   catTextActive: { color: a.color },
-  saveBtn: {
-    height: 50,
-    borderRadius: 12,
-    backgroundColor: a.fill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  saveBtnDisabled: { opacity: 0.4 },
-  saveBtnText: {
-    fontSize: 15,
-    fontFamily: 'Inter_700Bold',
-    color: a.onFill,
-  },
 });

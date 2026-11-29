@@ -2,6 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '../ui/Text';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface SetScore {
   home: number;
@@ -55,17 +57,17 @@ export function SetTracker({ setScores, currentSetNumber, maxSets }: SetTrackerP
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing[2],
     justifyContent: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: spacing[4],
   },
-  containerCompact: { gap: 4, paddingHorizontal: 8 },
-  setSlotCompact: { minWidth: 44, paddingHorizontal: 6 },
+  containerCompact: { gap: spacing[1], paddingHorizontal: spacing[2] },
+  setSlotCompact: { minWidth: 44, paddingHorizontal: spacing[1] },
   setSlot: {
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -79,27 +81,27 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderColor: a.backgroundHover,
   },
   setLabel: {
-    fontSize: 10,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 2,
+    marginBottom: spacing.half,
   },
   setScore: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
   },
   dot: {
     width: 6,
     height: 6,
-    borderRadius: 3,
+    borderRadius: radius[1],
     backgroundColor: a.fill,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
   dash: {
-    fontSize: 12,
+    fontSize: font.caption,
     color: a.textMuted,
   },
 });

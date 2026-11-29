@@ -8,6 +8,8 @@ import { getTournamentBundle, renameTournamentTeam } from '../../../src/services
 import type { TournamentTeam } from '../../../src/models/tournament';
 import { finishedTeamIds } from '../../../src/features/tournament/phases';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius } from '../../../src/theme/tokens';
 
 /** Rename the teams of a tournament — saved when leaving the field. */
 export default function TournamentTeamsScreen() {
@@ -86,17 +88,17 @@ export default function TournamentTeamsScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  list: { padding: 16, gap: 8 },
-  hint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: 8 },
-  row: { padding: 8, borderRadius: 12, borderWidth: 1, borderColor: a.backgroundElevated, backgroundColor: a.backgroundSurface, gap: 4 },
+  list: { padding: spacing[4], gap: spacing[2] },
+  hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: spacing[2] },
+  row: { padding: spacing[2], borderRadius: radius[3], borderWidth: 1, borderColor: a.backgroundElevated, backgroundColor: a.backgroundSurface, gap: spacing[1] },
   rowError: { borderColor: a.error },
-  line: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dot: { width: 14, height: 14, borderRadius: 7 },
+  line: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  dot: { width: 14, height: 14, borderRadius: radius[2] },
   badge: {
-    fontSize: 11, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
-    paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, backgroundColor: 'rgba(46, 160, 67, 0.15)',
+    fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
+    paddingHorizontal: spacing[2], paddingVertical: spacing.half, borderRadius: radius[2], backgroundColor: 'rgba(46, 160, 67, 0.15)',
   },
-  input: { flex: 1, fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary, paddingVertical: 8 },
-  error: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.error, marginLeft: 24 },
-  saved: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.success, marginLeft: 24 },
+  input: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, paddingVertical: spacing[2] },
+  error: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.error, marginLeft: spacing[6] },
+  saved: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.success, marginLeft: spacing[6] },
 });

@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { ScanQrCode } from 'lucide-react-native';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface QrScannerProps {
   /** Text over the camera */
@@ -70,16 +72,16 @@ const FRAME = 240;
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   flex: { flex: 1 },
-  centered: { alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  overlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 20 },
-  frame: { width: FRAME, height: FRAME, borderRadius: 20, borderWidth: 3, borderColor: '#fff' },
+  centered: { alignItems: 'center', justifyContent: 'center', padding: spacing[6], gap: spacing[3] },
+  overlay: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: spacing[5] },
+  frame: { width: FRAME, height: FRAME, borderRadius: radius[5], borderWidth: 3, borderColor: '#fff' },
   aim: {
-    fontSize: 15, fontFamily: 'Inter_600SemiBold', color: '#fff', textAlign: 'center',
-    paddingHorizontal: 16, paddingVertical: 8, borderRadius: 10, backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: '#fff', textAlign: 'center',
+    paddingHorizontal: spacing[4], paddingVertical: spacing[2], borderRadius: radius[3], backgroundColor: 'rgba(0, 0, 0, 0.55)',
   },
-  title: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  text: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
-  primary: { backgroundColor: a.fill, paddingVertical: 16, paddingHorizontal: 24, borderRadius: 14, alignItems: 'center', alignSelf: 'stretch' },
-  primaryText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  text: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
+  primary: { backgroundColor: a.fill, paddingVertical: spacing[4], paddingHorizontal: spacing[6], borderRadius: radius[4], alignItems: 'center', alignSelf: 'stretch' },
+  primaryText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
   pressed: { opacity: 0.85 },
 });
