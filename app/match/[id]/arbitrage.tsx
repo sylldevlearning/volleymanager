@@ -761,7 +761,7 @@ export default function ArbitrageScreen() {
         />
         <View style={styles.scoreSeparator}>
           <Text style={styles.setsScore}>{leftData.setsWon} - {rightData.setsWon}</Text>
-          <Text style={styles.setLabel}>SETS</Text>
+          <Text style={styles.setLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.sets')}</Text>
           {!lineupSetupMode && (
             <Animated.Image
               source={BALL_IMG}
@@ -858,14 +858,14 @@ export default function ArbitrageScreen() {
                 onPress={() => { setSubSide(leftData.side); setPreselectedOut(null); setShowSubSheet(true); }}
                 accessibilityRole="button"
               >
-                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('match.substitution')}</Text>
+                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.substitution')}</Text>
               </Pressable>
               <Pressable
                 style={styles.subBtn}
                 onPress={() => { setSubSide(rightData.side); setPreselectedOut(null); setShowSubSheet(true); }}
                 accessibilityRole="button"
               >
-                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('match.substitution')}</Text>
+                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.substitution')}</Text>
               </Pressable>
               <CounterPill
                 label={rightData.team.shortName ?? rightData.team.name.slice(0, 3).toUpperCase()}
@@ -890,7 +890,7 @@ export default function ArbitrageScreen() {
                 accessibilityRole="button"
               >
                 <AlertTriangle size={14} color={colors.warning} />
-                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('sanction.button')}</Text>
+                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('sanction.button')}</Text>
               </Pressable>
               <Pressable
                 style={styles.sanctionBtn}
@@ -898,7 +898,7 @@ export default function ArbitrageScreen() {
                 accessibilityRole="button"
               >
                 <AlertTriangle size={14} color={colors.warning} />
-                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('sanction.button')}</Text>
+                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('sanction.button')}</Text>
               </Pressable>
               <TimeoutButton
                 label={t('arbitrage.timeoutButton')}
@@ -1120,7 +1120,7 @@ function TimeoutButton({ label, color, onPress }: { label: string; color: string
       accessibilityLabel={label}
     >
       <Timer size={14} color={color} />
-      <Text style={[styles.timeoutBtnText, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{label}</Text>
+      <Text style={[styles.timeoutBtnText, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{label}</Text>
     </Pressable>
   );
 }
@@ -1190,7 +1190,7 @@ function ActionButton({
         style={[styles.actionText, danger && { color: colors.error }]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        minimumFontScale={0.85}
       >
         {label}
       </Text>
@@ -1213,7 +1213,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   scoreSeparator: { alignItems: 'center', gap: spacing[1], width: 56, position: 'relative', overflow: 'visible' },
   setsScore: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1 },
+  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1, textTransform: 'uppercase' },
   serveBall: { position: 'absolute', top: '50%', marginTop: -11, left: '50%', marginLeft: -11, width: 22, height: 22 },
 
   courtLabelsRow: {
@@ -1270,7 +1270,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderColor: a.backgroundElevated,
     alignItems: 'center',
   },
-  subBtnText: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  subBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
 
   sanctionRow: {
     flexDirection: 'row',
@@ -1290,7 +1290,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderWidth: 1,
     borderColor: a.warning + '40',
   },
-  sanctionBtnText: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.warning },
+  sanctionBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.warning },
   bannerAnchor: { height: 0, zIndex: 50, elevation: 6 },
   timeoutBtn: {
     flex: 1,
@@ -1304,7 +1304,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderWidth: 1,
   },
   timeoutBtnPressed: { opacity: 0.7 },
-  timeoutBtnText: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold' },
+  timeoutBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold' },
 
   pill: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   pillReversed: { flexDirection: 'row-reverse' },
@@ -1335,7 +1335,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   actionBtnDanger: { borderColor: a.error + '40' },
   actionBtnDisabled: { opacity: 0.4 },
   actionBtnPressed: { opacity: 0.7 },
-  actionText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
 
   serveChoiceContainer: { flex: 1, justifyContent: 'center', padding: spacing[6], gap: spacing[4] },
   serveChoiceSubtitle: {

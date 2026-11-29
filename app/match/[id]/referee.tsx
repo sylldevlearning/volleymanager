@@ -470,7 +470,7 @@ export default function RefereeScreen() {
 
         <View style={styles.scoreSeparator}>
           <Text style={styles.setsScore}>{setsHome} - {setsAway}</Text>
-          <Text style={styles.setLabel}>SETS</Text>
+          <Text style={styles.setLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.sets')}</Text>
         </View>
 
         <ScoreButton
@@ -808,7 +808,7 @@ function AttributionStrip({
                 accessibilityRole="radio"
                 accessibilityState={{ selected: isSelected }}
               >
-                <Text style={[attrStyles.actionText, isSelected && { color: colors.error }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{label}</Text>
+                <Text style={[attrStyles.actionText, isSelected && { color: colors.error }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{label}</Text>
               </Pressable>
             );
           })}
@@ -865,7 +865,7 @@ const makeAttrStyles = (a: AppTheme) => StyleSheet.create({
     borderWidth: 1,
     borderColor: 'transparent',
   },
-  actionText: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
 });
 
 function SubIndicator({
@@ -931,7 +931,7 @@ function ActionButton({
         style={[styles.actionText, danger && { color: colors.error }]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        minimumFontScale={0.85}
       >
         {label}
       </Text>
@@ -992,7 +992,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   scoreSeparator: { alignItems: 'center', justifyContent: 'center', gap: spacing[1], width: 56 },
   setsScore: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1 },
+  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1, textTransform: 'uppercase' },
   serviceRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1029,13 +1029,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   subGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   subGroupReversed: { flexDirection: 'row-reverse' },
   subGroupFull: { opacity: 0.4 },
-  subLabel: { fontSize: font.caption, fontFamily: 'Inter_700Bold' },
+  subLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold' },
   subDots: { flexDirection: 'row', gap: spacing.half },
   subDot: { width: 7, height: 7, borderRadius: 3.5 },
   subInf: { fontSize: font.label, color: a.textMuted, fontFamily: 'Inter_700Bold' },
   timeoutGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   timeoutGroupReversed: { flexDirection: 'row-reverse' },
-  timeoutLabel: { fontSize: font.label, fontFamily: 'Inter_700Bold' },
+  timeoutLabel: { fontSize: font.label, fontFamily: 'Inter_600SemiBold' },
   timeoutDots: { flexDirection: 'row', gap: spacing[1] },
   timeoutDot: { width: 10, height: 10, borderRadius: radius[2] },
   timeoutInf: { fontSize: font.body, color: a.textMuted, fontFamily: 'Inter_700Bold' },
@@ -1061,7 +1061,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   actionBtnDanger: { borderColor: a.error + '40' },
   actionBtnDisabled: { opacity: 0.5 },
   actionBtnPressed: { opacity: 0.7 },
-  actionText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   setEndBanner: {
     flexDirection: 'row',
     alignItems: 'center',
