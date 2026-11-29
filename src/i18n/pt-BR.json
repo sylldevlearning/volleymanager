@@ -446,7 +446,12 @@
       "clearAll": "Apagar tudo",
       "tracedArrow": "Seta desenhada",
       "link": "🔗 Vincular",
-      "linkActive": "🔗 Grupo {{number}}"
+      "linkActive": "🔗 Grupo {{number}}",
+      "short": {
+        "move": "Mover",
+        "arrow": "Seta",
+        "pencil": "Lápis"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Carregar uma jogada",

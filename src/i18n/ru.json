@@ -452,7 +452,12 @@
       "clearAll": "Очистить всё",
       "tracedArrow": "Рисованная стрелка",
       "link": "🔗 Связать",
-      "linkActive": "🔗 Группа {{number}}"
+      "linkActive": "🔗 Группа {{number}}",
+      "short": {
+        "move": "Двигать",
+        "arrow": "Стрелка",
+        "pencil": "Карандаш"
+      }
     },
     "menu": "Меню",
     "loadPlay": "Загрузить комбинацию",

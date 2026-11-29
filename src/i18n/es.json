@@ -446,7 +446,12 @@
       "clearAll": "Borrar todo",
       "tracedArrow": "Flecha trazada",
       "link": "🔗 Vincular",
-      "linkActive": "🔗 Grupo {{number}}"
+      "linkActive": "🔗 Grupo {{number}}",
+      "short": {
+        "move": "Mover",
+        "arrow": "Flecha",
+        "pencil": "Lápiz"
+      }
     },
     "menu": "Menú",
     "loadPlay": "Cargar una jugada",

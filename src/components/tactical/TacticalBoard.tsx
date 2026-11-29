@@ -1359,6 +1359,32 @@ export function TacticalBoard({
                 <Text style={styles.menuItemIcon}>💾</Text>
                 <Text style={styles.menuItemText}>{t('tactical.savePlay')}</Text>
               </Pressable>
+              {matchId && (
+                <>
+                  <View style={styles.menuDivider} />
+                  <Pressable
+                    style={styles.menuItem}
+                    onPress={() => { setShowMenu(false); handleSyncFromMatch(); }}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.menuItemIcon}>🔄</Text>
+                    <Text style={styles.menuItemText}>{t('tactical.syncFromMatch')}</Text>
+                  </Pressable>
+                </>
+              )}
+              {canApply && (
+                <>
+                  <View style={styles.menuDivider} />
+                  <Pressable
+                    style={styles.menuItem}
+                    onPress={() => { setShowMenu(false); handleApplyPress(); }}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.menuItemIcon}>✅</Text>
+                    <Text style={[styles.menuItemText, { color: colors.success }]}>{t('tactical.apply.button')}</Text>
+                  </Pressable>
+                </>
+              )}
               <View style={styles.menuDivider} />
               <Pressable
                 style={styles.menuItem}
@@ -1508,9 +1534,6 @@ export function TacticalBoard({
             onAdvanceGroup={handleAdvanceGroup}
             onResetGroup={handleResetGroup}
             onUndoDrawing={undoLastDrawing}
-            onClearAll={() => { clearArrows(); handleReset(); }}
-            onSyncFromMatch={matchId ? handleSyncFromMatch : undefined}
-            onApplyToMatch={canApply ? handleApplyPress : undefined}
           />
         </View>
 

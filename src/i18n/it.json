@@ -446,7 +446,12 @@
       "clearAll": "Cancella tutto",
       "tracedArrow": "Freccia disegnata",
       "link": "🔗 Collega",
-      "linkActive": "🔗 Gruppo {{number}}"
+      "linkActive": "🔗 Gruppo {{number}}",
+      "short": {
+        "move": "Sposta",
+        "arrow": "Freccia",
+        "pencil": "Matita"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Carica uno schema",

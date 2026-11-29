@@ -446,7 +446,12 @@
       "clearAll": "Clear all",
       "tracedArrow": "Traced arrow",
       "link": "🔗 Link",
-      "linkActive": "🔗 Group {{number}}"
+      "linkActive": "🔗 Group {{number}}",
+      "short": {
+        "move": "Move",
+        "arrow": "Arrow",
+        "pencil": "Pencil"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Load play",

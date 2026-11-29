@@ -452,7 +452,12 @@
       "clearAll": "Wyczyść wszystko",
       "tracedArrow": "Strzałka rysowana",
       "link": "🔗 Połącz",
-      "linkActive": "🔗 Grupa {{number}}"
+      "linkActive": "🔗 Grupa {{number}}",
+      "short": {
+        "move": "Przesuń",
+        "arrow": "Strzałka",
+        "pencil": "Ołówek"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Wczytaj zagrywkę",

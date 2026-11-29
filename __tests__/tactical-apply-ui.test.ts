@@ -40,8 +40,8 @@ describe('"Appliquer au match" — texts', () => {
 describe('"Appliquer au match" — wiring', () => {
   const board = read('src/components/tactical/TacticalBoard.tsx');
 
-  it('shows the button from a match only', () => {
-    expect(board).toMatch(/onApplyToMatch=\{canApply \? handleApplyPress : undefined\}/);
+  it('shows the button from a match only (⋮ menu since 1.3)', () => {
+    expect(board).toMatch(/\{canApply && \([\s\S]{0,400}handleApplyPress\(\)[\s\S]{0,300}t\('tactical\.apply\.button'\)/);
   });
 
   it('asks before leaving the board with changes', () => {

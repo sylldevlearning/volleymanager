@@ -446,7 +446,12 @@
       "clearAll": "Alles löschen",
       "tracedArrow": "Freihandpfeil",
       "link": "🔗 Verknüpfen",
-      "linkActive": "🔗 Gruppe {{number}}"
+      "linkActive": "🔗 Gruppe {{number}}",
+      "short": {
+        "move": "Bewegen",
+        "arrow": "Pfeil",
+        "pencil": "Stift"
+      }
     },
     "menu": "Menü",
     "loadPlay": "Spielzug laden",

@@ -446,7 +446,12 @@
       "clearAll": "すべて消す",
       "tracedArrow": "手描き矢印",
       "link": "🔗 リンク",
-      "linkActive": "🔗 グループ {{number}}"
+      "linkActive": "🔗 グループ {{number}}",
+      "short": {
+        "move": "移動",
+        "arrow": "矢印",
+        "pencil": "ペン"
+      }
     },
     "menu": "メニュー",
     "loadPlay": "プレーを読み込む",

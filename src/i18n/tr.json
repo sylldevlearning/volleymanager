@@ -446,7 +446,12 @@
       "clearAll": "Tümünü sil",
       "tracedArrow": "Çizilmiş ok",
       "link": "🔗 Bağla",
-      "linkActive": "🔗 Grup {{number}}"
+      "linkActive": "🔗 Grup {{number}}",
+      "short": {
+        "move": "Taşı",
+        "arrow": "Ok",
+        "pencil": "Kalem"
+      }
     },
     "menu": "Menü",
     "loadPlay": "Oyun yükle",

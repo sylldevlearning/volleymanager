@@ -446,7 +446,12 @@
       "clearAll": "全部清除",
       "tracedArrow": "手绘箭头",
       "link": "🔗 关联",
-      "linkActive": "🔗 第 {{number}} 组"
+      "linkActive": "🔗 第 {{number}} 组",
+      "short": {
+        "move": "移动",
+        "arrow": "箭头",
+        "pencil": "画笔"
+      }
     },
     "menu": "菜单",
     "loadPlay": "载入战术",

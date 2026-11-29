@@ -446,7 +446,12 @@
       "clearAll": "Tout effacer",
       "tracedArrow": "Flèche tracée",
       "link": "🔗 Mouvements",
-      "linkActive": "🔗 Temps {{number}}"
+      "linkActive": "🔗 Temps {{number}}",
+      "short": {
+        "move": "Déplacer",
+        "arrow": "Flèche",
+        "pencil": "Crayon"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Charger un schéma",
