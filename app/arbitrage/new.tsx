@@ -22,7 +22,7 @@ import { FORMAT_PROFILES, applyPreset, defaultArbitrageConfig, isOfficial, prese
 import { validateAdHocTeam, validateAdHocRules, type AdHocTeamDraft } from '../../src/utils/adHocSetupValidation';
 import { createAdHocMatch } from '../../src/services/adHocMatchService';
 import type { AdHocTeamInput } from '../../src/services/adHocMatchService';
-import { palette, spacing, radius } from '../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { Button } from '../../src/components/ui/Button';
@@ -566,7 +566,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   tabButtonTextActive: { color: a.textPrimary, fontFamily: 'Inter_700Bold' },
   tabDot: { width: 8, height: 8, borderRadius: radius[1] },
 
-  scroll: { padding: spacing[5], paddingBottom: spacing[10] },
+  scroll: { ...readableWidth, padding: spacing[5], paddingBottom: spacing[10] },
   input: {
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
@@ -625,5 +625,5 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     marginBottom: spacing[4], textTransform: 'uppercase', letterSpacing: 0.5,
   },
 
-  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

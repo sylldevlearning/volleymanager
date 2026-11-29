@@ -12,7 +12,7 @@ import type { Team } from '../../src/models/team';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 
 interface TeamWithCount {
   team: Team;
@@ -92,7 +92,7 @@ export default function TeamsScreen() {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing[4], paddingTop: spacing[2] },
-  list: { padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
+  list: { ...readableWidth, padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
   empty: { alignItems: 'center', paddingTop: spacing[20], gap: spacing[3] },
   emptyTitle: { fontSize: font.headline, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   emptyDesc: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textMuted },

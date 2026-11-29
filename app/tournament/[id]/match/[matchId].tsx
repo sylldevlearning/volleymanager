@@ -20,7 +20,7 @@ import { matchQrOf } from '../../../../src/features/tournament/matchQr';
 import type { SetScore, TournamentTeam } from '../../../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
-import { spacing, radius } from '../../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../../src/theme/tokens';
 
 type Row = [string, string];
 
@@ -257,7 +257,7 @@ export default function TournamentMatchScreen() {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   flex: { flex: 1 },
-  scroll: { padding: spacing[4], paddingBottom: spacing[8] },
+  scroll: { ...readableWidth, padding: spacing[4], paddingBottom: spacing[8] },
   title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   meta: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing[1] },
   validated: {
@@ -298,7 +298,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     paddingVertical: spacing[3], paddingHorizontal: spacing[2], borderRadius: radius[3], borderWidth: 1, borderColor: a.backgroundElevated,
   },
   forfeitText: { flexShrink: 1, fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.warning },
-  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   validate: { backgroundColor: a.fill, paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center' },
   validateText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
   pressed: { opacity: 0.85 },

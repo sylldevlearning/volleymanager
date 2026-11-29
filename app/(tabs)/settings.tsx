@@ -17,7 +17,7 @@ import { isPrivacyOptionsRequired, openPrivacyOptions } from '../../src/features
 import type { Appearance } from '../../src/theme/colors';
 import { DriveBackupSection } from '../../src/components/settings/DriveBackupSection';
 import { isDriveAvailable } from '../../src/features/backup/googleAccount';
-import { palette, spacing, radius } from '../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 
@@ -294,7 +294,7 @@ function LanguageOption({
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4] },
+  scroll: { ...readableWidth, padding: spacing[4] },
   topBar: { flexDirection: 'row', justifyContent: 'flex-end', marginBottom: spacing[1] },
   section: { marginBottom: spacing[5] },
   sectionHint: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textMuted, marginTop: spacing[1], paddingHorizontal: spacing[1] },

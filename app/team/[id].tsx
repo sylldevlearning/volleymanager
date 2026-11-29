@@ -22,7 +22,7 @@ import { ScannerSheet } from '../../src/features/scanner/ScannerSheet';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 const POSITIONS: PPos[] = ['setter', 'outside', 'opposite', 'middle', 'libero', 'universal'];
@@ -372,7 +372,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     marginTop: spacing[1],
   },
   deleteBtn: { padding: spacing[4] },
-  list: { padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
+  list: { ...readableWidth, padding: spacing[4], gap: spacing[2], paddingBottom: spacing[20] },
   emptyText: {
     textAlign: 'center',
     color: a.textMuted,

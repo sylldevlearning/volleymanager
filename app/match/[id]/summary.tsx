@@ -30,7 +30,7 @@ import { getPlayerDisplayName } from '../../../src/features/players/player-helpe
 import { RadarChart } from '../../../src/components/stats/RadarChart';
 import { Button } from '../../../src/components/ui/Button';
 import { Section } from '../../../src/components/ui/Section';
-import { palette, spacing, radius } from '../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../../src/theme/tokens';
 import { useInterstitialAd } from '../../../src/components/ads/useInterstitialAd';
 import { maybeRequestReview } from '../../../src/features/review/reviewPrompt';
 import { encodeResultQr, resultQrOf } from '../../../src/features/tournament/matchQr';
@@ -380,7 +380,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.background,
   },
   loadingText: { color: a.textSecondary, fontFamily: 'Inter_400Regular' },
-  scroll: { padding: spacing[5], gap: spacing[4] },
+  scroll: { ...readableWidth, padding: spacing[5], gap: spacing[4] },
   winnerLabel: {
     fontSize: font.caption,
     fontFamily: 'Inter_700Bold',

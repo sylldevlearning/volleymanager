@@ -17,7 +17,7 @@ import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { AdBanner } from '../../src/components/ads/AdBanner';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 
 type StatusFilter = 'all' | 'live' | 'finished';
 
@@ -347,7 +347,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   teamDot: { width: 7, height: 7, borderRadius: 3.5 },
 
-  list: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[20] },
+  list: { ...readableWidth, padding: spacing[4], gap: spacing[3], paddingBottom: spacing[20] },
   columnWrapper: { gap: spacing[3] },
   empty: {
     flex: 1,

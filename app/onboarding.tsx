@@ -19,7 +19,7 @@ import { TacticalBoardIcon } from '../src/components/ui/TacticalBoardIcon';
 import { useSettingsStore } from '../src/stores/settingsStore';
 import { useAppTheme, useThemedStyles, type AppTheme } from '../src/theme/useAppTheme';
 import { font } from '../src/theme/typography';
-import { spacing, radius } from '../src/theme/tokens';
+import { spacing, radius, readableWidth, CONTENT_MAX_WIDTH } from '../src/theme/tokens';
 import { Button } from '../src/components/ui/Button';
 
 const ICON_SIZE = 56;
@@ -164,20 +164,20 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing[3],
   },
-  title: {
+  title: { maxWidth: CONTENT_MAX_WIDTH,
     fontSize: font.display,
     fontFamily: 'Inter_900Black',
     color: a.textPrimary,
     textAlign: 'center',
   },
-  body: {
+  body: { maxWidth: CONTENT_MAX_WIDTH,
     fontSize: font.headline,
     fontFamily: 'Inter_400Regular',
     color: a.textSecondary,
     textAlign: 'center',
     lineHeight: 24,
   },
-  footer: {
+  footer: { ...readableWidth,
     paddingHorizontal: spacing[6],
     paddingBottom: spacing[6],
     gap: spacing[5],

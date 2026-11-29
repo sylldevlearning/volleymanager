@@ -25,7 +25,7 @@ import {
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 type FormatOption = { id: MatchFormat; label: string };
@@ -306,7 +306,7 @@ function ConfigRow({ label, value }: { label: string; value: string }) {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: spacing[4], paddingTop: spacing[2] },
-  scroll: { padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
+  scroll: { ...readableWidth, padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
   section: { marginBottom: spacing[5] },
   sectionTitle: {
     fontSize: font.label,

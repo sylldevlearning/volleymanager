@@ -9,7 +9,7 @@ import { getTournamentBundle, type TournamentBundle } from '../../../../src/serv
 import { roundSummary } from '../../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
-import { spacing, radius } from '../../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../../src/theme/tokens';
 
 /**
  * "Tour N terminé": ranking of the mixing round and the pools of the next one.
@@ -90,7 +90,7 @@ export default function TournamentRoundScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[8] },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[3], paddingBottom: spacing[8] },
   banner: {
     flexDirection: 'row', alignItems: 'center', gap: spacing[2], padding: spacing[4], borderRadius: radius[4],
     backgroundColor: 'rgba(46, 160, 67, 0.12)',

@@ -14,7 +14,7 @@ import { justFinished, resultRoute } from '../../../src/features/tournament/phas
 import { showFinished } from '../../../src/components/tournament/showFinished';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
 
 /** Organiser: scans the referee's result QR, checks it, then records it like a typed score. */
 export default function ScanResultScreen() {
@@ -182,7 +182,7 @@ export default function ScanResultScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4], gap: spacing[4] },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[4] },
   errorBox: {
     flexDirection: 'row', alignItems: 'flex-start', gap: spacing[2], padding: spacing[4], borderRadius: radius[3],
     backgroundColor: a.muted,
@@ -208,7 +208,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   warningText: { flex: 1, fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, lineHeight: 21 },
   info: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.success, textAlign: 'center' },
-  footer: { padding: spacing[4], gap: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, padding: spacing[4], gap: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   primary: { backgroundColor: a.fill, paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center' },
   primaryText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
   secondary: { paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center', borderWidth: 1, borderColor: a.backgroundElevated },

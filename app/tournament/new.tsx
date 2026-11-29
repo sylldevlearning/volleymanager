@@ -28,7 +28,7 @@ import {
 import type { TournamentTemplate } from '../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -208,11 +208,11 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   progressSegment: { flex: 1, height: 4, borderRadius: radius[1], backgroundColor: a.backgroundElevated },
   progressSegmentDone: { backgroundColor: a.fill },
   progressText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  scroll: { padding: spacing[4], paddingBottom: spacing[8] },
+  scroll: { ...readableWidth, padding: spacing[4], paddingBottom: spacing[8] },
   errors: { paddingHorizontal: spacing[4], paddingVertical: spacing[3], gap: spacing.half, backgroundColor: 'rgba(248, 81, 73, 0.12)' },
   errorsTitle: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.error, marginBottom: spacing.half },
   errorText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 20 },
-  footer: { flexDirection: 'row', gap: spacing[2], padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, flexDirection: 'row', gap: spacing[2], padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   nextButton: { flex: 1 },
   laterButton: {
     flex: 1, paddingVertical: spacing[4], paddingHorizontal: spacing[3], borderRadius: radius[4], alignItems: 'center', justifyContent: 'center',

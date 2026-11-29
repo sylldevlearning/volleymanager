@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createTeam } from '../../src/services/teamService';
-import { jerseyColors, spacing, radius } from '../../src/theme/tokens';
+import { jerseyColors, spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { Button } from '../../src/components/ui/Button';
@@ -122,7 +122,7 @@ function FormField({
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
+  scroll: { ...readableWidth, padding: spacing[5], gap: 0, paddingBottom: spacing[10] },
   field: { marginBottom: spacing[5] },
   fieldLabel: {
     fontSize: font.label,

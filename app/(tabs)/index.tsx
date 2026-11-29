@@ -16,7 +16,7 @@ import { getInProgressAdHocMatch, updateMatchStatus } from '../../src/services/m
 import { createQuickMatch } from '../../src/services/quickMatchService';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 
 export default function HomeScreen() {
   const colors = useAppTheme();
@@ -215,7 +215,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
     backgroundColor: a.background,
   },
-  scroll: {
+  scroll: { ...readableWidth,
     paddingHorizontal: spacing[5],
     paddingBottom: spacing[8],
   },
@@ -384,7 +384,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.backgroundElevated,
     marginLeft: spacing[4],
   },
-  footer: {
+  footer: { ...readableWidth,
     marginTop: spacing[6],
     fontSize: font.label,
     fontFamily: 'Inter_400Regular',

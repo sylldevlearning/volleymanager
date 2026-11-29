@@ -11,7 +11,7 @@ import { dateFromTime, timeFromDate } from '../../../src/features/tournament/wiz
 import type { TournamentSchedule } from '../../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
 import { Button } from '../../../src/components/ui/Button';
 
 /** Courts and times changed during the day: matches still to play are placed again. */
@@ -67,12 +67,12 @@ export default function TournamentScheduleScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4] },
+  scroll: { ...readableWidth, padding: spacing[4] },
   hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: spacing[3] },
   inline: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing[3], paddingVertical: spacing[2],
     borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
   label: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

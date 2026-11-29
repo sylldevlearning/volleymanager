@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getTournamentBundle, type TournamentBundle } from '../../../src/services/tournamentService';
 import { levelsSummary } from '../../../src/features/tournament/phases';
-import { palette, spacing, radius } from '../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 
@@ -56,7 +56,7 @@ export default function TournamentLevelsScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4], gap: spacing[4], paddingBottom: spacing[8] },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[4], paddingBottom: spacing[8] },
   hint: { fontSize: font.headline, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 24, textAlign: 'center', paddingVertical: spacing[10] },
   card: { borderRadius: radius[4], borderWidth: 2, overflow: 'hidden', backgroundColor: a.backgroundSurface },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing[4], paddingVertical: spacing[3] },

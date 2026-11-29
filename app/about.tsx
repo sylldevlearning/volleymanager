@@ -8,7 +8,7 @@ import { Info } from 'lucide-react-native';
 import { APP_VERSION, COMPANY } from '../src/utils/constants';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../src/theme/useAppTheme';
 import { font } from '../src/theme/typography';
-import { spacing, radius } from '../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../src/theme/tokens';
 
 export default function AboutScreen() {
   const colors = useAppTheme();
@@ -46,7 +46,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   heroEmoji: { width: 72, height: 72 },
   heroName: { fontSize: font.display, fontFamily: 'Inter_900Black', color: a.textPrimary, marginTop: spacing[2] },
   heroVersion: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textMuted },
-  section: { paddingHorizontal: spacing[4], gap: spacing[4] },
+  section: { ...readableWidth, paddingHorizontal: spacing[4], gap: spacing[4] },
   card: {
     backgroundColor: a.backgroundSurface,
     borderRadius: radius[4],

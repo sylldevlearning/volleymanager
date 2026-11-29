@@ -12,7 +12,7 @@ import { getTournaments } from '../../src/services/tournamentService';
 import type { Tournament } from '../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 export default function TournamentListScreen() {
@@ -96,7 +96,7 @@ export default function TournamentListScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  list: { padding: spacing[4], gap: spacing[3], flexGrow: 1 },
+  list: { ...readableWidth, padding: spacing[4], gap: spacing[3], flexGrow: 1 },
   scanButton: {
     flexDirection: 'row', alignItems: 'center', gap: spacing[3], marginHorizontal: spacing[4], marginTop: spacing[4],
     padding: spacing[4], borderRadius: radius[4], backgroundColor: 'rgba(46, 160, 67, 0.10)',
@@ -120,5 +120,5 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   statusFinished: { backgroundColor: a.backgroundElevated },
   statusText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.success },
   statusTextFinished: { color: a.textSecondary },
-  footer: { padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  footer: { ...readableWidth, padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
 });

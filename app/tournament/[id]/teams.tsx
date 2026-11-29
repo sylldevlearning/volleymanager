@@ -9,7 +9,7 @@ import type { TournamentTeam } from '../../../src/models/tournament';
 import { finishedTeamIds } from '../../../src/features/tournament/phases';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
 
 /** Rename the teams of a tournament — saved when leaving the field. */
 export default function TournamentTeamsScreen() {
@@ -88,7 +88,7 @@ export default function TournamentTeamsScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  list: { padding: spacing[4], gap: spacing[2] },
+  list: { ...readableWidth, padding: spacing[4], gap: spacing[2] },
   hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, marginBottom: spacing[2] },
   row: { padding: spacing[2], borderRadius: radius[3], borderWidth: 1, borderColor: a.backgroundElevated, backgroundColor: a.backgroundSurface, gap: spacing[1] },
   rowError: { borderColor: a.error },

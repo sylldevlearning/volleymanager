@@ -23,7 +23,7 @@ import {
 import { finishedTeamIds, phaseStatuses, type PhaseInfo, type PhaseStatus } from '../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
 
 type Tab = 'planning' | 'matches' | 'standings';
 type StatusFilter = 'all' | 'toPlay' | 'done';
@@ -359,7 +359,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   tabActive: { backgroundColor: a.backgroundElevated },
   tabText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   tabTextActive: { fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  list: { paddingHorizontal: spacing[4], paddingBottom: spacing[8] },
+  list: { ...readableWidth, paddingHorizontal: spacing[4], paddingBottom: spacing[8] },
   sectionTitle: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: spacing[3], marginBottom: spacing[1] },
   item: { marginBottom: spacing[2] },
   filters: { gap: spacing[2], marginBottom: spacing[2] },

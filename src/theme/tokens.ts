@@ -76,3 +76,10 @@ export const radius = {
   6: 24,
   full: 9999,
 } as const;
+
+/**
+ * Lists, forms and settings stop at a readable width on tablets (docs/plans/1.3.md
+ * §1.4 n°7): full width on phones, 720 dp centred on larger screens.
+ */
+export const CONTENT_MAX_WIDTH = 720;
+export const readableWidth = { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' } as const;

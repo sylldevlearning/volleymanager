@@ -13,7 +13,7 @@ import type { Match, MatchSet } from '../../../src/models/match';
 import { MirrorBar } from '../../../src/components/charts/MirrorBar';
 import { TopPerformerCard } from '../../../src/components/charts/TopPerformerCard';
 import { StatCard } from '../../../src/components/charts/StatCard';
-import { palette, spacing, radius } from '../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
@@ -382,7 +382,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   headerInfo: { flex: 1 },
   headerTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
-  scroll: { padding: spacing[4], gap: spacing[4], paddingBottom: spacing[10] },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[4], paddingBottom: spacing[10] },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   legendText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },

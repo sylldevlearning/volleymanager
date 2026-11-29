@@ -8,7 +8,7 @@ import QRCode from 'react-native-qrcode-svg';
 import { getTournamentBundle, type TournamentBundle } from '../../../../src/services/tournamentService';
 import { matchTitle } from '../../../../src/features/tournament/display';
 import { encodeMatchQr, matchQrOf } from '../../../../src/features/tournament/matchQr';
-import { palette, spacing, radius } from '../../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth } from '../../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
 
@@ -62,7 +62,7 @@ export default function TournamentMatchQrScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: spacing[4], paddingBottom: spacing[8], alignItems: 'center' },
+  scroll: { ...readableWidth, padding: spacing[4], paddingBottom: spacing[8], alignItems: 'center' },
   title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
   teams: { marginTop: spacing[3], gap: spacing[1], alignSelf: 'stretch' },
   teamRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing[2] },

@@ -25,7 +25,7 @@ import { StatCard } from '../../../../src/components/charts/StatCard';
 import { getPlayerDisplayName } from '../../../../src/features/players/player-helpers';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
-import { spacing, radius } from '../../../../src/theme/tokens';
+import { spacing, radius, readableWidth } from '../../../../src/theme/tokens';
 import { Section } from '../../../../src/components/ui/Section';
 
 export default function PlayerStatsScreen() {
@@ -272,7 +272,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   headerInfo: { flex: 1 },
   playerName: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   playerMeta: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
-  scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
   summaryRow: { flexDirection: 'row', gap: spacing[2] },
   catBody: { padding: spacing[4] },
   detailRow: { flexDirection: 'row', gap: spacing[4], marginTop: spacing[2], flexWrap: 'wrap' },
