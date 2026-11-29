@@ -14,6 +14,7 @@ import { StatCard } from '../../../src/components/charts/StatCard';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 import { spacing, radius } from '../../../src/theme/tokens';
+import { Section } from '../../../src/components/ui/Section';
 
 type EvolutionKey = 'attack' | 'reception' | 'serve' | 'defense';
 
@@ -122,18 +123,16 @@ export default function PlayerCareerScreen() {
 
         {/* Radar */}
         {hasRadarData && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.career.averages')}</Text>
+          <Section title={t('stats.career.averages')}>
             <View style={styles.radarWrap}>
               <RadarChart metrics={radarMetrics} size={200} color={colors.accentSecondary} />
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Evolution line chart */}
         {lineData.length >= 2 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.career.evolution')}</Text>
+          <Section title={t('stats.career.evolution')}>
             <View style={styles.toggleRow}>
               {evolutionKeys.map(({ key, label }) => (
                 <Pressable
@@ -152,12 +151,11 @@ export default function PlayerCareerScreen() {
             <View style={styles.lineWrap}>
               <LineChart data={lineData} color={colors.accentSecondary} height={120} />
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Records */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('stats.career.records')}</Text>
+        <Section title={t('stats.career.records')}>
           <RecordRow
             label={t('stats.career.mostKills')}
             value={career.records.mostKills.value}
@@ -180,11 +178,10 @@ export default function PlayerCareerScreen() {
             suffix="%"
             date={career.records.worstEfficiency.matchDate}
           />
-        </View>
+        </Section>
 
         {/* Match history */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('stats.career.matchHistory')}</Text>
+        <Section title={t('stats.career.matchHistory')}>
           {career.history.map((h) => (
             <Pressable
               key={h.matchId}
@@ -206,7 +203,7 @@ export default function PlayerCareerScreen() {
               </View>
             </Pressable>
           ))}
-        </View>
+        </Section>
       </ScrollView>
     </SafeAreaView>
   );
@@ -256,23 +253,6 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   headerSub: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
   scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
   summaryRow: { flexDirection: 'row', gap: spacing[2] },
-  section: {
-    backgroundColor: a.backgroundSurface,
-    borderRadius: radius[4],
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    overflow: 'hidden',
-  },
-  sectionTitle: {
-    fontSize: font.caption,
-    fontFamily: 'Inter_700Bold',
-    color: a.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    padding: spacing[4],
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
   radarWrap: { alignItems: 'center', paddingVertical: spacing[3] },
   toggleRow: {
     flexDirection: 'row',

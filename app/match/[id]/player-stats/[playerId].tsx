@@ -26,6 +26,7 @@ import { getPlayerDisplayName } from '../../../../src/features/players/player-he
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
 import { spacing, radius } from '../../../../src/theme/tokens';
+import { Section } from '../../../../src/components/ui/Section';
 
 export default function PlayerStatsScreen() {
   const colors = useAppTheme();
@@ -141,18 +142,16 @@ export default function PlayerStatsScreen() {
 
         {/* Radar */}
         {hasRadarData && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.efficiency')} />
+          <Section title={t('stats.efficiency')}>
             <View style={styles.radarWrap}>
               <RadarChart metrics={radarMetrics} size={200} color={teamColor} />
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Attack detail */}
         {stats.attackTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.attack')} extra={`${stats.attackKill}/${stats.attackTotal}`} />
+          <Section title={t('stats.categories.attack')} right={`${stats.attackKill}/${stats.attackTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.attackEfficiency} showLabel={false} />
               <View style={styles.detailRow}>
@@ -161,13 +160,12 @@ export default function PlayerStatsScreen() {
                 <DetailStat label={t('stats.attackStats.defended')} value={stats.attackDefended} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Serve detail */}
         {stats.serveTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.serve')} extra={`${stats.serveAce}/${stats.serveTotal}`} />
+          <Section title={t('stats.categories.serve')} right={`${stats.serveAce}/${stats.serveTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.serveEfficiency} showLabel={false} />
               <View style={styles.detailRow}>
@@ -176,13 +174,12 @@ export default function PlayerStatsScreen() {
                 <DetailStat label={t('stats.serveStats.inPlay')} value={stats.serveIn} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Block detail */}
         {stats.blockTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.block')} extra={`${stats.blockKill}/${stats.blockTotal}`} />
+          <Section title={t('stats.categories.block')} right={`${stats.blockKill}/${stats.blockTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.blockEfficiency} showLabel={false} />
               <View style={styles.detailRow}>
@@ -191,13 +188,12 @@ export default function PlayerStatsScreen() {
                 <DetailStat label={t('stats.blockStats.faults')} value={stats.blockFault} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Reception detail */}
         {stats.receptionTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.reception')} extra={`${stats.receptionA + stats.receptionB}/${stats.receptionTotal}`} />
+          <Section title={t('stats.categories.reception')} right={`${stats.receptionA + stats.receptionB}/${stats.receptionTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.receptionPositive} showLabel={false} />
               <View style={styles.detailRow}>
@@ -207,13 +203,12 @@ export default function PlayerStatsScreen() {
                 <DetailStat label="D" value={stats.receptionD} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Defense detail */}
         {stats.defenseTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.defense')} extra={`${stats.defenseSuccess}/${stats.defenseTotal}`} />
+          <Section title={t('stats.categories.defense')} right={`${stats.defenseSuccess}/${stats.defenseTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.defenseEfficiency} showLabel={false} />
               <View style={styles.detailRow}>
@@ -221,13 +216,12 @@ export default function PlayerStatsScreen() {
                 <DetailStat label={t('stats.defenseStats.faults')} value={stats.defenseFault} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Setting detail */}
         {stats.setTotal > 0 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.categories.setting')} extra={`${stats.setPerfect + stats.setGood}/${stats.setTotal}`} />
+          <Section title={t('stats.categories.setting')} right={`${stats.setPerfect + stats.setGood}/${stats.setTotal}`}>
             <View style={styles.catBody}>
               <ProgressBar value={stats.setEfficiency} showLabel={false} />
               <View style={styles.detailRow}>
@@ -236,30 +230,19 @@ export default function PlayerStatsScreen() {
                 <DetailStat label={t('stats.settingStats.bad')} value={stats.setBad} />
               </View>
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Set progression */}
         {lineData.length >= 2 && (
-          <View style={styles.section}>
-            <SectionTitle title={t('stats.progression.bySet')} />
+          <Section title={t('stats.progression.bySet')}>
             <View style={styles.lineChartWrap}>
               <LineChart data={lineData} color={teamColor} height={110} />
             </View>
-          </View>
+          </Section>
         )}
       </ScrollView>
     </SafeAreaView>
-  );
-}
-
-function SectionTitle({ title, extra }: { title: string; extra?: string }) {
-  const styles = useThemedStyles(makeStyles);
-  return (
-    <View style={styles.sectionHeader}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {extra && <Text style={styles.sectionExtra}>{extra}</Text>}
-    </View>
   );
 }
 
@@ -291,34 +274,6 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   playerMeta: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
   scroll: { padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
   summaryRow: { flexDirection: 'row', gap: spacing[2] },
-  section: {
-    backgroundColor: a.backgroundSurface,
-    borderRadius: radius[4],
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    overflow: 'hidden',
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing[4],
-    paddingVertical: spacing[3],
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
-  sectionTitle: {
-    fontSize: font.caption,
-    fontFamily: 'Inter_700Bold',
-    color: a.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-  },
-  sectionExtra: {
-    fontSize: font.label,
-    fontFamily: 'Inter_700Bold',
-    color: a.textPrimary,
-  },
   catBody: { padding: spacing[4] },
   detailRow: { flexDirection: 'row', gap: spacing[4], marginTop: spacing[2], flexWrap: 'wrap' },
   detailStat: { alignItems: 'center', minWidth: 44 },

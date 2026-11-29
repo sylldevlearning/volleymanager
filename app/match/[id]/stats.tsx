@@ -17,6 +17,7 @@ import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
+import { Section } from '../../../src/components/ui/Section';
 
 export default function MatchStatsScreen() {
   const colors = useAppTheme();
@@ -91,23 +92,24 @@ export default function MatchStatsScreen() {
 
       <ScrollView contentContainerStyle={styles.scroll}>
         {!hasData && (
-          <View style={styles.section}>
+          <Section>
             <Text style={styles.emptyText}>{t('stats.noData')}</Text>
-          </View>
+          </Section>
         )}
 
         {/* Team Comparison */}
         {hasData && (
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{t('stats.teamComparison')}</Text>
+          <Section
+            title={t('stats.teamComparison')}
+            right={
               <View style={styles.legendRow}>
                 <View style={[styles.dot, { backgroundColor: homeTeam.teamColor }]} />
                 <Text style={styles.legendText}>{homeTeam.teamName}</Text>
                 <View style={[styles.dot, { backgroundColor: awayTeam.teamColor }]} />
                 <Text style={styles.legendText}>{awayTeam.teamName}</Text>
               </View>
-            </View>
+            }
+          >
 
             <MirrorBar
               label={t('stats.categories.attack')}
@@ -144,13 +146,12 @@ export default function MatchStatsScreen() {
               homeColor={homeTeam.teamColor}
               awayColor={awayTeam.teamColor}
             />
-          </View>
+          </Section>
         )}
 
         {/* Points by type per set */}
         {setBySetBreakdown.length > 0 && hasData && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.pointsByType')}</Text>
+          <Section title={t('stats.pointsByType')}>
             {setBySetBreakdown.map((s) => (
               <SetPointsRow
                 key={s.setNumber}
@@ -172,13 +173,12 @@ export default function MatchStatsScreen() {
                 </View>
               ))}
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Top Performers */}
         {hasData && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.topPerformers')}</Text>
+          <Section title={t('stats.topPerformers')}>
             {topPerformers.bestAttacker && (
               <TopPerformerCard
                 category={t('stats.topPerformer.bestAttacker')}
@@ -214,13 +214,12 @@ export default function MatchStatsScreen() {
             {!topPerformers.bestAttacker && !topPerformers.bestServer && !topPerformers.bestReceiver && !topPerformers.bestBlocker && (
               <Text style={styles.emptyText}>{t('stats.noData')}</Text>
             )}
-          </View>
+          </Section>
         )}
 
         {/* Player lists */}
         {[homeTeam, awayTeam].map((team) => (
-          <View key={team.teamId} style={styles.section}>
-            <Text style={styles.sectionTitle}>{team.teamName}</Text>
+          <Section key={team.teamId} title={team.teamName}>
             {team.players.length === 0 ? (
               <Text style={[styles.emptyText, { padding: spacing[4] }]}>{t('stats.noData')}</Text>
             ) : (
@@ -235,7 +234,7 @@ export default function MatchStatsScreen() {
                 />
               ))
             )}
-          </View>
+          </Section>
         ))}
       </ScrollView>
     </SafeAreaView>
@@ -384,30 +383,6 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   headerTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
   scroll: { padding: spacing[4], gap: spacing[4], paddingBottom: spacing[10] },
-  section: {
-    backgroundColor: a.backgroundSurface,
-    borderRadius: radius[4],
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    overflow: 'hidden',
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing[4],
-    paddingVertical: spacing[3],
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
-  sectionTitle: {
-    fontSize: font.caption,
-    fontFamily: 'Inter_700Bold',
-    color: a.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    padding: spacing[4],
-  },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   legendText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },
