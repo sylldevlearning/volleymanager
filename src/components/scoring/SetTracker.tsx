@@ -14,12 +14,14 @@ interface SetTrackerProps {
   setScores: SetScore[];
   currentSetNumber: number;
   maxSets: number;
+  /** Narrow column (centre of the landscape match screens): compact tabs whatever the window width */
+  compact?: boolean;
 }
 
-export function SetTracker({ setScores, currentSetNumber, maxSets }: SetTrackerProps) {
+export function SetTracker({ setScores, currentSetNumber, maxSets, compact }: SetTrackerProps) {
   const styles = useThemedStyles(makeStyles);
   // Under 370 dp (Galaxy S7…) five tabs plus the help button no longer fit at full width
-  const { isSmall } = useResponsive();
+  const isSmall = useResponsive().isSmall || compact === true;
   const slots = Array.from({ length: maxSets }, (_, i) => i + 1);
 
   return (

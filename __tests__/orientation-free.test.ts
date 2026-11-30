@@ -44,7 +44,9 @@ describe('orientation comes from width and height, not from the device type', ()
 describe('every Modal accepts landscape (iOS forces portrait otherwise)', () => {
   expect(MODAL_ORIENTATIONS).toEqual(expect.arrayContaining(['portrait', 'landscape-left', 'landscape-right']));
 
-  const files = execSync('git grep -l "<Modal" -- app src', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+  const files = execSync('git grep -l "<Modal" -- app src', { cwd: root, encoding: 'utf8' })
+    .split('\n')
+    .filter((f) => f && /<Modal\b/.test(read(f)));
 
   it.each(files)('%s', (file) => {
     const src = read(file);

@@ -31,6 +31,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
+import { SheetFrame } from '../ui/SheetFrame';
 
 
 interface SubstitutionSheetProps {
@@ -244,8 +245,7 @@ export function SubstitutionSheet({
 
   return (
     <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
-      <Pressable style={subStyles.backdrop} onPress={handleClose} />
-      <View style={[subStyles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
+      <SheetFrame onBackdropPress={handleClose} sheetStyle={[subStyles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         {/* Header */}
         <View style={subStyles.header}>
           <View>
@@ -373,7 +373,7 @@ export function SubstitutionSheet({
             </Text>
           </Pressable>
         )}
-      </View>
+      </SheetFrame>
     </Modal>
   );
 }
@@ -450,7 +450,6 @@ function BenchRow({
 }
 
 const makeSubStyles = (a: AppTheme) => StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[5],

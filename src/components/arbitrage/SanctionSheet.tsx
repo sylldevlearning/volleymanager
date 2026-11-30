@@ -10,6 +10,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
+import { SheetFrame } from '../ui/SheetFrame';
 
 interface SanctionSheetProps {
   visible: boolean;
@@ -58,8 +59,7 @@ export function SanctionSheet({ visible, onClose, teamName, teamColor, players, 
 
   return (
     <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
-      <Pressable style={styles.backdrop} onPress={handleClose} />
-      <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
+      <SheetFrame onBackdropPress={handleClose} sheetStyle={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>
           <View>
             <Text style={styles.title}>{t('sanction.title')}</Text>
@@ -125,13 +125,12 @@ export function SanctionSheet({ visible, onClose, teamName, teamColor, players, 
         >
           <Text style={styles.confirmText}>{t('sanction.confirm')}</Text>
         </Pressable>
-      </View>
+      </SheetFrame>
     </Modal>
   );
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[5],

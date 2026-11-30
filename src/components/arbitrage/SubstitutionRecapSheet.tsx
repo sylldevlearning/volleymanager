@@ -13,6 +13,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
+import { SheetFrame } from '../ui/SheetFrame';
 
 interface SubstitutionRecapSheetProps {
   visible: boolean;
@@ -60,8 +61,7 @@ export function SubstitutionRecapSheet({
 
   return (
     <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose} />
-      <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
+      <SheetFrame onBackdropPress={onClose} sheetStyle={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('arbitrage.recapTitle')}</Text>
           <Pressable onPress={onClose} accessibilityRole="button">
@@ -88,7 +88,7 @@ export function SubstitutionRecapSheet({
             />
           ))}
         </ScrollView>
-      </View>
+      </SheetFrame>
     </Modal>
   );
 }
@@ -169,7 +169,6 @@ function TeamRecap({
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   sheet: {
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[5],

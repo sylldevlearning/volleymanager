@@ -7,9 +7,9 @@ import { useAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { useTranslation } from 'react-i18next';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { timeoutSheetLayout } from './timeoutSheetLayout';
+import { MODAL_ORIENTATIONS, isLandscape } from '../../hooks/useOrientation';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
-import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 const TIMEOUT_DURATION = 30;
 
@@ -26,7 +26,10 @@ export function TimeoutTimerSheet({ visible, teamName, teamColor, onEnd, onCance
   const styles = useThemedStyles(makeStyles);
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const layout = timeoutSheetLayout(useWindowDimensions());
+  const window = useWindowDimensions();
+  const layout = timeoutSheetLayout(window);
+  // Landscape: full-height panel on the right, the score stays visible (same tree, styles only)
+  const side = isLandscape(window);
   const [seconds, setSeconds] = useState(TIMEOUT_DURATION);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hasBuzzed = useRef(false);
@@ -88,8 +91,15 @@ export function TimeoutTimerSheet({ visible, teamName, teamColor, onEnd, onCance
 
   return (
     <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="fade">
-      <View style={[styles.overlay, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-        <View style={[styles.card, { width: layout.cardWidth }]}>
+      <View style={[styles.overlay, side ? styles.overlaySide : { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+        <View
+          style={[
+            styles.card,
+            { width: layout.cardWidth },
+            side && [styles.cardSide, { paddingTop: spacing[4] + insets.top, paddingBottom: spacing[4] + insets.bottom, paddingRight: spacing[5] + insets.right }],
+          ]}
+          testID="timeout-card"
+        >
           <Text style={styles.title}>{t('timeout.title')}</Text>
           <Text style={[styles.teamName, { color: teamColor }]}>{teamName}</Text>
 
@@ -149,6 +159,16 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.75)',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  overlaySide: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'stretch' },
+  cardSide: {
+    height: '100%',
+    justifyContent: 'center',
+    gap: spacing[3],
+    paddingHorizontal: spacing[5],
+    borderRadius: 0,
+    borderTopLeftRadius: radius[6],
+    borderBottomLeftRadius: radius[6],
   },
   card: {
     backgroundColor: a.backgroundSurface,
