@@ -19,6 +19,7 @@ import { parseNames, type DetectedPlayer } from './ocrParser';
 import { createPlayer } from '../../services/playerService';
 import type { Player } from '../../models/player';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface ScannerSheetProps {
   visible: boolean;
@@ -178,7 +179,7 @@ export function ScannerSheet({
   const ocrAvailable = isOcrAvailable();
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       presentationStyle="pageSheet"

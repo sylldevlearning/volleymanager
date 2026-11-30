@@ -12,6 +12,7 @@ import type { MatchSet } from '../../models/match';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface SubstitutionRecapSheetProps {
   visible: boolean;
@@ -58,7 +59,7 @@ export function SubstitutionRecapSheet({
   const sortedSets = [...sets].sort((a, b) => a.setNumber - b.setNumber);
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>

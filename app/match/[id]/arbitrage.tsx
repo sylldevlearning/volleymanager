@@ -49,6 +49,7 @@ import { WarningBanner } from '../../../src/components/ui/WarningBanner';
 import { timeoutWarning, substitutionWarning } from '../../../src/features/match/quotaWarnings';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
+import { MODAL_ORIENTATIONS } from '../../../src/hooks/useOrientation';
 
 type SetupPhase = 'serveChoice' | null;
 
@@ -1005,7 +1006,7 @@ export default function ArbitrageScreen() {
       )}
 
       {/* Lineup setup — player picker for the tapped empty position */}
-      <Modal visible={lineupPickerTarget !== null} transparent animationType="fade" onRequestClose={() => setLineupPickerTarget(null)}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={lineupPickerTarget !== null} transparent animationType="fade" onRequestClose={() => setLineupPickerTarget(null)}>
         <Pressable style={styles.pickerBackdrop} onPress={() => setLineupPickerTarget(null)} />
         <View style={styles.pickerSheet}>
           <View style={styles.pickerHeader}>
@@ -1032,7 +1033,7 @@ export default function ArbitrageScreen() {
       </Modal>
 
       {/* Acting captain picker — mandatory once the registered captain leaves the court */}
-      <Modal visible={captainPickerSide !== null} transparent animationType="fade">
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={captainPickerSide !== null} transparent animationType="fade">
         <View style={styles.pickerBackdrop} />
         <View style={styles.pickerSheet}>
           <View style={styles.pickerHeader}>

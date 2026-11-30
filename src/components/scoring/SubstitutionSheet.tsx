@@ -30,6 +30,7 @@ import { courtSize, substitutionsAllowed } from '../../features/match/formatProf
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 
 interface SubstitutionSheetProps {
@@ -242,7 +243,7 @@ export function SubstitutionSheet({
   const benchLiberos = bench.filter((p) => p.position === 'libero');
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
       <Pressable style={subStyles.backdrop} onPress={handleClose} />
       <View style={[subStyles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         {/* Header */}

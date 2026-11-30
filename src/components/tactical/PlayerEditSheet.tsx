@@ -16,6 +16,7 @@ import type { PlayerPosition } from '../../models/tactical';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { Button } from '../ui/Button';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 const JERSEY_COLORS = [
   '#1D4ED8',
@@ -79,7 +80,7 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
   const headerColor = player.customColor ?? (player.isLibero ? '#FBBF24' : teamColor);
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       transparent

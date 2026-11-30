@@ -17,6 +17,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { Button } from '../ui/Button';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface PlaybookSheetProps {
   visible: boolean;
@@ -129,7 +130,7 @@ export function PlaybookSheet({
   const customPlays = plays;
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       transparent
       animationType="slide"

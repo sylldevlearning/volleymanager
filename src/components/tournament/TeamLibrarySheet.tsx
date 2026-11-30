@@ -10,6 +10,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { Button } from '../ui/Button';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface Props {
   visible: boolean;
@@ -42,7 +43,7 @@ export function TeamLibrarySheet({ visible, alreadyAdded, onClose, onAdd }: Prop
   }
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} animationType="slide" onRequestClose={onClose}>
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('tournament.wizard.libraryTitle')}</Text>

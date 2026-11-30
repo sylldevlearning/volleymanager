@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface InfoTooltipProps {
   textKey: string;
@@ -29,7 +30,7 @@ export function InfoTooltip({ textKey }: InfoTooltipProps) {
         <Text style={styles.btnText}>?</Text>
       </Pressable>
 
-      <Modal
+      <Modal supportedOrientations={MODAL_ORIENTATIONS}
         visible={visible}
         transparent
         animationType="fade"

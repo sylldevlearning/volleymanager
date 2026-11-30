@@ -46,6 +46,7 @@ import { CoachMarks } from '../ui/CoachMarks';
 import * as Haptics from 'expo-haptics';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 const BENCH_TOKEN_SIZE = 30;
 /** Halo around the token selected for an arrow */
@@ -1292,7 +1293,7 @@ export function TacticalBoard({
   }
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       presentationStyle="fullScreen"

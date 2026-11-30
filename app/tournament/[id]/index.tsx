@@ -24,6 +24,7 @@ import { finishedTeamIds, phaseStatuses, type PhaseInfo, type PhaseStatus } from
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../../src/hooks/useOrientation';
 
 type Tab = 'planning' | 'matches' | 'standings';
 type StatusFilter = 'all' | 'toPlay' | 'done';
@@ -266,7 +267,7 @@ export default function TournamentScreen() {
 
       </View>
 
-      <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMenuOpen(false)}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>{t('tournament.view.menu')}</Text>

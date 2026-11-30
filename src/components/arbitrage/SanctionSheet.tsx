@@ -9,6 +9,7 @@ import type { SanctionType } from '../../utils/sanctionRules';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface SanctionSheetProps {
   visible: boolean;
@@ -56,7 +57,7 @@ export function SanctionSheet({ visible, onClose, teamName, teamColor, players, 
   const canConfirm = playerId !== undefined && sanctionType !== null;
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
       <Pressable style={styles.backdrop} onPress={handleClose} />
       <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>

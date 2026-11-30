@@ -20,6 +20,7 @@ import { isDriveAvailable } from '../../src/features/backup/googleAccount';
 import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
+import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
 
 const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
 
@@ -226,7 +227,7 @@ export default function SettingsScreen() {
       </ScrollView>
       <AdBanner unitId={ADMOB_IDS.BANNER_SETTINGS} />
 
-      <Modal visible={languageOpen} transparent animationType="fade" onRequestClose={() => setLanguageOpen(false)}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={languageOpen} transparent animationType="fade" onRequestClose={() => setLanguageOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setLanguageOpen(false)}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>{t('settings.language')}</Text>

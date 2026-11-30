@@ -40,6 +40,7 @@ import { resumeQuickMatch, saveStartingLineups, startingCourtForNextSet } from '
 import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
+import { MODAL_ORIENTATIONS } from '../../../src/hooks/useOrientation';
 
 type PointAction =
   | 'serve_ace' | 'attack_kill' | 'block_kill'
@@ -669,7 +670,7 @@ export default function RefereeScreen() {
       />
 
       {/* Change ends modal (beach) */}
-      <Modal visible={showChangeEnds} transparent animationType="fade">
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={showChangeEnds} transparent animationType="fade">
         <View style={styles.changeEndsOverlay}>
           <View style={styles.changeEndsCard}>
             <Text style={styles.changeEndsTitle}>{t('match.changeEnds')}</Text>

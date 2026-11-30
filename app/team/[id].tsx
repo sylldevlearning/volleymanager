@@ -24,6 +24,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/use
 import { font } from '../../src/theme/typography';
 import { spacing, radius, readableWidth } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
+import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
 
 const POSITIONS: PPos[] = ['setter', 'outside', 'opposite', 'middle', 'libero', 'universal'];
 
@@ -253,7 +254,7 @@ function AddPlayerModal({
   }
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       presentationStyle="pageSheet"

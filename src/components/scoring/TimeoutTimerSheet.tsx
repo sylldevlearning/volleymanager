@@ -9,6 +9,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { timeoutSheetLayout } from './timeoutSheetLayout';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 const TIMEOUT_DURATION = 30;
 
@@ -86,7 +87,7 @@ export function TimeoutTimerSheet({ visible, teamName, teamColor, onEnd, onCance
   const isUrgent = seconds <= 10;
 
   return (
-    <Modal visible={visible} transparent animationType="fade">
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} transparent animationType="fade">
       <View style={[styles.overlay, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <View style={[styles.card, { width: layout.cardWidth }]}>
           <Text style={styles.title}>{t('timeout.title')}</Text>

@@ -8,6 +8,7 @@ import type { Player } from '../../models/player';
 import { palette, spacing, radius } from '../../theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 type ShownPlan = Exclude<ApplyPlan, { kind: 'none' }>;
 
@@ -35,7 +36,7 @@ export function ApplyToMatchSheet({
   const canConfirm = plan?.ok === true && !applying;
 
   return (
-    <Modal visible={plan !== null} transparent animationType="slide" onRequestClose={onCancel}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={plan !== null} transparent animationType="slide" onRequestClose={onCancel}>
       <Pressable style={styles.backdrop} onPress={onCancel} />
       <View style={[styles.sheet, { paddingBottom: spacing[6] + insets.bottom }]}>
         <View style={styles.header}>

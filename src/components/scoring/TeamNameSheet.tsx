@@ -16,6 +16,7 @@ import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppT
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
 import { Button } from '../ui/Button';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface TeamNameSheetProps {
   visible: boolean;
@@ -53,7 +54,7 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
   }
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose} statusBarTranslucent>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} animationType="slide" transparent onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.overlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('common.close')} />
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.kav}>

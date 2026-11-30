@@ -9,6 +9,7 @@ import { placeBubble, tipTextKey, type Rect } from '../../features/onboarding/he
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
 import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 export interface CoachMarkStep {
   id: string;
@@ -86,7 +87,7 @@ export function CoachMarks({ tipId, steps, enabled }: CoachMarksProps) {
   const bubble = placeBubble(spot, { width: screenW, height: screenH - insets.bottom }, bubbleH);
 
   return (
-    <Modal visible transparent statusBarTranslucent animationType="fade" onRequestClose={handleNext}>
+    <Modal supportedOrientations={MODAL_ORIENTATIONS} visible transparent statusBarTranslucent animationType="fade" onRequestClose={handleNext}>
       <Pressable style={StyleSheet.absoluteFill} onPress={handleNext} accessibilityRole="button">
         {spot ? (
           <>
