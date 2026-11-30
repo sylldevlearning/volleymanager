@@ -5,7 +5,7 @@ Nom public : **Zone1 Volley: Arbitre & Coach** — package Android `com.sylldevl
 ## Stack
 Expo SDK 57 | React Native 0.86 | React 19.2 | TypeScript 6 strict | Tamagui v2 RC | Zustand v5 | expo-sqlite (async) | Expo Router | react-i18next (11 langues) | lucide-react-native | react-native-reanimated 4 | react-native-gesture-handler | react-native-svg | Jest + jest-expo
 
-Android : `targetSdk` 36. Sur Android 16, l'orientation `portrait` est **ignorée sur les écrans ≥ 600 dp** (tablettes) — voir `docs/plans/1.3.md` §0.
+Android : `targetSdk` 36. Orientation **libre sur tous les appareils** depuis la 1.3 (`app.json` `"orientation": "default"`, pas de verrou) : la mise en page se décide sur la place disponible (`useWindowDimensions`, paysage = largeur > hauteur), jamais sur le type d'appareil. Chaque `Modal` passe `supportedOrientations={MODAL_ORIENTATIONS}` (iOS). Voir `docs/plans/1.3.md` §0.
 
 ## Architecture
 **Event-sourcing** pour les matchs. Les événements (`match_events`) sont append-only et constituent la source de vérité. Le score se recalcule toujours depuis les events non annulés. L'undo n'efface pas : il marque `is_cancelled = 1` et ajoute un event `undo`.
@@ -73,8 +73,8 @@ docs/plans/             # Plan .md pour chaque feature (workflow obligatoire)
 - [x] Filtres historique par équipe/date — status chips + team chips dans matches.tsx
 - [ ] Export PDF du résumé de match
 - [x] Light mode complet (thèmes clair/sombre, 1.2 ; nettoyage 1.3)
-- [ ] 1.3 : audit design + paysage tablette score/arbitrage — `docs/plans/1.3.md`
-- [ ] 1.4 : paysage tablette tableau tactique + planning tournoi
+- [ ] 1.3 : audit design + paysage (tous appareils) — écrans de match en disposition paysage, autres écrans utilisables — `docs/plans/1.3.md`
+- [ ] 1.4 : disposition paysage du tableau tactique + planning tournoi
 - [ ] Notifications de fin de set
 
 ## Tests
