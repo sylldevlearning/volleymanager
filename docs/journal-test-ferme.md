@@ -9,7 +9,8 @@
 |---|---|
 | 28/11/2026 17:36 | Première demande d'accès en production envoyée |
 | 29/11/2026 17:03 | **Refus** : « Votre appli nécessite plus de tests pour l'accès en production sur Google Play ». Condition restante : exécuter le test fermé avec au moins 12 testeurs pendant 14 autres jours à partir de la date d'examen (12 testeurs inscrits, 1 jour au compteur le 01/12). |
-| 04/12/2026 | 1.2.5 (15) publiée sur Alpha (EAS submit, build `0b95c9c5`), notes de version en 11 langues, **envoyée pour examen** (remplace la 1.2.2 sur la piste) |
+| 01/12/2026 04:31 | 1.2.5 (15) publiée sur Alpha (EAS submit, build `0b95c9c5`), notes de version en 11 langues, **envoyée pour examen** (remplace la 1.2.2 sur la piste) |
+| 08/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » désactivé. |
 | ≈ 13/12/2026 | Nouvelle demande possible si les 12 testeurs restent inscrits (estimation, la console ne donne pas de date) |
 
 ## Versions publiées en test fermé
@@ -18,7 +19,16 @@
 |---|---|---|---|
 | 19/10/2026 | 1.0.1 | 7 | Mode arbitrage autonome (règles FIVB, remplacements, libéro, sanctions, reprise de match), bannières AdMob avec consentement |
 | 17/11/2026 | 1.2.2 | 12 | Petits écrans (S7) : scores, +1 / −1 et « Fin du match » toujours visibles ; police plafonnée, zones sûres, carte de temps mort adaptative. Depuis la 1.0.1 : 11 langues (langue du téléphone par défaut), tournois, tableau tactique, apparence clair / sombre, sauvegarde Google Drive |
-| 04/12/2026 | 1.2.5 | 15 | Statistiques d'équipe et taux de réussite, données d'exemple au premier lancement, match arrêté affiché correctement, corrections diverses (type de sanction en premier, nom Zone1 Volley, plus de vrais noms de joueurs dans les exemples) |
+| 01/12/2026 | 1.2.5 | 15 | Statistiques d'équipe et taux de réussite, données d'exemple au premier lancement, match arrêté affiché correctement, corrections diverses (type de sanction en premier, nom Zone1 Volley, plus de vrais noms de joueurs dans les exemples) |
+
+## Relevés de la console
+
+### 08/12/2026 (lecture seule)
+
+- **Tableau de bord** : encadré « Votre appli nécessite plus de tests pour l'accès en production sur Google Play », « Examinée le 29 nov., 17:03 ». Étapes 1 et 2 cochées (version de test fermé publiée, au moins 12 testeurs inscrits). Étape 3 : « Exécuter votre test fermé avec au moins 12 testeurs pendant 14 autres jours à partir de la date d'examen » — « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » **désactivé**.
+- **Test fermé › Alpha** : canal actif, 178 pays/régions. 1.2.5 (code 15) : « Disponible pour certains testeurs », date de sortie 1 déc. 04:31, aucun refus. Liens : Android https://play.google.com/store/apps/details?id=com.sylldevlearning.volleymanager · Web https://play.google.com/apps/testing/com.sylldevlearning.volleymanager
+- **Vue d'ensemble de la publication** : aucune modification en attente ni en cours d'examen (« Publication gérée désactivée », dernière publication le 1 décembre 2026).
+- **Commentaires des testeurs** : aucun nouveau depuis le 29/11 (le plus récent date du 17/11, version 1.2.2).
 
 ## Testeurs de la piste Alpha
 
