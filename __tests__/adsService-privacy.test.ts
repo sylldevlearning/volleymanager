@@ -7,6 +7,8 @@ function loadService(mock: {
   initialize?: jest.Mock;
 } | null) {
   jest.resetModules();
+  // These tests cover the ads path: force the switch on (it is off since 1.2.6).
+  jest.doMock('../src/config/ads', () => ({ ADS_ENABLED: true }));
   if (mock === null) {
     jest.doMock('react-native-google-mobile-ads', () => {
       throw new Error('native module unavailable');
