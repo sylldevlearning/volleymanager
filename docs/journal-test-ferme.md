@@ -11,6 +11,7 @@
 | 29/11/2026 17:03 | **Refus** : « Votre appli nécessite plus de tests pour l'accès en production sur Google Play ». Condition restante : exécuter le test fermé avec au moins 12 testeurs pendant 14 autres jours à partir de la date d'examen (12 testeurs inscrits, 1 jour au compteur le 01/12). |
 | 01/12/2026 04:31 | 1.2.5 (15) publiée sur Alpha (EAS submit, build `0b95c9c5`), notes de version en 11 langues, **envoyée pour examen** (remplace la 1.2.2 sur la piste) |
 | 08/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » désactivé. |
+| 08/12/2026 | 1.2.6 (16) publiée sur Alpha (EAS build `cdcab02a`, submit `e6f057be`), notes de version en 11 langues, **envoyée pour examen** avec la déclaration Annonces passée à « Non » (l'examen de la déclaration, lancé le même jour, a été relancé pour les regrouper) |
 | ≈ 13/12/2026 | Nouvelle demande possible si les 12 testeurs restent inscrits (estimation, la console ne donne pas de date) |
 
 ## Versions publiées en test fermé
@@ -20,6 +21,7 @@
 | 19/10/2026 | 1.0.1 | 7 | Mode arbitrage autonome (règles FIVB, remplacements, libéro, sanctions, reprise de match), bannières AdMob avec consentement |
 | 17/11/2026 | 1.2.2 | 12 | Petits écrans (S7) : scores, +1 / −1 et « Fin du match » toujours visibles ; police plafonnée, zones sûres, carte de temps mort adaptative. Depuis la 1.0.1 : 11 langues (langue du téléphone par défaut), tournois, tableau tactique, apparence clair / sombre, sauvegarde Google Drive |
 | 01/12/2026 | 1.2.5 | 15 | Statistiques d'équipe et taux de réussite, données d'exemple au premier lancement, match arrêté affiché correctement, corrections diverses (type de sanction en premier, nom Zone1 Volley, plus de vrais noms de joueurs dans les exemples) |
+| 08/12/2026 | 1.2.6 | 16 | Mode sombre par défaut (premier lancement ; un choix déjà enregistré est conservé), publicité désactivée (`ADS_ENABLED = false` : AdMob non initialisé, aucune bannière ; code conservé), corrections diverses. En examen. |
 
 ## Relevés de la console
 
@@ -29,6 +31,7 @@
 - **Test fermé › Alpha** : canal actif, 178 pays/régions. 1.2.5 (code 15) : « Disponible pour certains testeurs », date de sortie 1 déc. 04:31, aucun refus. Liens : Android https://play.google.com/store/apps/details?id=com.sylldevlearning.volleymanager · Web https://play.google.com/apps/testing/com.sylldevlearning.volleymanager
 - **Vue d'ensemble de la publication** : aucune modification en attente ni en cours d'examen (« Publication gérée désactivée », dernière publication le 1 décembre 2026).
 - **Commentaires des testeurs** : aucun nouveau depuis le 29/11 (le plus récent date du 17/11, version 1.2.2).
+- **Contenu de l'appli** (après la 1.2.6) : Annonces → « Non, mon appli ne contient pas d'annonces » (envoyé pour examen). Laissés tels quels à dessein : Identifiant publicitaire « Oui » (Analyse, Publicité ou marketing, Prévention des fraudes ; le manifeste contient encore `AD_ID` via le SDK AdMob) et Sécurité des données (partage : position approximative, diagnostics, interactions, ID de l'appareil). À revoir si la pub reste désactivée (tâche dans `docs/plans/1.3.md`).
 
 ## Testeurs de la piste Alpha
 
