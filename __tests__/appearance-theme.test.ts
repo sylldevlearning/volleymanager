@@ -58,28 +58,28 @@ describe('appearance setting', () => {
     expect(resolveScheme('dark', 'light')).toBe('dark');
   });
 
-  it('Automatique by default, remembered when changed', () => {
-    expect(useSettingsStore.getState().appearance).toBe('system');
+  it('Sombre by default (1.2.6), remembered when changed', () => {
+    expect(useSettingsStore.getState().appearance).toBe('dark');
     act(() => useSettingsStore.getState().setAppearance('light'));
     expect(useSettingsStore.getState().appearance).toBe('light');
-    act(() => useSettingsStore.getState().setAppearance('system'));
+    act(() => useSettingsStore.getState().setAppearance('dark'));
   });
 
-  it('settings saved before (theme, accent colour) come back in Automatique, old fields dropped', () => {
+  it('settings saved before (theme, accent colour) come back in Sombre, old fields dropped', () => {
     const options = useSettingsStore.persist.getOptions();
     const merged = options.merge!(
       { theme: 'dark', accentColor: 'teal', hapticsEnabled: false },
       useSettingsStore.getInitialState(),
     ) as unknown as Record<string, unknown>;
-    expect(merged).toMatchObject({ appearance: 'system', hapticsEnabled: false });
+    expect(merged).toMatchObject({ appearance: 'dark', hapticsEnabled: false });
     expect(merged).not.toHaveProperty('theme');
     expect(merged).not.toHaveProperty('accentColor');
   });
 
-  it('an unknown saved value falls back to Automatique', () => {
+  it('an unknown saved value falls back to Sombre', () => {
     const options = useSettingsStore.persist.getOptions();
     const merged = options.merge!({ appearance: 'sepia' }, useSettingsStore.getInitialState());
-    expect(merged).toMatchObject({ appearance: 'system' });
+    expect(merged).toMatchObject({ appearance: 'dark' });
   });
 
   it('Settings: three choices instead of the colour palette, in every language', () => {

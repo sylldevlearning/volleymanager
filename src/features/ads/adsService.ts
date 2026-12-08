@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { ADS_ENABLED } from '../../config/ads';
 
 type AdsModule = typeof import('react-native-google-mobile-ads');
 
@@ -51,7 +52,7 @@ async function applyConsent(canRequestAds: boolean): Promise<void> {
  * stored choice. Safe to call more than once.
  */
 export async function initAds(): Promise<void> {
-  if (!adsModule || started) return;
+  if (!ADS_ENABLED || !adsModule || started) return;
   started = true;
 
   try {
@@ -72,7 +73,7 @@ export async function initAds(): Promise<void> {
 
 /** True when UMP requires a way to change the consent choice (EEA / UK users). */
 export async function isPrivacyOptionsRequired(): Promise<boolean> {
-  if (!adsModule) return false;
+  if (!ADS_ENABLED || !adsModule) return false;
   try {
     const info = await adsModule.AdsConsent.getConsentInfo();
     return info.privacyOptionsRequirementStatus === adsModule.AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
@@ -83,7 +84,7 @@ export async function isPrivacyOptionsRequired(): Promise<boolean> {
 
 /** Settings › "Paramètres de confidentialité": reopens the consent form and applies the new choice. */
 export async function openPrivacyOptions(): Promise<void> {
-  if (!adsModule) return;
+  if (!ADS_ENABLED || !adsModule) return;
   try {
     const info = await adsModule.AdsConsent.showPrivacyOptionsForm();
     await applyConsent(info.canRequestAds === true);

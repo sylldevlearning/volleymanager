@@ -8,7 +8,7 @@ import { isAppearance, type Appearance } from '../theme/colors';
 export type HelpTipId = 'arbitrage' | 'tactical' | 'tournament';
 
 interface SettingsState {
-  /** Settings › Appearance: 'system' (Automatique) follows the phone */
+  /** Settings › Appearance: 'system' (Automatique) follows the phone. Sombre by default since 1.2.6. */
   appearance: Appearance;
   /** 'system' follows the phone */
   language: LanguagePreference;
@@ -42,7 +42,7 @@ const COUNTED_MATCH_IDS_MAX = 20;
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set, get) => ({
-      appearance: 'system',
+      appearance: 'dark',
       language: 'system',
       hapticsEnabled: true,
       driveAccount: null,
@@ -77,8 +77,9 @@ export const useSettingsStore = create<SettingsState>()(
       storage: createJSONStorage(() => AsyncStorage),
       version: 1,
       migrate: (persisted, version) => migrateSettings(persisted, version) as SettingsState,
-      // Settings saved before 1.2.0 have no appearance (and an unused theme field): Automatique.
-      // An unknown value goes back to Automatique too.
+      // No appearance saved (first launch, settings from before 1.2.0, which also had an
+      // unused theme field) or an unknown value: Sombre, the default since 1.2.6.
+      // A saved choice (Automatique, Clair or Sombre) is kept.
       merge: (persisted, current) => {
         const { theme: _theme, accentColor: _accent, ...saved } =
           (persisted ?? {}) as Partial<SettingsState> & { theme?: unknown; accentColor?: unknown };

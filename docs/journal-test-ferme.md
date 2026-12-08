@@ -1,0 +1,58 @@
+# Journal du test fermé — Zone1 Volley (piste « Alpha »)
+
+À compléter jusqu'au **13/12/2026**, date à laquelle on pourra redemander l'accès en production
+(14 jours de test fermé avec au moins 12 testeurs, comptés depuis l'examen du 29/11/2026).
+
+## Accès en production
+
+| Date | Événement |
+|---|---|
+| 28/11/2026 17:36 | Première demande d'accès en production envoyée |
+| 29/11/2026 17:03 | **Refus** : « Votre appli nécessite plus de tests pour l'accès en production sur Google Play ». Condition restante : exécuter le test fermé avec au moins 12 testeurs pendant 14 autres jours à partir de la date d'examen (12 testeurs inscrits, 1 jour au compteur le 01/12). |
+| 01/12/2026 04:31 | 1.2.5 (15) publiée sur Alpha (EAS submit, build `0b95c9c5`), notes de version en 11 langues, **envoyée pour examen** (remplace la 1.2.2 sur la piste) |
+| 08/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » désactivé. |
+| ≈ 13/12/2026 | Nouvelle demande possible si les 12 testeurs restent inscrits (estimation, la console ne donne pas de date) |
+
+## Versions publiées en test fermé
+
+| Date | Version | versionCode | Contenu principal |
+|---|---|---|---|
+| 19/10/2026 | 1.0.1 | 7 | Mode arbitrage autonome (règles FIVB, remplacements, libéro, sanctions, reprise de match), bannières AdMob avec consentement |
+| 17/11/2026 | 1.2.2 | 12 | Petits écrans (S7) : scores, +1 / −1 et « Fin du match » toujours visibles ; police plafonnée, zones sûres, carte de temps mort adaptative. Depuis la 1.0.1 : 11 langues (langue du téléphone par défaut), tournois, tableau tactique, apparence clair / sombre, sauvegarde Google Drive |
+| 01/12/2026 | 1.2.5 | 15 | Statistiques d'équipe et taux de réussite, données d'exemple au premier lancement, match arrêté affiché correctement, corrections diverses (type de sanction en premier, nom Zone1 Volley, plus de vrais noms de joueurs dans les exemples) |
+
+## Relevés de la console
+
+### 08/12/2026 (lecture seule)
+
+- **Tableau de bord** : encadré « Votre appli nécessite plus de tests pour l'accès en production sur Google Play », « Examinée le 29 nov., 17:03 ». Étapes 1 et 2 cochées (version de test fermé publiée, au moins 12 testeurs inscrits). Étape 3 : « Exécuter votre test fermé avec au moins 12 testeurs pendant 14 autres jours à partir de la date d'examen » — « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » **désactivé**.
+- **Test fermé › Alpha** : canal actif, 178 pays/régions. 1.2.5 (code 15) : « Disponible pour certains testeurs », date de sortie 1 déc. 04:31, aucun refus. Liens : Android https://play.google.com/store/apps/details?id=com.sylldevlearning.volleymanager · Web https://play.google.com/apps/testing/com.sylldevlearning.volleymanager
+- **Vue d'ensemble de la publication** : aucune modification en attente ni en cours d'examen (« Publication gérée désactivée », dernière publication le 1 décembre 2026).
+- **Commentaires des testeurs** : aucun nouveau depuis le 29/11 (le plus récent date du 17/11, version 1.2.2).
+
+## Testeurs de la piste Alpha
+
+- Groupe Google : `testers-community@googlegroups.com` (lu par l'API le 01/12).
+- Lien d'inscription (opt-in) : https://play.google.com/apps/testing/com.sylldevlearning.volleymanager
+  (le testeur doit être membre du groupe ou d'une liste d'e-mails de la piste, avec le même compte Google).
+
+## Retours des testeurs et corrections
+
+| Date | Testeur (appareil) | Version | Retour | Correction | Réponse |
+|---|---|---|---|---|---|
+| 19/10 | Maxim Cucerenco (Galaxy S7 edge, Android 8.0) — 3/5 | 1.0.1 | Barre de service qui cache les « +1 » | 1.2.1 : zone de score qui rétrécit pour tenir sur 360 dp | Publiée le 29/11 11:03 |
+| 19/10 | Maxim Cucerenco | 1.0.1 | Onglets des sets par-dessus les scores après le 1er point | 1.2.1 : onglets compacts sous 370 dp, carré de score ajusté à sa colonne | (même réponse) |
+| 19/10 | Maxim Cucerenco | 1.0.1 | Bouton en bas à droite coupé | 1.0.2 : « Fin du match » plus coupé ; 1.2.1 : barre d'actions fixe à 4 colonnes | (même réponse) |
+| 19/10 | Maxim Cucerenco | 1.0.1 | Appli uniquement en français | 1.1.0 : 9 langues de plus (11 au total), langue du téléphone par défaut | (même réponse) |
+| 19/10 | vedat Saçlı (Redmi Note 10S, Android 13) — 4/5 | 1.0.1 | Signes + et − masqués | 1.2.1 : badges +1 / −1 toujours visibles | Publiée le 29/11 11:03 |
+| 19/10 | Buffagon (Huawei Y9 2019, Android 9) — 4/5 | 1.0.1 | « Mauvais », sans détail | — | — |
+| 25/10 | Sal Syl (Redmi Note 12 Pro 5G, Android 14) — 5/5 | ? | « Super, outils indispensables pour le volley-ball » | — | — |
+| 17/11+ | ohmitongue (Galaxy S25 Ultra, Android 17) — 4/5 | 1.2.2 | « Cool » | — | — |
+| 17/11+ | 颜艳 (Oppo série A, Android 14) — 5/5 | 1.2.2 | « Superbe ! » | — | — |
+
+## À suivre jusqu'au 13/12
+
+- Garder au moins 12 testeurs inscrits sans interruption (compteur dans le tableau de bord).
+- Noter ici chaque nouveau retour (date, appareil, version), la correction et la réponse publiée.
+- Noter chaque nouvelle version publiée en test fermé.
+- Pour le questionnaire de la prochaine demande : s'appuyer sur ce journal (retours reçus → corrections livrées).
