@@ -12,7 +12,8 @@
 | 01/12/2026 04:31 | 1.2.5 (15) publiée sur Alpha (EAS submit, build `0b95c9c5`), notes de version en 11 langues, **envoyée pour examen** (remplace la 1.2.2 sur la piste) |
 | 08/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » désactivé. |
 | 08/12/2026 | 1.2.6 (16) publiée sur Alpha (EAS build `cdcab02a`, submit `e6f057be`), notes de version en 11 langues, **envoyée pour examen** avec la déclaration Annonces passée à « Non » (l'examen de la déclaration, lancé le même jour, a été relancé pour les regrouper) |
-| ≈ 13/12/2026 | Nouvelle demande possible si les 12 testeurs restent inscrits (estimation, la console ne donne pas de date) |
+| 13/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 13 jours sans interruption ». Bouton encore désactivé. Réponses au questionnaire préparées dans `docs/demande-production.md`. |
+| ≈ 14/12/2026 | Nouvelle demande possible si les 12 testeurs restent inscrits (14 jours au compteur) |
 
 ## Versions publiées en test fermé
 
@@ -48,10 +49,11 @@
 | 19/10 | Maxim Cucerenco | 1.0.1 | Bouton en bas à droite coupé | 1.0.2 : « Fin du match » plus coupé ; 1.2.1 : barre d'actions fixe à 4 colonnes | (même réponse) |
 | 19/10 | Maxim Cucerenco | 1.0.1 | Appli uniquement en français | 1.1.0 : 9 langues de plus (11 au total), langue du téléphone par défaut | (même réponse) |
 | 19/10 | vedat Saçlı (Redmi Note 10S, Android 13) — 4/5 | 1.0.1 | Signes + et − masqués | 1.2.1 : badges +1 / −1 toujours visibles | Publiée le 29/11 11:03 |
-| 19/10 | Buffagon (Huawei Y9 2019, Android 9) — 4/5 | 1.0.1 | « Mauvais », sans détail | — | — |
-| 25/10 | Sal Syl (Redmi Note 12 Pro 5G, Android 14) — 5/5 | ? | « Super, outils indispensables pour le volley-ball » | — | — |
-| 17/11+ | ohmitongue (Galaxy S25 Ultra, Android 17) — 4/5 | 1.2.2 | « Cool » | — | — |
-| 17/11+ | 颜艳 (Oppo série A, Android 14) — 5/5 | 1.2.2 | « Superbe ! » | — | — |
+| 19/10 | Buffagon (Huawei Y9 2019, Android 9, vietnamien) — 4/5 | 1.0.1 | « bad » (traduit « Mauvais »), sans détail | — | Publiée le 12/12 17:39 (anglais : corrections depuis la 1.0.1, demande de précisions) |
+| 25/10 | Sal Syl (Redmi Note 12 Pro 5G, Android 14) — 5/5 | ? | « Super, outils indispensables pour le volley-ball » | — | Publiée le 12/12 17:39 |
+| 17/11 | ohmitongue (Galaxy S25 Ultra, Android 17) — 4/5 | 1.2.2 | « Cool » | — | Publiée le 12/12 17:36 (anglais) |
+| 17/11 | 颜艳 (Oppo série A, Android 14) — 5/5 | 1.2.2 | « look great! » (traduit « Superbe ! ») | — | Publiée le 12/12 17:39 (anglais) |
+| 09/12 | Sal Syl (POCO F6 Pro, Android 16) — 5/5 | 1.2.6 | « parfait » | — | Publiée le 12/12 17:34 |
 
 ## À suivre jusqu'au 13/12
 
