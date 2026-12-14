@@ -13,7 +13,8 @@
 | 08/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 9 jours sans interruption ». Bouton « Demander à publier en production » désactivé. |
 | 08/12/2026 | 1.2.6 (16) publiée sur Alpha (EAS build `cdcab02a`, submit `e6f057be`), notes de version en 11 langues, **envoyée pour examen** avec la déclaration Annonces passée à « Non » (l'examen de la déclaration, lancé le même jour, a été relancé pour les regrouper) |
 | 13/12/2026 | Relevé : « 12 testeurs sont actuellement inscrits pour 13 jours sans interruption ». Bouton encore désactivé. Réponses au questionnaire préparées dans `docs/demande-production.md`. |
-| 14/12/2026 | Les 3 critères sont cochés et le bouton « Demander à publier en production » est **actif** (demande pas encore envoyée). |
+| 14/12/2026 | Les 3 critères sont cochés et le bouton « Demander à publier en production » est **actif** |
+| 15/12/2026 | **Demande d'accès en production envoyée** à 06:13 (« Nous avons reçu votre demande… en cours d'examen », délai annoncé : 7 jours ou moins, réponse par e-mail). Réponses envoyées : `docs/demande-production.md`. |
 
 ## Versions publiées en test fermé
 

@@ -47,3 +47,15 @@ Les intitulés des questions suivent l'aide Google (trois parties) ; vérifier l
 **Comment avez-vous déterminé que votre application est prête pour la production ?**
 
 > Tous les problèmes signalés par les testeurs ont été corrigés et les corrections vérifiées sur les mêmes types d'appareils (petit écran Android 8 jusqu'à Android 17). L'application est couverte par une suite de plus de 1 500 tests automatisés, la version 1.2.6 a passé l'examen Google Play et est utilisée par les testeurs sans nouveau problème signalé. Elle ne demande pas de compte et fonctionne hors ligne.
+
+## Réponses réellement envoyées le 15/12/2026 (06:13)
+
+Le formulaire limite chaque réponse à 300 caractères ; il était pré-rempli avec la demande du 29/11.
+
+1. Recrutement (inchangé) : Par Testers Community (testerscommunity.com), plateforme gratuite d'échange de tests entre développeurs ; groupe Google inscrit au test fermé « Alpha » lancé mi-octobre 2026 avec la 1.0.1. Facilité : « Ni difficile, ni facile ».
+2. Engagement : Le test fermé Alpha tourne depuis le 19/10 avec au moins 12 testeurs inscrits sans interruption. Depuis le 29/11, 3 nouvelles versions (1.2.5, 1.2.6, 1.2.7) leur ont été livrées par mise à jour. Appareils variés, du Galaxy S7 (Android 8) au Galaxy S25 Ultra (Android 17), en 5 langues.
+3. Commentaires : Par les commentaires privés de Google Play : 7 avis de 3 à 5/5, tous avec une réponse dans la console. Signalé : affichage sur petits écrans (+1/−1 masqués, onglets sur le score, bouton coupé) et appli seulement en français, tout corrigé. Positifs : « cool », « look great! », « parfait ».
+4. Audience et valeur ajoutée : inchangées (réponses du 29/11). Installations : « Entre 0 et 10 000 ».
+5. Modifications : Petits écrans corrigés (scores, +1/−1 et Fin de match toujours visibles) et 11 langues. 1.2.5 : stats d'équipe, données d'exemple. 1.2.6 : mode sombre par défaut, publicité retirée. 1.2.7 : plus d'identifiant publicitaire, Sécurité des données mise à jour.
+6. Prête pour la production : Critères remplis, aucun problème ouvert : chaque retour est corrigé et a reçu une réponse. 1 542 tests automatiques et vérification des types avant chaque build. La 1.2.7, validée par l'examen Google le 14/12, a été installée depuis le canal de test sur mon téléphone et vérifiée.
+7. Différences avec le test précédent : Le test a continué avec 3 nouvelles versions (1.2.5, 1.2.6, 1.2.7) livrées aux testeurs par mise à jour, et chaque avis a reçu une réponse. Publicité retirée, déclarations alignées (identifiant publicitaire, Sécurité des données). Nouvel avis 5/5 « parfait » sur la 1.2.6.
