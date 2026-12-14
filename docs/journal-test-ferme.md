@@ -23,7 +23,7 @@
 | 17/11/2026 | 1.2.2 | 12 | Petits écrans (S7) : scores, +1 / −1 et « Fin du match » toujours visibles ; police plafonnée, zones sûres, carte de temps mort adaptative. Depuis la 1.0.1 : 11 langues (langue du téléphone par défaut), tournois, tableau tactique, apparence clair / sombre, sauvegarde Google Drive |
 | 01/12/2026 | 1.2.5 | 15 | Statistiques d'équipe et taux de réussite, données d'exemple au premier lancement, match arrêté affiché correctement, corrections diverses (type de sanction en premier, nom Zone1 Volley, plus de vrais noms de joueurs dans les exemples) |
 | 08/12/2026 | 1.2.6 | 16 | Mode sombre par défaut (premier lancement ; un choix déjà enregistré est conservé), publicité désactivée (`ADS_ENABLED = false` : AdMob non initialisé, aucune bannière ; code conservé), corrections diverses. |
-| 14/12/2026 | 1.2.7 | 18 | Autorisations publicitaires retirées du manifeste (`AD_ID`, `ACCESS_ADSERVICES_AD_ID/_ATTRIBUTION/_TOPICS` dans `blockedPermissions`), notes en 11 langues. Bundle 17 remplacé par le 18 (il gardait les autorisations Privacy Sandbox). Envoyée pour examen sur Alpha le 14/12. Publiée aussi en test interne (remplace la 1.2.2 (12), qui contenait `AD_ID` et bloquait l'envoi). |
+| 14/12/2026 | 1.2.7 | 18 | Autorisations publicitaires retirées du manifeste (`AD_ID`, `ACCESS_ADSERVICES_AD_ID/_ATTRIBUTION/_TOPICS` dans `blockedPermissions`), notes en 11 langues. Bundle 17 remplacé par le 18 (il gardait les autorisations Privacy Sandbox). Envoyée pour examen sur Alpha le 14/12, **acceptée et publiée le 14/12** (date de sortie 14 déc. 01:00). Publiée aussi en test interne (remplace la 1.2.2 (12), qui contenait `AD_ID` et bloquait l'envoi). |
 
 ## Relevés de la console
 
@@ -41,6 +41,7 @@
 - **Sécurité des données** : retirés Position approximative, Interactions avec l'appli, Diagnostics, ID de l'appareil. Restent collectés : Nom, Autre contenu généré par l'utilisateur ; aucune donnée partagée.
 - Envoi bloqué d'abord par « Déclaration d'identifiant publicitaire incomplète » : la 1.2.2 (12) active en test interne contenait `AD_ID`. Débloqué après la publication de la 1.2.7 (18) en test interne.
 - Envoyé pour examen : 1.2.7 sur Alpha + Sécurité des données (+ déclaration Identifiant publicitaire).
+- Examen terminé le 14/12 : « Mise à jour de l'appli publiée », plus rien en attente. Bouton « Demander à publier en production » toujours actif. Aucun nouvel avis testeur depuis le 09/12.
 - Quand la pub reviendra : voir `docs/plans/1.2.7.md`.
 
 ## Testeurs de la piste Alpha
