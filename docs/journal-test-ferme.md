@@ -16,6 +16,7 @@
 | 14/12/2026 | Les 3 critères sont cochés et le bouton « Demander à publier en production » est **actif** |
 | 15/12/2026 | **Demande d'accès en production envoyée** à 06:13 (« Nous avons reçu votre demande… en cours d'examen », délai annoncé : 7 jours ou moins, réponse par e-mail). Réponses envoyées : `docs/demande-production.md`. |
 | 15/12/2026 | **Accès en production accordé.** Release de production 1.2.7 (18) créée par promotion depuis l'Alpha (notes 11 langues reprises), 177 pays/régions + reste du monde, déploiement complet. **Envoyée pour examen** le 15/12. |
+| 15/12/2026 | **Publiée en production** : examen accepté, « Mise à jour de l'appli publiée ». Fiche publique en ligne (PEGI 3, 10+ téléchargements). |
 
 ## Versions publiées en test fermé
 
