@@ -621,6 +621,11 @@
       "hint": "Squadre, partita e torneo inventati per scoprire l’app. I tuoi dati non vengono toccati.",
       "confirmTitle": "Eliminare gli esempi?",
       "confirmMessage": "Le squadre, la partita e il torneo di esempio verranno eliminati. I tuoi dati restano."
+    },
+    "feedback": {
+      "title": "La tua opinione",
+      "rate": "Valuta l'app e proponi un'idea",
+      "hint": "La tua valutazione e le tue idee vengono pubblicate in una recensione su Google Play. Lo sviluppatore le legge e risponde."
     }
   },
   "scoring": {

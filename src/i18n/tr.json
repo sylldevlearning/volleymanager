@@ -621,6 +621,11 @@
       "hint": "Uygulamayı keşfetmek için hayali takımlar, maç ve turnuva. Kendi verilerinize dokunulmaz.",
       "confirmTitle": "Örnekler silinsin mi?",
       "confirmMessage": "Örnek takımlar, maç ve turnuva silinecek. Kendi verileriniz kalır."
+    },
+    "feedback": {
+      "title": "Görüşünüz",
+      "rate": "Uygulamayı puanla ve fikir öner",
+      "hint": "Puanınız ve fikirleriniz Google Play'de bir yorum olarak yayınlanır. Geliştirici hepsini okur ve yanıtlar."
     }
   },
   "scoring": {

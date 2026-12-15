@@ -631,6 +631,11 @@
       "hint": "Fikcyjne drużyny, mecz i turniej do poznania aplikacji. Twoje własne dane pozostają nietknięte.",
       "confirmTitle": "Usunąć przykłady?",
       "confirmMessage": "Przykładowe drużyny, mecz i turniej zostaną usunięte. Twoje własne dane zostaną."
+    },
+    "feedback": {
+      "title": "Twoja opinia",
+      "rate": "Oceń aplikację i zaproponuj pomysł",
+      "hint": "Twoja ocena i pomysły są publikowane jako opinia w Google Play. Twórca je czyta i odpowiada."
     }
   },
   "scoring": {

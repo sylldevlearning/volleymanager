@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Alert, FlatList, Modal, ScrollView, StyleSheet, View, Switch, Pressable } from 'react-native';
 import { Text } from '../../src/components/ui/Text';
 import { useTranslation } from 'react-i18next';
-import { Zap, Globe, Info, ChevronRight, LifeBuoy, ShieldCheck, Check, Trash2 } from 'lucide-react-native';
+import { Zap, Globe, Info, ChevronRight, LifeBuoy, ShieldCheck, Check, Trash2, Star } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSettingsStore } from '../../src/stores/settingsStore';
@@ -21,6 +21,7 @@ import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens'
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
+import { openStoreListing } from '../../src/features/review/storeLink';
 
 const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
 
@@ -146,6 +147,23 @@ export default function SettingsScreen() {
             <ChevronRight size={16} color={colors.textMuted} />
           </Pressable>
         </View>
+      </View>
+
+      {/* Ideas go through Google Play reviews: no e-mail, no form, the app stays offline */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t('settings.feedback.title')}</Text>
+        <View style={styles.card}>
+          <Pressable
+            style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
+            onPress={() => { openStoreListing(); }}
+            accessibilityRole="link"
+          >
+            <Star size={20} color={colors.gold} />
+            <Text style={styles.rowLabel}>{t('settings.feedback.rate')}</Text>
+            <ChevronRight size={16} color={colors.textMuted} />
+          </Pressable>
+        </View>
+        <Text style={styles.sectionHint}>{t('settings.feedback.hint')}</Text>
       </View>
 
       <View style={styles.section}>

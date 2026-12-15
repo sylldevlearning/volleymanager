@@ -621,6 +621,11 @@
       "hint": "Equipes, partida e torneio fictícios para conhecer o app. Seus próprios dados não são alterados.",
       "confirmTitle": "Excluir os exemplos?",
       "confirmMessage": "As equipes, a partida e o torneio de exemplo serão excluídos. Seus próprios dados permanecem."
+    },
+    "feedback": {
+      "title": "Sua opinião",
+      "rate": "Avaliar o app e sugerir uma ideia",
+      "hint": "Sua nota e suas ideias são publicadas em uma avaliação no Google Play. O desenvolvedor lê e responde."
     }
   },
   "scoring": {

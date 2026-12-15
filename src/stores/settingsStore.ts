@@ -19,6 +19,8 @@ interface SettingsState {
   seenTips: Partial<Record<HelpTipId, boolean>>;
   /** Store review prompt — see features/review/reviewPrompt.ts */
   finishedMatchCount: number;
+  /** Real tournaments finished (the sample one never counts) */
+  finishedTournamentCount: number;
   /** Last finished match ids, so a match is never counted twice */
   countedMatchIds: string[];
   /** Epoch ms of the first launch with this feature (install-date proxy) */
@@ -33,6 +35,7 @@ interface SettingsState {
   /** "Revoir l'aide" — shows the onboarding and every help bubble again */
   resetHelp: () => void;
   recordMatchFinished: (matchId: string) => void;
+  recordTournamentFinished: (tournamentId: string) => void;
   ensureFirstLaunchAt: (now: number) => void;
   markReviewRequested: () => void;
 }
@@ -49,6 +52,7 @@ export const useSettingsStore = create<SettingsState>()(
       hasSeenOnboarding: false,
       seenTips: {},
       finishedMatchCount: 0,
+      finishedTournamentCount: 0,
       countedMatchIds: [],
       firstLaunchAt: null,
       hasRequestedReview: false,
@@ -65,6 +69,15 @@ export const useSettingsStore = create<SettingsState>()(
         set({
           finishedMatchCount: finishedMatchCount + 1,
           countedMatchIds: [...countedMatchIds, matchId].slice(-COUNTED_MATCH_IDS_MAX),
+        });
+      },
+      recordTournamentFinished: (tournamentId) => {
+        const key = `tournament:${tournamentId}`;
+        const { countedMatchIds, finishedTournamentCount } = get();
+        if (countedMatchIds.includes(key)) return;
+        set({
+          finishedTournamentCount: finishedTournamentCount + 1,
+          countedMatchIds: [...countedMatchIds, key].slice(-COUNTED_MATCH_IDS_MAX),
         });
       },
       ensureFirstLaunchAt: (now) => {

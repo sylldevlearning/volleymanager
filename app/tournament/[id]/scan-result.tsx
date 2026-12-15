@@ -12,6 +12,7 @@ import { evaluateScore, rulesForStage } from '../../../src/features/tournament/e
 import { matchTitle, scoreErrorText, scoreText } from '../../../src/features/tournament/display';
 import { justFinished, resultRoute } from '../../../src/features/tournament/phases';
 import { showFinished } from '../../../src/components/tournament/showFinished';
+import { onTournamentResultSaved } from '../../../src/features/review/reviewPrompt';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
@@ -57,6 +58,8 @@ export default function ScanResultScreen() {
       const outcome = await recordTournamentResult(id, ready.match.id, { sets: result.sets, forfeitId: null, source: 'qr' });
       if (outcome.ok) {
         const next = resultRoute(id, bundle, outcome.bundle, ready.match.id);
+        // Last result of a real tournament: positive moment for the review request
+        onTournamentResultSaved(id, bundle.tournament, outcome.bundle.tournament);
         // Teams with nothing left to play can leave: say so first
         showFinished(justFinished(bundle, outcome.bundle), t, () => {
           if (next) router.replace(next);
