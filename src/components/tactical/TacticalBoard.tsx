@@ -46,7 +46,8 @@ import { CoachMarks } from '../ui/CoachMarks';
 import * as Haptics from 'expo-haptics';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
-import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
+import { MODAL_ORIENTATIONS, isLandscape } from '../../hooks/useOrientation';
+import { NO_BENCH, boardLayout, isOnBench, type BenchZone } from '../../features/tactical/boardLayout';
 
 const BENCH_TOKEN_SIZE = 30;
 /** Halo around the token selected for an arrow */
@@ -395,11 +396,14 @@ export function TacticalBoard({
   const toolbarRef = useRef<View>(null);
   // Screen coordinates, re-measured at each drag start (the modal slides in after layout)
   const courtPageRef = useRef({ x: 0, y: 0 });
-  const benchPageYRef = useRef(Infinity);
+  const benchZoneRef = useRef<BenchZone>(NO_BENCH);
   /** Which layer is being dragged from — raised above the other so the token stays visible */
   const [dragSource, setDragSource] = useState<'court' | 'bench' | null>(null);
 
   const hasBench = currentFormat === 'indoor_6v6';
+  // Landscape (1.3 step 2.5): court on the left at full height, bench + playback + tools on the right
+  const landscape = isLandscape({ width: screenW, height: screenH });
+  const layout = boardLayout({ width: screenW, height: screenH }, insets, hasBench);
   const courtAvailableH = availableH - (hasBench ? BENCH_H : 0);
   // Drawings saved before were in pixels of the court as it was estimated then
   const legacyCourtW = Math.max(80, Math.min(screenW - PADDING * 2, courtAvailableH / 2));
@@ -1045,8 +1049,8 @@ export function TacticalBoard({
     viewportRef.current?.measure((_x, _y, _w, _h, pageX, pageY) => {
       courtPageRef.current = { x: pageX, y: pageY };
     });
-    benchRef.current?.measure((_x, _y, _w, _h, _pageX, pageY) => {
-      benchPageYRef.current = pageY;
+    benchRef.current?.measure((_x, _y, w, _h, pageX, pageY) => {
+      benchZoneRef.current = { x: pageX, y: pageY, width: w };
     });
   }
 
@@ -1092,9 +1096,9 @@ export function TacticalBoard({
     setDragSource('court');
   }
 
-  function handleDragEnd(playerId: string, x: number, y: number, _absX: number, absY: number) {
+  function handleDragEnd(playerId: string, x: number, y: number, absX: number, absY: number) {
     setDragSource(null);
-    if (hasBench && playerId !== 'ball' && absY >= benchPageYRef.current) {
+    if (hasBench && playerId !== 'ball' && isOnBench(absX, absY, benchZoneRef.current, landscape)) {
       sendToBench(playerId);
     } else {
       movePlayer(playerId, x, y);
@@ -1398,6 +1402,9 @@ export function TacticalBoard({
           </Pressable>
         )}
 
+        {/* Same tree in both orientations (rotation never remounts the court): only the styles change */}
+        <View style={[styles.body, landscape && styles.bodyRow]}>
+        <View style={[styles.mainCol, { zIndex: dragSource === 'court' ? 30 : 10 }]}>
         {/* Court container */}
         <View
           style={[styles.courtContainer, { zIndex: dragSource === 'court' ? 30 : 10 }]}
@@ -1475,13 +1482,21 @@ export function TacticalBoard({
           </GestureDetector>
           <WarningBanner message={tip} onHidden={() => setTip(null)} />
         </View>
+        </View>
 
+        <View
+          style={[
+            styles.sideCol,
+            landscape && [styles.sideColLandscape, { width: layout.sideWidth }],
+            { zIndex: dragSource === 'bench' ? 30 : 5 },
+          ]}
+        >
         {/* Substitutes bench */}
         {hasBench && (
           <View
             ref={benchRef}
             collapsable={false}
-            style={[styles.benchStrip, { height: BENCH_H, zIndex: dragSource === 'bench' ? 30 : 5 }]}
+            style={[styles.benchStrip, landscape && styles.benchStripLandscape, { height: BENCH_H, zIndex: dragSource === 'bench' ? 30 : 5 }]}
           >
             {[
               { isHome: true, players: benchHome, title: homeTeamName ?? t('tactical.benchHome') },
@@ -1536,6 +1551,8 @@ export function TacticalBoard({
             onResetGroup={handleResetGroup}
             onUndoDrawing={undoLastDrawing}
           />
+        </View>
+        </View>
         </View>
 
         <ApplyToMatchSheet
@@ -1592,6 +1609,15 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
     backgroundColor: a.background,
     overflow: 'visible',
+  },
+  body: { flex: 1, overflow: 'visible' },
+  bodyRow: { flexDirection: 'row' },
+  mainCol: { flex: 1, overflow: 'visible' },
+  sideCol: { overflow: 'visible' },
+  sideColLandscape: {
+    justifyContent: 'flex-end',
+    borderLeftWidth: 1,
+    borderLeftColor: a.backgroundElevated,
   },
   header: {
     height: 48,
@@ -1708,6 +1734,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderTopColor: a.backgroundElevated,
     overflow: 'visible',
   },
+  benchStripLandscape: { marginHorizontal: spacing[2] },
   benchHalf: {
     flex: 1,
     paddingHorizontal: spacing[1],

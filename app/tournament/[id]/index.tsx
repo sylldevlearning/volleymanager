@@ -24,7 +24,7 @@ import { finishedTeamIds, phaseStatuses, type PhaseInfo, type PhaseStatus } from
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
-import { MODAL_ORIENTATIONS } from '../../../src/hooks/useOrientation';
+import { MODAL_ORIENTATIONS, useOrientation } from '../../../src/hooks/useOrientation';
 
 type Tab = 'planning' | 'matches' | 'standings';
 type StatusFilter = 'all' | 'toPlay' | 'done';
@@ -39,6 +39,8 @@ const TAB_HELP: Record<Tab, string> = {
 export default function TournamentScreen() {
   const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
+  // Landscape (1.3 step 2.5): phases and tabs share one row, the planning keeps the height
+  const { landscape } = useOrientation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -133,8 +135,9 @@ export default function TournamentScreen() {
         {bundle.tournament.status === 'finished' ? t('tournament.view.finished') : t('tournament.view.progress', { done, total: bundle.matches.length })}
       </Text>
 
+      <View style={landscape && styles.topRow}>
       {phases.length > 1 && (
-        <View ref={phasesRef} collapsable={false}>
+        <View ref={phasesRef} collapsable={false} style={landscape && styles.phasesInRow}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.phaseStrip} contentContainerStyle={styles.phaseStripContent}>
           {phases.map((ph) => (
             <Pressable key={ph.key} style={[styles.phaseChip, ph.status === 'live' && styles.phaseChipLive]} onPress={() => openPhase(ph)}
@@ -150,7 +153,7 @@ export default function TournamentScreen() {
         </View>
       )}
 
-      <View ref={tabsRef} style={styles.tabBar}>
+      <View ref={tabsRef} style={[styles.tabBar, landscape && styles.tabBarInRow]}>
         {(['planning', 'matches', 'standings'] as Tab[]).map((key) => (
           <Pressable key={key} style={[styles.tab, tab === key && styles.tabActive]} onPress={() => setTab(key)}
             accessibilityRole="tab" accessibilityState={{ selected: tab === key }}>
@@ -159,6 +162,7 @@ export default function TournamentScreen() {
             </Text>
           </Pressable>
         ))}
+      </View>
       </View>
 
       <View ref={contentRef} style={styles.content} collapsable={false}>
@@ -355,6 +359,9 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   phaseRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingVertical: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   phaseRowLabel: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  topRow: { flexDirection: 'row', alignItems: 'center' },
+  phasesInRow: { flex: 1 },
+  tabBarInRow: { flex: 1, maxWidth: 360 },
   tabBar: {
     flexDirection: 'row', marginHorizontal: spacing[4], marginBottom: spacing[2], padding: spacing[1], gap: spacing[1],
     backgroundColor: a.backgroundSurface, borderRadius: radius[3],
