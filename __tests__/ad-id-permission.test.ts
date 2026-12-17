@@ -22,9 +22,11 @@ describe('1.2.7 — advertising ID follows the ads switch', () => {
     if (!ADS_ENABLED) AD_PERMISSIONS.forEach((permission) => expect(requested).not.toContain(permission));
   });
 
-  it('ships as 1.2.7 (18)', () => {
-    expect(appJson.version).toBe('1.2.7');
-    expect(appJson.android.versionCode).toBe(18);
-    expect(APP_VERSION).toBe('1.2.7');
+  // The AD_ID block shipped in 1.2.7 (18); later versions keep it and move the code up
+  it('ships after 1.2.7 (18), one version everywhere', () => {
+    expect(appJson.version).toBe('1.3.0');
+    expect(appJson.android.versionCode).toBe(19);
+    expect(APP_VERSION).toBe(appJson.version);
+    expect(require('../package.json').version).toBe(appJson.version);
   });
 });

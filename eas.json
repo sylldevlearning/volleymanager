@@ -36,6 +36,12 @@
         "track": "alpha",
         "releaseStatus": "draft"
       }
+    },
+    "store": {
+      "android": {
+        "track": "production",
+        "releaseStatus": "draft"
+      }
     }
   }
 }
