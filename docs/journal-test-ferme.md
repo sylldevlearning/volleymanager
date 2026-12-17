@@ -60,6 +60,7 @@
 - **Avis publics** : 0 (aucune note Google Play).
 - **Commentaires des testeurs** : aucun nouveau, le plus récent reste celui du 09/12 (Sal Syl, 5/5, 1.2.6).
 - **Statistiques (28 derniers jours vs 28 précédents)** : acquisitions d'appareils 13 (−7 %), premières ouvertures par appareil 3 (−40 %), appareils actifs par mois 6 (+20 %). Taux de plantages / ANR : pas encore de données.
+- **Nouveaux utilisateurs (Statistiques › Acquisition d'utilisateurs › Nouveaux, depuis le 01/10, données jusqu'au 16/12)** : 23 au total. Période test fermé (19/10 → 01/12) : 19 (testeurs). Depuis la production (15/12) : **4**, un chacun aux Émirats arabes unis, en Inde, au Népal et en Russie ; 0 le 16/12.
 - **Notifications** : rien de nouveau hormis la publication (rappels « règles Google Play » du 14/12 et « taxes en Tanzanie » du 01/12, déjà connus). Bandeau compte : « Déclarez votre statut de professionnel d'ici février 2027 » (action requise, non faite).
 
 ## Testeurs de la piste Alpha
