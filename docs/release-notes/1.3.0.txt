@@ -1,0 +1,33 @@
+<fr-FR>
+Nouveau design plus lisible · Mode paysage sur téléphone et tablette (match, arbitrage, tableau tactique, tournoi) · Champs toujours visibles au-dessus du clavier · Corrections diverses
+</fr-FR>
+<en-US>
+Cleaner, easier-to-read design · Landscape mode on phones and tablets (match, officiating, tactical board, tournament) · Text fields always visible above the keyboard · Various fixes
+</en-US>
+<de-DE>
+Neues, besser lesbares Design · Querformat auf Smartphone und Tablet (Spiel, Schiedsrichter, Taktiktafel, Turnier) · Eingabefelder immer über der Tastatur sichtbar · Diverse Fehlerbehebungen
+</de-DE>
+<es-ES>
+Nuevo diseño más legible · Modo horizontal en móvil y tableta (partido, arbitraje, pizarra táctica, torneo) · Campos siempre visibles encima del teclado · Correcciones varias
+</es-ES>
+<it-IT>
+Nuovo design più leggibile · Modalità orizzontale su smartphone e tablet (partita, arbitraggio, lavagna tattica, torneo) · Campi sempre visibili sopra la tastiera · Correzioni varie
+</it-IT>
+<pt-BR>
+Novo design mais legível · Modo paisagem no celular e no tablet (partida, arbitragem, prancheta tática, torneio) · Campos sempre visíveis acima do teclado · Correções diversas
+</pt-BR>
+<pl-PL>
+Nowy, czytelniejszy wygląd · Tryb poziomy na telefonie i tablecie (mecz, sędziowanie, tablica taktyczna, turniej) · Pola zawsze widoczne nad klawiaturą · Różne poprawki
+</pl-PL>
+<ru-RU>
+Новый, более удобный для чтения дизайн · Горизонтальный режим на телефоне и планшете (матч, судейство, тактическая доска, турнир) · Поля ввода всегда видны над клавиатурой · Различные исправления
+</ru-RU>
+<tr-TR>
+Daha okunaklı yeni tasarım · Telefon ve tablette yatay mod (maç, hakemlik, taktik tahtası, turnuva) · Alanlar her zaman klavyenin üstünde görünür · Çeşitli düzeltmeler
+</tr-TR>
+<ja-JP>
+見やすくなった新デザイン · スマートフォンとタブレットで横向き表示に対応（試合、審判、作戦ボード、大会） · 入力欄は常にキーボードの上に表示 · その他の修正
+</ja-JP>
+<zh-CN>
+全新设计，更易阅读 · 手机和平板支持横屏（比赛、执裁、战术板、赛事） · 输入框始终显示在键盘上方 · 其他问题修复
+</zh-CN>
