@@ -66,6 +66,7 @@
 ## Testeurs de la piste Alpha
 
 - Groupe Google : `testers-community@googlegroups.com` (lu par l'API le 01/12).
+- **17/12/2026 : canal Alpha mis en veille** (« Suspendre le canal » → « Suspendre le test »). La piste et la liste de testeurs sont conservées ; la piste affiche « Ce canal est suspendu », état « Inactif », dernière release 1.2.7. Réactivation possible par « Reprendre le test ». La modification « Tests fermés - Alpha : Suspendre le canal » est dans la vue d'ensemble de la publication, **pas encore envoyée pour examen** (en attente de l'accord du développeur).
 - Lien d'inscription (opt-in) : https://play.google.com/apps/testing/com.sylldevlearning.volleymanager
   (le testeur doit être membre du groupe ou d'une liste d'e-mails de la piste, avec le même compte Google).
 
