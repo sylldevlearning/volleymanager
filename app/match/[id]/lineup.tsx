@@ -14,9 +14,12 @@ import type { Team } from '../../../src/models/team';
 import type { Match } from '../../../src/models/match';
 import type { LiberoState } from '../../../src/models/substitution';
 import type { CourtMap } from '../../../src/stores/scoringStore';
-import { palette } from '../../../src/theme/tokens';
+import { palette, spacing, radius, SCREEN_EDGES_IMMERSIVE } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { Button } from '../../../src/components/ui/Button';
+import { useOrientation } from '../../../src/hooks/useOrientation';
 
 interface PlayerSlot {
   player: Player;
@@ -57,6 +60,7 @@ export default function LineupScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation();
   const router = useRouter();
+  const { landscape } = useOrientation();
 
   const [match, setMatch] = useState<Match | null>(null);
   const [homeTeam, setHomeTeam] = useState<Team | null>(null);
@@ -141,7 +145,7 @@ export default function LineupScreen() {
 
   return (
     // No navigation bar here (immersive): top safe area + own back arrow
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES_IMMERSIVE}>
       <View style={styles.header}>
         <View style={styles.headerTitleRow}>
           <Pressable
@@ -159,12 +163,14 @@ export default function LineupScreen() {
         <Text style={styles.headerHint}>{t('lineup.selectStarters')}</Text>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll}>
+      {/* Landscape: the two teams side by side, each list scrolls with the page */}
+      <ScrollView contentContainerStyle={[styles.scroll, landscape && styles.scrollRow]}>
         <TeamSection
           team={homeTeam}
           slots={homeSlots}
           maxStarters={maxStarters}
           side="home"
+          inRow={landscape}
           onTogglePresent={(id) => togglePresent('home', id)}
           onToggleStarter={(id) => toggleStarter('home', id)}
           t={t}
@@ -174,6 +180,7 @@ export default function LineupScreen() {
           slots={awaySlots}
           maxStarters={maxStarters}
           side="away"
+          inRow={landscape}
           onTogglePresent={(id) => togglePresent('away', id)}
           onToggleStarter={(id) => toggleStarter('away', id)}
           t={t}
@@ -181,13 +188,7 @@ export default function LineupScreen() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <Pressable
-          style={({ pressed }) => [styles.validateBtn, pressed && styles.validateBtnPressed]}
-          onPress={validate}
-          accessibilityRole="button"
-        >
-          <Text style={styles.validateBtnText}>{t('lineup.validate')}</Text>
-        </Pressable>
+        <Button label={t('lineup.validate')} onPress={validate} size="lg" />
       </View>
     </SafeAreaView>
   );
@@ -198,6 +199,7 @@ function TeamSection({
   slots,
   maxStarters,
   side,
+  inRow = false,
   onTogglePresent,
   onToggleStarter,
   t,
@@ -206,6 +208,8 @@ function TeamSection({
   slots: PlayerSlot[];
   maxStarters: number;
   side: 'home' | 'away';
+  /** Landscape: shares the width with the other team */
+  inRow?: boolean;
   onTogglePresent: (id: string) => void;
   onToggleStarter: (id: string) => void;
   t: (key: string, opts?: Record<string, unknown>) => string;
@@ -215,7 +219,7 @@ function TeamSection({
   const teamColor = team?.color ?? (side === 'home' ? palette.teamHome : palette.teamAway);
 
   return (
-    <View style={styles.section}>
+    <View style={[styles.section, inRow && styles.sectionInRow]}>
       <View style={styles.sectionHeader}>
         <View style={[styles.teamDot, { backgroundColor: teamColor }]} />
         <Text style={styles.sectionTeamName}>{team?.name ?? '—'}</Text>
@@ -307,16 +311,16 @@ function PlayerRow({
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  loadingText: { color: a.textMuted, textAlign: 'center', marginTop: 40 },
+  loadingText: { color: a.textMuted, textAlign: 'center', marginTop: spacing[10] },
 
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 12,
+    paddingHorizontal: spacing[5],
+    paddingTop: spacing[4],
+    paddingBottom: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  backBtn: { padding: 4, marginLeft: -4 },
+  backBtn: { padding: spacing[1], marginLeft: -4 },
   headerTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -324,25 +328,27 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   headerTitle: {
     flex: 1,
-    marginLeft: 8,
-    fontSize: 20,
+    marginLeft: spacing[2],
+    fontSize: font.title,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
-    marginBottom: 4,
+    marginBottom: spacing[1],
   },
   headerHint: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
   },
 
-  scroll: { paddingBottom: 24 },
+  scroll: { paddingBottom: spacing[6] },
+  scrollRow: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: spacing[2] },
+  sectionInRow: { flex: 1, marginHorizontal: spacing[2] },
 
   section: {
-    marginTop: 20,
-    marginHorizontal: 16,
+    marginTop: spacing[5],
+    marginHorizontal: spacing[4],
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -350,20 +356,20 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     backgroundColor: a.backgroundElevated,
   },
-  teamDot: { width: 10, height: 10, borderRadius: 5 },
+  teamDot: { width: 10, height: 10, borderRadius: radius[2] },
   sectionTeamName: {
     flex: 1,
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
   startersCount: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
   },
@@ -372,9 +378,9 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   playerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
   },
@@ -383,7 +389,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   checkbox: {
     width: 22,
     height: 22,
-    borderRadius: 6,
+    borderRadius: radius[2],
     borderWidth: 2,
     borderColor: a.textMuted,
     alignItems: 'center',
@@ -393,52 +399,44 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.fill,
     borderColor: a.fill,
   },
-  checkMark: { fontSize: 12, color: a.onFill, fontFamily: 'Inter_700Bold' },
+  checkMark: { fontSize: font.label, color: a.onFill, fontFamily: 'Inter_700Bold' },
 
   jerseyBadge: {
     width: 30,
     height: 30,
-    borderRadius: 8,
+    borderRadius: radius[2],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  jerseyText: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  jerseyText: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
 
   playerName: {
     flex: 1,
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_500Medium',
     color: a.textPrimary,
   },
   playerNameDimmed: { color: a.textMuted },
 
   badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     minWidth: 58,
     alignItems: 'center',
   },
-  badgeText: { fontSize: 11, fontFamily: 'Inter_700Bold', letterSpacing: 0.3, color: a.textPrimary },
+  badgeText: { fontSize: font.caption, fontFamily: 'Inter_700Bold', letterSpacing: 0.3, color: a.textPrimary },
   badgeStarter: { backgroundColor: a.muted, borderWidth: 1, borderColor: a.color },
   badgeBench: { backgroundColor: a.backgroundElevated },
   badgeAbsent: { backgroundColor: 'transparent', borderWidth: 1, borderColor: a.backgroundElevated },
-  badgeLibero: { backgroundColor: palette.libero + '25', borderWidth: 1, borderColor: palette.libero },
+  badgeLibero: { backgroundColor: a.libero + '25', borderWidth: 1, borderColor: a.libero },
 
-  emptyText: { fontSize: 13, color: a.textMuted, padding: 14, textAlign: 'center' },
+  emptyText: { fontSize: font.label, color: a.textMuted, padding: spacing[4], textAlign: 'center' },
 
   footer: {
-    padding: 16,
+    padding: spacing[4],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
   },
-  validateBtn: {
-    backgroundColor: a.fill,
-    paddingVertical: 16,
-    borderRadius: 14,
-    alignItems: 'center',
-  },
-  validateBtnPressed: { opacity: 0.85 },
-  validateBtnText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
 });

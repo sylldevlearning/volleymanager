@@ -40,11 +40,14 @@ import type { MatchFormat } from '../../models/match';
 import type { CourtMap } from '../../stores/scoringStore';
 import type { LiberoState } from '../../models/substitution';
 import { getPlayerShortName } from '../../features/players/player-helpers';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius } from '../../theme/tokens';
 import { InfoTooltip } from '../ui/InfoTooltip';
 import { CoachMarks } from '../ui/CoachMarks';
 import * as Haptics from 'expo-haptics';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { MODAL_ORIENTATIONS, isLandscape } from '../../hooks/useOrientation';
+import { NO_BENCH, boardLayout, isOnBench, type BenchZone } from '../../features/tactical/boardLayout';
 
 const BENCH_TOKEN_SIZE = 30;
 /** Halo around the token selected for an arrow */
@@ -147,7 +150,7 @@ const benchStyles = StyleSheet.create({
   },
   tokenLabel: {
     color: '#fff',
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
   },
 });
@@ -393,11 +396,14 @@ export function TacticalBoard({
   const toolbarRef = useRef<View>(null);
   // Screen coordinates, re-measured at each drag start (the modal slides in after layout)
   const courtPageRef = useRef({ x: 0, y: 0 });
-  const benchPageYRef = useRef(Infinity);
+  const benchZoneRef = useRef<BenchZone>(NO_BENCH);
   /** Which layer is being dragged from — raised above the other so the token stays visible */
   const [dragSource, setDragSource] = useState<'court' | 'bench' | null>(null);
 
   const hasBench = currentFormat === 'indoor_6v6';
+  // Landscape (1.3 step 2.5): court on the left at full height, bench + playback + tools on the right
+  const landscape = isLandscape({ width: screenW, height: screenH });
+  const layout = boardLayout({ width: screenW, height: screenH }, insets, hasBench);
   const courtAvailableH = availableH - (hasBench ? BENCH_H : 0);
   // Drawings saved before were in pixels of the court as it was estimated then
   const legacyCourtW = Math.max(80, Math.min(screenW - PADDING * 2, courtAvailableH / 2));
@@ -1043,8 +1049,8 @@ export function TacticalBoard({
     viewportRef.current?.measure((_x, _y, _w, _h, pageX, pageY) => {
       courtPageRef.current = { x: pageX, y: pageY };
     });
-    benchRef.current?.measure((_x, _y, _w, _h, _pageX, pageY) => {
-      benchPageYRef.current = pageY;
+    benchRef.current?.measure((_x, _y, w, _h, pageX, pageY) => {
+      benchZoneRef.current = { x: pageX, y: pageY, width: w };
     });
   }
 
@@ -1090,9 +1096,9 @@ export function TacticalBoard({
     setDragSource('court');
   }
 
-  function handleDragEnd(playerId: string, x: number, y: number, _absX: number, absY: number) {
+  function handleDragEnd(playerId: string, x: number, y: number, absX: number, absY: number) {
     setDragSource(null);
-    if (hasBench && playerId !== 'ball' && absY >= benchPageYRef.current) {
+    if (hasBench && playerId !== 'ball' && isOnBench(absX, absY, benchZoneRef.current, landscape)) {
       sendToBench(playerId);
     } else {
       movePlayer(playerId, x, y);
@@ -1291,7 +1297,7 @@ export function TacticalBoard({
   }
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       presentationStyle="fullScreen"
@@ -1358,6 +1364,32 @@ export function TacticalBoard({
                 <Text style={styles.menuItemIcon}>💾</Text>
                 <Text style={styles.menuItemText}>{t('tactical.savePlay')}</Text>
               </Pressable>
+              {matchId && (
+                <>
+                  <View style={styles.menuDivider} />
+                  <Pressable
+                    style={styles.menuItem}
+                    onPress={() => { setShowMenu(false); handleSyncFromMatch(); }}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.menuItemIcon}>🔄</Text>
+                    <Text style={styles.menuItemText}>{t('tactical.syncFromMatch')}</Text>
+                  </Pressable>
+                </>
+              )}
+              {canApply && (
+                <>
+                  <View style={styles.menuDivider} />
+                  <Pressable
+                    style={styles.menuItem}
+                    onPress={() => { setShowMenu(false); handleApplyPress(); }}
+                    accessibilityRole="button"
+                  >
+                    <Text style={styles.menuItemIcon}>✅</Text>
+                    <Text style={[styles.menuItemText, { color: colors.success }]}>{t('tactical.apply.button')}</Text>
+                  </Pressable>
+                </>
+              )}
               <View style={styles.menuDivider} />
               <Pressable
                 style={styles.menuItem}
@@ -1370,6 +1402,9 @@ export function TacticalBoard({
           </Pressable>
         )}
 
+        {/* Same tree in both orientations (rotation never remounts the court): only the styles change */}
+        <View style={[styles.body, landscape && styles.bodyRow]}>
+        <View style={[styles.mainCol, { zIndex: dragSource === 'court' ? 30 : 10 }]}>
         {/* Court container */}
         <View
           style={[styles.courtContainer, { zIndex: dragSource === 'court' ? 30 : 10 }]}
@@ -1447,13 +1482,21 @@ export function TacticalBoard({
           </GestureDetector>
           <WarningBanner message={tip} onHidden={() => setTip(null)} />
         </View>
+        </View>
 
+        <View
+          style={[
+            styles.sideCol,
+            landscape && [styles.sideColLandscape, { width: layout.sideWidth }],
+            { zIndex: dragSource === 'bench' ? 30 : 5 },
+          ]}
+        >
         {/* Substitutes bench */}
         {hasBench && (
           <View
             ref={benchRef}
             collapsable={false}
-            style={[styles.benchStrip, { height: BENCH_H, zIndex: dragSource === 'bench' ? 30 : 5 }]}
+            style={[styles.benchStrip, landscape && styles.benchStripLandscape, { height: BENCH_H, zIndex: dragSource === 'bench' ? 30 : 5 }]}
           >
             {[
               { isHome: true, players: benchHome, title: homeTeamName ?? t('tactical.benchHome') },
@@ -1507,10 +1550,9 @@ export function TacticalBoard({
             onAdvanceGroup={handleAdvanceGroup}
             onResetGroup={handleResetGroup}
             onUndoDrawing={undoLastDrawing}
-            onClearAll={() => { clearArrows(); handleReset(); }}
-            onSyncFromMatch={matchId ? handleSyncFromMatch : undefined}
-            onApplyToMatch={canApply ? handleApplyPress : undefined}
           />
+        </View>
+        </View>
         </View>
 
         <ApplyToMatchSheet
@@ -1568,58 +1610,67 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.background,
     overflow: 'visible',
   },
+  body: { flex: 1, overflow: 'visible' },
+  bodyRow: { flexDirection: 'row' },
+  mainCol: { flex: 1, overflow: 'visible' },
+  sideCol: { overflow: 'visible' },
+  sideColLandscape: {
+    justifyContent: 'flex-end',
+    borderLeftWidth: 1,
+    borderLeftColor: a.backgroundElevated,
+  },
   header: {
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    gap: 4,
+    paddingHorizontal: spacing[2],
+    gap: spacing[1],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   headerBtn: {
     width: 36,
     height: 36,
-    borderRadius: 10,
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerBtnText: {
-    fontSize: 14,
+    fontSize: font.label,
     color: a.textSecondary,
     fontFamily: 'Inter_700Bold',
   },
   formatChip: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.accentSecondary + '25',
     borderWidth: 1,
     borderColor: a.accentSecondary + '50',
   },
   formatChipText: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.accentSecondary,
   },
   title: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
   scorePill: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[2],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.color + '40',
   },
   scorePillText: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
   },
@@ -1639,7 +1690,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     // Long labels (German…) wrap instead of running off the left edge
     maxWidth: '92%',
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     shadowColor: '#000',
@@ -1652,40 +1703,41 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
   },
-  menuItemIcon: { fontSize: 16 },
+  menuItemIcon: { fontSize: font.body },
   menuItemText: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
   },
   menuDivider: {
     height: 1,
     backgroundColor: a.backgroundElevated,
-    marginHorizontal: 12,
+    marginHorizontal: spacing[3],
   },
   courtContainer: {
     flex: 1,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 8,
+    paddingVertical: spacing[2],
     overflow: 'visible',
   },
   benchStrip: {
     flexDirection: 'row',
-    marginHorizontal: 16,
-    paddingVertical: 6,
+    marginHorizontal: spacing[4],
+    paddingVertical: spacing[1],
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
     overflow: 'visible',
   },
+  benchStripLandscape: { marginHorizontal: spacing[2] },
   benchHalf: {
     flex: 1,
-    paddingHorizontal: 4,
+    paddingHorizontal: spacing[1],
     overflow: 'visible',
   },
   benchDivider: {
@@ -1693,19 +1745,19 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.backgroundElevated,
   },
   benchTitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
-    marginBottom: 4,
+    marginBottom: spacing[1],
   },
   benchTokens: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: spacing[1],
     overflow: 'visible',
   },
   benchEmptyLabel: {
-    fontSize: 16,
+    fontSize: font.body,
     color: a.textMuted,
     fontFamily: 'Inter_400Regular',
   },
@@ -1713,7 +1765,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     position: 'relative',
     overflow: 'visible',
   },
-  zoomedFrame: { overflow: 'hidden', borderRadius: 4 },
+  zoomedFrame: { overflow: 'hidden', borderRadius: radius[1] },
   selectionHalo: {
     position: 'absolute', width: HALO_SIZE, height: HALO_SIZE, borderRadius: HALO_SIZE / 2,
     borderWidth: 3, borderColor: '#FFD60A', backgroundColor: 'rgba(255, 214, 10, 0.18)',

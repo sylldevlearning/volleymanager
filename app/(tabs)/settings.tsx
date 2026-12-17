@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Alert, FlatList, Modal, ScrollView, StyleSheet, View, Switch, Pressable } from 'react-native';
 import { Text } from '../../src/components/ui/Text';
 import { useTranslation } from 'react-i18next';
-import { Zap, Globe, Info, ChevronRight, LifeBuoy, ShieldCheck, Check, Trash2 } from 'lucide-react-native';
+import { Zap, Globe, Info, ChevronRight, LifeBuoy, ShieldCheck, Check, Trash2, Star } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSettingsStore } from '../../src/stores/settingsStore';
@@ -17,7 +17,11 @@ import { isPrivacyOptionsRequired, openPrivacyOptions } from '../../src/features
 import type { Appearance } from '../../src/theme/colors';
 import { DriveBackupSection } from '../../src/components/settings/DriveBackupSection';
 import { isDriveAvailable } from '../../src/features/backup/googleAccount';
+import { palette, spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
+import { openStoreListing } from '../../src/features/review/storeLink';
 
 const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
 
@@ -72,7 +76,7 @@ export default function SettingsScreen() {
   const languageChoices: LanguagePreference[] = ['system', ...LANGUAGES.map((l) => l.code)];
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
       <View style={styles.topBar}>
         <InfoTooltip textKey="help.settings" />
@@ -122,7 +126,7 @@ export default function SettingsScreen() {
                 value={hapticsEnabled}
                 onValueChange={setHapticsEnabled}
                 trackColor={{ false: colors.backgroundHover, true: colors.secondaryFill }}
-                thumbColor="#fff"
+                thumbColor={palette.white}
               />
             }
           />
@@ -143,6 +147,23 @@ export default function SettingsScreen() {
             <ChevronRight size={16} color={colors.textMuted} />
           </Pressable>
         </View>
+      </View>
+
+      {/* Ideas go through Google Play reviews: no e-mail, no form, the app stays offline */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>{t('settings.feedback.title')}</Text>
+        <View style={styles.card}>
+          <Pressable
+            style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
+            onPress={() => { openStoreListing(); }}
+            accessibilityRole="link"
+          >
+            <Star size={20} color={colors.gold} />
+            <Text style={styles.rowLabel}>{t('settings.feedback.rate')}</Text>
+            <ChevronRight size={16} color={colors.textMuted} />
+          </Pressable>
+        </View>
+        <Text style={styles.sectionHint}>{t('settings.feedback.hint')}</Text>
       </View>
 
       <View style={styles.section}>
@@ -224,7 +245,7 @@ export default function SettingsScreen() {
       </ScrollView>
       <AdBanner unitId={ADMOB_IDS.BANNER_SETTINGS} />
 
-      <Modal visible={languageOpen} transparent animationType="fade" onRequestClose={() => setLanguageOpen(false)}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={languageOpen} transparent animationType="fade" onRequestClose={() => setLanguageOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setLanguageOpen(false)}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>{t('settings.language')}</Text>
@@ -292,22 +313,22 @@ function LanguageOption({
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: 16 },
-  topBar: { flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 4 },
-  section: { marginBottom: 20 },
-  sectionHint: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textMuted, marginTop: 6, paddingHorizontal: 4 },
+  scroll: { ...readableWidth, padding: spacing[4] },
+  topBar: { flexDirection: 'row', justifyContent: 'flex-end', marginBottom: spacing[1] },
+  section: { marginBottom: spacing[5] },
+  sectionHint: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textMuted, marginTop: spacing[1], paddingHorizontal: spacing[1] },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
-    marginBottom: 8,
-    marginLeft: 4,
+    marginBottom: spacing[2],
+    marginLeft: spacing[1],
   },
   card: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
@@ -315,21 +336,21 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 14,
+    gap: spacing[3],
+    padding: spacing[4],
   },
   rowPressed: { backgroundColor: a.backgroundElevated },
   rowLabel: {
     flex: 1,
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
   },
-  divider: { height: 1, backgroundColor: a.backgroundElevated, marginLeft: 14 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', padding: 24 },
+  divider: { height: 1, backgroundColor: a.backgroundElevated, marginLeft: spacing[3] },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', padding: spacing[6] },
   sheet: {
-    maxHeight: '80%', backgroundColor: a.backgroundSurface, borderRadius: 16,
+    maxHeight: '80%', backgroundColor: a.backgroundSurface, borderRadius: radius[4],
     borderWidth: 1, borderColor: a.backgroundElevated, overflow: 'hidden',
   },
-  sheetTitle: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary, padding: 16, paddingBottom: 8 },
+  sheetTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary, padding: spacing[4], paddingBottom: spacing[2] },
 });

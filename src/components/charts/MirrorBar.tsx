@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../ui/Text';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius } from '../../theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
 
 interface MirrorBarProps {
   label: string;
@@ -51,58 +52,58 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    gap: 8,
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[4],
+    gap: spacing[2],
   },
   homeSection: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: spacing[1],
     justifyContent: 'flex-end',
   },
   awaySection: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: spacing[1],
   },
   homeTrack: {
     flex: 1,
     height: 8,
     backgroundColor: a.backgroundElevated,
-    borderRadius: 4,
+    borderRadius: radius[1],
     overflow: 'hidden',
     flexDirection: 'row',
     justifyContent: 'flex-end',
   },
   homeBar: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: radius[1],
   },
   awayTrack: {
     flex: 1,
     height: 8,
     backgroundColor: a.backgroundElevated,
-    borderRadius: 4,
+    borderRadius: radius[1],
     overflow: 'hidden',
   },
   awayBar: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: radius[1],
   },
   label: {
     width: 72,
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   value: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     minWidth: 32,
     textAlign: 'center',

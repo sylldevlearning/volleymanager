@@ -1,8 +1,9 @@
 import { StyleSheet, View, Pressable } from 'react-native';
 import { Text } from '../ui/Text';
 import Svg, { Line, Rect, Circle, Text as SvgText, G } from 'react-native-svg';
-import { palette } from '../../theme/tokens';
 import { useAppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { radius } from '../../theme/tokens';
 
 export interface PlayerInPosition {
   position: 1 | 2 | 3 | 4 | 5 | 6;
@@ -113,14 +114,14 @@ export function IndoorCourt({
                 r={r}
                 fill={player
                   ? player.isLibero
-                    ? palette.libero + '40'
+                    ? colors.libero + '40'
                     : colors.accentSecondary + '30'
                   : colors.backgroundHover}
                 stroke={isServing
                   ? colors.color
                   : player
                     ? player.isLibero
-                      ? palette.libero
+                      ? colors.libero
                       : colors.accentSecondary
                     : colors.backgroundHover}
                 strokeWidth={isServing ? 2.5 : 1.5}
@@ -132,7 +133,7 @@ export function IndoorCourt({
                   y={cy + 1}
                   textAnchor="middle"
                   alignmentBaseline="middle"
-                  fontSize={13}
+                  fontSize={font.label}
                   fontWeight="700"
                   fill={colors.textPrimary}
                 >
@@ -144,7 +145,7 @@ export function IndoorCourt({
                   y={cy + 1}
                   textAnchor="middle"
                   alignmentBaseline="middle"
-                  fontSize={12}
+                  fontSize={font.label}
                   fill={colors.textMuted}
                 >
                   P{pos}
@@ -186,7 +187,7 @@ export function IndoorCourt({
               y={pad + courtH / 4}
               textAnchor="middle"
               alignmentBaseline="middle"
-              fontSize={12}
+              fontSize={font.caption}
               fill={colors.textMuted}
             >
               ADVERSAIRE
@@ -220,12 +221,12 @@ export function IndoorCourt({
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 12,
+    borderRadius: radius[3],
     overflow: 'hidden',
     position: 'relative',
   },
   touchTarget: {
     position: 'absolute',
-    borderRadius: 999,
+    borderRadius: radius.full,
   },
 });

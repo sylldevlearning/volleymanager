@@ -3,6 +3,8 @@ import { Text } from '../ui/Text';
 import { useTranslation } from 'react-i18next';
 import type { StandingsTable } from '../../features/tournament/display';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 /** A pool / league table: place, team, played, won, lost, points, set and point differences. */
 /** `finished`: teams that have finished their tournament, marked "Terminé" */
@@ -47,22 +49,22 @@ export function StandingsTableView({ table, finished }: { table: StandingsTable;
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   card: {
-    backgroundColor: a.backgroundSurface, borderRadius: 14, borderWidth: 1,
-    borderColor: a.backgroundElevated, padding: 12, gap: 2,
+    backgroundColor: a.backgroundSurface, borderRadius: radius[4], borderWidth: 1,
+    borderColor: a.backgroundElevated, padding: spacing[3], gap: spacing.half,
   },
-  title: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginBottom: 6 },
-  progress: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  title: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginBottom: spacing[1] },
+  progress: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
   head: { borderTopWidth: 0 },
-  headText: { color: a.textSecondary, fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  cell: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textPrimary, textAlign: 'center' },
+  headText: { color: a.textSecondary, fontFamily: 'Inter_600SemiBold', fontSize: font.label },
+  cell: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary, textAlign: 'center' },
   rank: { width: 22, color: a.textSecondary },
-  team: { flex: 1, textAlign: 'left', paddingHorizontal: 4 },
-  teamCell: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  teamName: { flexShrink: 1, fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  team: { flex: 1, textAlign: 'left', paddingHorizontal: spacing[1] },
+  teamCell: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
+  teamName: { flexShrink: 1, fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   badge: {
-    fontSize: 10, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
-    paddingHorizontal: 5, paddingVertical: 1, borderRadius: 6, backgroundColor: 'rgba(46, 160, 67, 0.15)',
+    fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
+    paddingHorizontal: spacing[1], paddingVertical: spacing.half, borderRadius: radius[2], backgroundColor: 'rgba(46, 160, 67, 0.15)',
   },
   num: { width: 26 },
   wide: { width: 40 },

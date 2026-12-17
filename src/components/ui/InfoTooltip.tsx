@@ -4,6 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from './Text';
 import { useTranslation } from 'react-i18next';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 interface InfoTooltipProps {
   textKey: string;
@@ -27,14 +30,14 @@ export function InfoTooltip({ textKey }: InfoTooltipProps) {
         <Text style={styles.btnText}>?</Text>
       </Pressable>
 
-      <Modal
+      <Modal supportedOrientations={MODAL_ORIENTATIONS}
         visible={visible}
         transparent
         animationType="fade"
         onRequestClose={() => setVisible(false)}
       >
         <TouchableWithoutFeedback onPress={() => setVisible(false)}>
-          <View style={[styles.overlay, { paddingBottom: 16 + insets.bottom }]}>
+          <View style={[styles.overlay, { paddingBottom: spacing[4] + insets.bottom }]}>
             <TouchableWithoutFeedback>
               <View style={styles.popup}>
                 <ScrollView bounces={false}>
@@ -53,34 +56,34 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   btn: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
   btnText: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textSecondary,
-    lineHeight: 14,
+    lineHeight: 16,
   },
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.55)',
     alignItems: 'flex-end',
     justifyContent: 'flex-start',
-    paddingTop: 60,
-    paddingRight: 16,
+    paddingTop: spacing[16],
+    paddingRight: spacing[4],
   },
   popup: {
     flexShrink: 1,
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: radius[3],
+    padding: spacing[4],
     maxWidth: 280,
   },
   text: {
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
     lineHeight: 20,

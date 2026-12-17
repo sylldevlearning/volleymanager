@@ -2,6 +2,8 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../ui/Text';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface StatCardProps {
   label: string;
@@ -27,18 +29,18 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   card: {
     flex: 1,
     backgroundColor: a.backgroundElevated,
-    borderRadius: 12,
-    padding: 12,
+    borderRadius: radius[3],
+    padding: spacing[3],
     alignItems: 'center',
-    gap: 4,
+    gap: spacing[1],
     minWidth: 64,
   },
   value: {
-    fontSize: 22,
+    fontSize: font.title,
     fontFamily: 'Inter_700Bold',
   },
   label: {
-    fontSize: 10,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textMuted,
     textAlign: 'center',

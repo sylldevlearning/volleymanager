@@ -446,7 +446,12 @@
       "clearAll": "Alles löschen",
       "tracedArrow": "Freihandpfeil",
       "link": "🔗 Verknüpfen",
-      "linkActive": "🔗 Gruppe {{number}}"
+      "linkActive": "🔗 Gruppe {{number}}",
+      "short": {
+        "move": "Bewegen",
+        "arrow": "Pfeil",
+        "pencil": "Stift"
+      }
     },
     "menu": "Menü",
     "loadPlay": "Spielzug laden",
@@ -616,6 +621,11 @@
       "hint": "Erfundene Teams, ein Spiel und ein Turnier zum Kennenlernen der App. Deine eigenen Daten bleiben unberührt.",
       "confirmTitle": "Beispiele löschen?",
       "confirmMessage": "Die Beispielteams, das Beispielspiel und das Beispielturnier werden gelöscht. Deine eigenen Daten bleiben erhalten."
+    },
+    "feedback": {
+      "title": "Deine Meinung",
+      "rate": "App bewerten und eine Idee vorschlagen",
+      "hint": "Deine Bewertung und deine Ideen erscheinen als Rezension bei Google Play. Der Entwickler liest sie und antwortet."
     }
   },
   "scoring": {

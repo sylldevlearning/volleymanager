@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { CloudUpload, Cloud, History, LogOut, Trash2 } from 'lucide-react-native';
 import { useDriveBackup } from '../../features/backup/useDriveBackup';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 /** Settings › Google Drive backup (Android only, optional). */
 export function DriveBackupSection() {
@@ -100,41 +102,41 @@ function Row({ icon, label, labelColor, onPress, disabled }: {
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  section: { marginBottom: 20 },
+  section: { marginBottom: spacing[5] },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
-    marginBottom: 8,
-    marginLeft: 4,
+    marginBottom: spacing[2],
+    marginLeft: spacing[1],
   },
   card: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
   },
-  body: { padding: 14, gap: 10 },
-  text: { fontSize: 15, fontFamily: 'Inter_400Regular', color: a.textPrimary },
-  muted: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  note: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  body: { padding: spacing[4], gap: spacing[2] },
+  text: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textPrimary },
+  muted: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  note: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
   primary: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: spacing[2],
     minHeight: 48,
-    borderRadius: 12,
+    borderRadius: radius[3],
     backgroundColor: a.fill,
-    marginTop: 4,
+    marginTop: spacing[1],
   },
-  primaryText: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.onFill },
+  primaryText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
   dimmed: { opacity: 0.6 },
-  divider: { height: 1, backgroundColor: a.backgroundElevated, marginLeft: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
+  divider: { height: 1, backgroundColor: a.backgroundElevated, marginLeft: spacing[3] },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], padding: spacing[4] },
   rowPressed: { backgroundColor: a.backgroundElevated },
-  rowLabel: { flex: 1, fontSize: 15, fontFamily: 'Inter_400Regular', color: a.textPrimary },
+  rowLabel: { flex: 1, fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textPrimary },
 });

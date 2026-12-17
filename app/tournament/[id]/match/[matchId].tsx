@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '../../../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../../../src/components/ui/KeyboardAvoider';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatClock } from '../../../../src/i18n/format';
@@ -16,9 +17,12 @@ import { evaluateScore, rulesForStage, type ScoreError } from '../../../../src/f
 import { matchTitle, scoreErrorText, sideName } from '../../../../src/features/tournament/display';
 import { justFinished, resultRoute } from '../../../../src/features/tournament/phases';
 import { showFinished } from '../../../../src/components/tournament/showFinished';
+import { onTournamentResultSaved } from '../../../../src/features/review/reviewPrompt';
 import { matchQrOf } from '../../../../src/features/tournament/matchQr';
 import type { SetScore, TournamentTeam } from '../../../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
+import { font } from '../../../../src/theme/typography';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../../src/theme/tokens';
 
 type Row = [string, string];
 
@@ -58,7 +62,7 @@ export default function TournamentMatchScreen() {
   const sets = useMemo(() => parseRows(rows), [rows]);
   const evaluation = useMemo(() => (rules ? evaluateScore(sets, rules) : null), [sets, rules]);
 
-  if (!bundle || !match || !rules) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle || !match || !rules) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   const teamOf = (teamId: string | null) => bundle.teams.find((x) => x.id === teamId) ?? null;
   const home = teamOf(match.homeId);
@@ -80,6 +84,8 @@ export default function TournamentMatchScreen() {
       if (outcome.ok) {
         // Last result of a mixing round: show the end of the round (or the levels after the last one)
         const next = resultRoute(id, bundle!, outcome.bundle, matchId);
+        // Last result of a real tournament: positive moment for the review request
+        onTournamentResultSaved(id, bundle!.tournament, outcome.bundle.tournament);
         // Teams with nothing left to play can leave: say so first
         showFinished(justFinished(bundle!, outcome.bundle), t, () => {
           if (next) router.replace(next);
@@ -136,8 +142,8 @@ export default function TournamentMatchScreen() {
   const forfeitTeam = teamOf(match.forfeitId);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
+      <KeyboardAvoider>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <Text style={styles.title}>{matchTitle(match, bundle, t)}</Text>
           {time && match.court !== null && <Text style={styles.meta}>{t('tournament.score.scheduled', { time, court: match.court })}</Text>}
@@ -247,58 +253,57 @@ export default function TournamentMatchScreen() {
             </Pressable>
           </View>
         )}
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  flex: { flex: 1 },
-  scroll: { padding: 16, paddingBottom: 32 },
-  title: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  meta: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 4 },
+  scroll: { ...readableWidth, padding: spacing[4], paddingBottom: spacing[8] },
+  title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  meta: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing[1] },
   validated: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12, padding: 10, borderRadius: 10,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[2], marginTop: spacing[3], padding: spacing[3], borderRadius: radius[3],
     backgroundColor: 'rgba(46, 160, 67, 0.12)',
   },
-  validatedText: { fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.success },
-  unknownBox: { marginTop: 20, gap: 8 },
-  teamsLine: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
-  hint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20 },
-  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 24, marginBottom: 8 },
-  teamHead: { flex: 1, alignItems: 'center', gap: 6 },
-  dot: { width: 14, height: 14, borderRadius: 7 },
-  teamName: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  setRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
-  setLabel: { width: 52, fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  validatedText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.success },
+  unknownBox: { marginTop: spacing[5], gap: spacing[2] },
+  teamsLine: { fontSize: font.headline, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20 },
+  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing[3], marginTop: spacing[6], marginBottom: spacing[2] },
+  teamHead: { flex: 1, alignItems: 'center', gap: spacing[1] },
+  dot: { width: 14, height: 14, borderRadius: radius[2] },
+  teamName: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  setRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], marginBottom: spacing[2] },
+  setLabel: { width: 52, fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   scoreInput: {
-    flex: 1, height: 56, borderRadius: 12, textAlign: 'center',
-    fontSize: 24, fontFamily: 'Inter_700Bold', color: a.textPrimary,
+    flex: 1, height: 56, borderRadius: radius[3], textAlign: 'center',
+    fontSize: font.display, fontFamily: 'Inter_700Bold', color: a.textPrimary,
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  setActions: { flexDirection: 'row', gap: 8, marginTop: 4, marginLeft: 64 },
+  setActions: { flexDirection: 'row', gap: spacing[2], marginTop: spacing[1], marginLeft: spacing[16] },
   smallButton: {
-    flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[1], paddingVertical: spacing[2], paddingHorizontal: spacing[3], borderRadius: radius[3],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
   qrButton: {
-    flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, marginTop: 12,
-    paddingVertical: 10, paddingHorizontal: 14, borderRadius: 10,
+    flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing[2], marginTop: spacing[3],
+    paddingVertical: spacing[3], paddingHorizontal: spacing[4], borderRadius: radius[3],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  smallButtonText: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
-  winner: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.success, marginTop: 16 },
-  error: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.error, marginTop: 8, lineHeight: 20 },
-  forfeits: { flexDirection: 'row', gap: 8, marginTop: 28 },
+  smallButtonText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  winner: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.success, marginTop: spacing[4] },
+  error: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.error, marginTop: spacing[2], lineHeight: 20 },
+  forfeits: { flexDirection: 'row', gap: spacing[2], marginTop: spacing[6] },
   forfeitButton: {
-    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-    paddingVertical: 12, paddingHorizontal: 8, borderRadius: 12, borderWidth: 1, borderColor: a.backgroundElevated,
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing[1],
+    paddingVertical: spacing[3], paddingHorizontal: spacing[2], borderRadius: radius[3], borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  forfeitText: { flexShrink: 1, fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.warning },
-  footer: { padding: 16, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  validate: { backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14, alignItems: 'center' },
-  validateText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  forfeitText: { flexShrink: 1, fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.warning },
+  footer: { ...readableWidth, padding: spacing[4], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  validate: { backgroundColor: a.fill, paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center' },
+  validateText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

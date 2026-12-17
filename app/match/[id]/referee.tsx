@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Alert, FlatList, Image, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, FlatList, Image, Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../../../src/components/ui/Text';
 
 const BALL_IMG = require('../../../assets/images/ballon.png');
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Flag, ArrowLeft, RotateCcw } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
@@ -37,8 +37,11 @@ import { getPlayerShortName } from '../../../src/features/players/player-helpers
 import { takeLineupDraft } from '../../../src/features/lineup/lineupDraft';
 import { buildLineupState } from '../../../src/features/lineup/lineupState';
 import { resumeQuickMatch, saveStartingLineups, startingCourtForNextSet } from '../../../src/features/match/quickMatchLineup';
-import { palette } from '../../../src/theme/tokens';
+import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { MODAL_ORIENTATIONS, isLandscape } from '../../../src/hooks/useOrientation';
+import { LANDSCAPE, matchLandscapeLayout } from '../../../src/features/match/landscapeLayout';
 
 type PointAction =
   | 'serve_ace' | 'attack_kill' | 'block_kill'
@@ -99,6 +102,10 @@ export default function RefereeScreen() {
   const [pendingSetEnd, setPendingSetEnd] = useState<PendingSetEnd | null>(null);
   /** Quick match: side whose team is being renamed */
   const [renameSide, setRenameSide] = useState<'home' | 'away' | null>(null);
+  // Layout follows the space the window has (rotation is free on every device)
+  const win = useWindowDimensions();
+  const landscape = isLandscape(win);
+  const land = matchLandscapeLayout(win, useSafeAreaInsets(), 1);
   const pendingSetEndTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Animated ball bounce for service indicator
@@ -441,174 +448,238 @@ export default function RefereeScreen() {
   const setIsOver = !!currentSet?.winnerTeamId;
   const renamable = canRenameTeams(match);
 
+  // Pieces of the playing area, placed in rows (portrait) or per team (landscape).
+  // Defined once so both layouts show exactly the same controls.
+  const setTracker = (
+    <SetTracker
+      setScores={setScores}
+      currentSetNumber={currentSetNum}
+      maxSets={maxSets}
+      compact={landscape}
+    />
+  );
+  const help = <InfoTooltip textKey="help.referee" />;
+  const homeScore = (
+    <ScoreButton
+      fitColumn
+      teamName={homeTeam.name}
+      score={scoreHome}
+      teamColor={homeTeam.color || palette.teamHome}
+      onNamePress={renamable ? () => setRenameSide('home') : undefined}
+      nameHint={t('referee.renameTeamHint')}
+      onPress={() => handlePoint('home')}
+      onRemove={() => handleRemovePoint('home')}
+      disabled={setIsOver || showTimeoutSheet}
+    />
+  );
+  const awayScore = (
+    <ScoreButton
+      fitColumn
+      teamName={awayTeam.name}
+      score={scoreAway}
+      teamColor={palette.teamAway}
+      onNamePress={renamable ? () => setRenameSide('away') : undefined}
+      nameHint={t('referee.renameTeamHint')}
+      onPress={() => handlePoint('away')}
+      onRemove={() => handleRemovePoint('away')}
+      disabled={setIsOver || showTimeoutSheet}
+    />
+  );
+  const setsScore = (
+    <View style={[styles.scoreSeparator, landscape && styles.scoreSeparatorLand]}>
+      <Text style={styles.setsScore}>{setsHome} - {setsAway}</Text>
+      <Text style={styles.setLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.sets')}</Text>
+    </View>
+  );
+  const serviceRow = (
+    <View style={styles.serviceRow}>
+      {servingTeam === 'home' && <Animated.Image source={BALL_IMG} style={[styles.serviceBall, ballAnimStyle]} />}
+      <View style={[styles.serviceDot, servingTeam === 'home' && styles.serviceDotActive]} />
+      <Text style={styles.serviceText} numberOfLines={1}>
+        {t('referee.serveIndicator')} : {servingTeam === 'home' ? homeTeam.name : awayTeam.name}
+      </Text>
+      <View style={[styles.serviceDot, servingTeam === 'away' && styles.serviceDotActive]} />
+      {servingTeam === 'away' && <Animated.Image source={BALL_IMG} style={[styles.serviceBall, ballAnimStyle]} />}
+    </View>
+  );
+  const homeTimeout = (
+    <TimeoutIndicator
+      label={homeTeam.shortName ?? homeTeam.name.slice(0, 3).toUpperCase()}
+      used={timeoutsHome}
+      max={match.config.unlimitedTimeouts ? Infinity : maxTimeouts}
+      onPress={() => handleTimeout('home')}
+      color={homeTeam.color || palette.teamHome}
+    />
+  );
+  const awayTimeout = (
+    <TimeoutIndicator
+      label={awayTeam.shortName ?? awayTeam.name.slice(0, 3).toUpperCase()}
+      used={timeoutsAway}
+      max={match.config.unlimitedTimeouts ? Infinity : maxTimeouts}
+      onPress={() => handleTimeout('away')}
+      color={palette.teamAway}
+      reversed
+    />
+  );
+  const showSubs = match.format === 'indoor_6v6';
+  const homeSub = showSubs && (
+    <SubIndicator
+      label={homeTeam.shortName ?? homeTeam.name.slice(0, 3).toUpperCase()}
+      used={substitutionsHome}
+      max={match.config.unlimitedSubstitutions ? null : (match.config.substitutionsPerSet ?? 6)}
+      color={homeTeam.color || palette.teamHome}
+      onPress={() => { setSubSide('home'); setShowSubSheet(true); }}
+    />
+  );
+  const awaySub = showSubs && (
+    <SubIndicator
+      label={awayTeam.shortName ?? awayTeam.name.slice(0, 3).toUpperCase()}
+      used={substitutionsAway}
+      max={match.config.unlimitedSubstitutions ? null : (match.config.substitutionsPerSet ?? 6)}
+      color={palette.teamAway}
+      onPress={() => { setSubSide('away'); setShowSubSheet(true); }}
+      reversed
+    />
+  );
+  // Attribution strip — appears after each point
+  const attributionStrip = attribution && (
+    <AttributionStrip
+      scoringTeam={attribution.scoringTeam}
+      homePlayers={homePlayers}
+      awayPlayers={awayPlayers}
+      homeColor={homeTeam?.color ?? palette.teamHome}
+      awayColor={palette.teamAway}
+      selectedPlayerId={attribution.playerId}
+      selectedAction={attribution.action}
+      onSelectPlayer={(id) => handleAttributionSelect({ playerId: id })}
+      onSelectAction={(action) => handleAttributionSelect({ action })}
+      onDismiss={() => setAttribution(null)}
+      t={t}
+    />
+  );
+  // Set-end banner — visible for 3 s after the last point
+  const setEndBanner = pendingSetEnd && (
+    <View style={styles.setEndBanner}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.setEndBannerTitle}>
+          {pendingSetEnd.isMatchEnd ? t('match.matchOver') : t('match.setOver')} !
+        </Text>
+        <Text style={styles.setEndBannerSubtitle}>{t('stats.setEndStats')}</Text>
+      </View>
+      <Pressable
+        onPress={() => finalizePendingSetEnd(pendingSetEnd)}
+        style={styles.setEndBannerBtn}
+        accessibilityRole="button"
+      >
+        <Text style={styles.setEndBannerBtnText}>
+          {pendingSetEnd.isMatchEnd ? t('common.done') : t('referee.nextSet')} →
+        </Text>
+      </Pressable>
+    </View>
+  );
+  // Fixed 4-column bar — the former horizontal scroll pushed "End match" off small screens
+  const actionsBar = (
+    <View style={[styles.actionsRow, landscape && styles.actionsRowLand]}>
+      <ActionButton
+        icon={<ArrowLeft size={18} color={colors.textSecondary} />}
+        label={t('arbitrage.actionMenu')}
+        accessibilityLabel={t('home.backToMenu')}
+        onPress={() => {
+          Alert.alert(t('home.quitMatch'), '', [
+            { text: t('common.cancel'), style: 'cancel' },
+            { text: t('home.backToMenu'), onPress: () => router.replace('/') },
+          ]);
+        }}
+      />
+      <ActionButton
+        icon={<RotateCcw size={18} color={setIsOver ? colors.textMuted : colors.textSecondary} />}
+        label={t('match.undo')}
+        onPress={handleUndo}
+        disabled={setIsOver}
+      />
+      <ActionButton
+        icon={<TacticalBoardIcon size={18} />}
+        label={t('referee.actionTactical')}
+        accessibilityLabel={t('tactical.title')}
+        onPress={() => setShowTactical(true)}
+      />
+      <ActionButton
+        icon={<Flag size={18} color={colors.error} />}
+        label={t('arbitrage.actionEnd')}
+        accessibilityLabel={t('match.endMatch')}
+        onPress={handleEndMatch}
+        danger
+      />
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
-      {/* Sets tracker */}
-      <View style={styles.setsRow}>
-        <SetTracker
-          setScores={setScores}
-          currentSetNumber={currentSetNum}
-          maxSets={maxSets}
-        />
-        <InfoTooltip textKey="help.referee" />
-      </View>
-
-      {/* Score area */}
-      <View style={styles.scoreArea}>
-        <ScoreButton
-          fitColumn
-          teamName={homeTeam.name}
-          score={scoreHome}
-          teamColor={homeTeam.color || palette.teamHome}
-          onNamePress={renamable ? () => setRenameSide('home') : undefined}
-          nameHint={t('referee.renameTeamHint')}
-          onPress={() => handlePoint('home')}
-          onRemove={() => handleRemovePoint('home')}
-          disabled={setIsOver || showTimeoutSheet}
-        />
-
-        <View style={styles.scoreSeparator}>
-          <Text style={styles.setsScore}>{setsHome} - {setsAway}</Text>
-          <Text style={styles.setLabel}>SETS</Text>
-        </View>
-
-        <ScoreButton
-          fitColumn
-          teamName={awayTeam.name}
-          score={scoreAway}
-          teamColor={palette.teamAway}
-          onNamePress={renamable ? () => setRenameSide('away') : undefined}
-          nameHint={t('referee.renameTeamHint')}
-          onPress={() => handlePoint('away')}
-          onRemove={() => handleRemovePoint('away')}
-          disabled={setIsOver || showTimeoutSheet}
-        />
-      </View>
-
-      {/* Service indicator */}
-      <View style={styles.serviceRow}>
-        {servingTeam === 'home' && <Animated.Image source={BALL_IMG} style={[styles.serviceBall, ballAnimStyle]} />}
-        <View style={[styles.serviceDot, servingTeam === 'home' && styles.serviceDotActive]} />
-        <Text style={styles.serviceText}>
-          {t('referee.serveIndicator')} : {servingTeam === 'home' ? homeTeam.name : awayTeam.name}
-        </Text>
-        <View style={[styles.serviceDot, servingTeam === 'away' && styles.serviceDotActive]} />
-        {servingTeam === 'away' && <Animated.Image source={BALL_IMG} style={[styles.serviceBall, ballAnimStyle]} />}
-      </View>
-
-      {/* Timeouts */}
-      <View style={styles.infoRow}>
-        <TimeoutIndicator
-          label={homeTeam.shortName ?? homeTeam.name.slice(0, 3).toUpperCase()}
-          used={timeoutsHome}
-          max={match.config.unlimitedTimeouts ? Infinity : maxTimeouts}
-          onPress={() => handleTimeout('home')}
-          color={homeTeam.color || palette.teamHome}
-        />
-        <TimeoutIndicator
-          label={awayTeam.shortName ?? awayTeam.name.slice(0, 3).toUpperCase()}
-          used={timeoutsAway}
-          max={match.config.unlimitedTimeouts ? Infinity : maxTimeouts}
-          onPress={() => handleTimeout('away')}
-          color={palette.teamAway}
-          reversed
-        />
-      </View>
-
-      {/* Substitution row */}
-      {match.format === 'indoor_6v6' && (
-        <View style={styles.subRow}>
-          <SubIndicator
-            label={homeTeam.shortName ?? homeTeam.name.slice(0, 3).toUpperCase()}
-            used={substitutionsHome}
-            max={match.config.unlimitedSubstitutions ? null : (match.config.substitutionsPerSet ?? 6)}
-            color={homeTeam.color || palette.teamHome}
-            onPress={() => { setSubSide('home'); setShowSubSheet(true); }}
-          />
-          <Text style={styles.subSeparator}>{t('match.substitution')}</Text>
-          <SubIndicator
-            label={awayTeam.shortName ?? awayTeam.name.slice(0, 3).toUpperCase()}
-            used={substitutionsAway}
-            max={match.config.unlimitedSubstitutions ? null : (match.config.substitutionsPerSet ?? 6)}
-            color={palette.teamAway}
-            onPress={() => { setSubSide('away'); setShowSubSheet(true); }}
-            reversed
-          />
-        </View>
-      )}
-
-      {/* Attribution strip — appears after each point */}
-      {attribution && (
-        <AttributionStrip
-          scoringTeam={attribution.scoringTeam}
-          homePlayers={homePlayers}
-          awayPlayers={awayPlayers}
-          homeColor={homeTeam?.color ?? palette.teamHome}
-          awayColor={palette.teamAway}
-          selectedPlayerId={attribution.playerId}
-          selectedAction={attribution.action}
-          onSelectPlayer={(id) => handleAttributionSelect({ playerId: id })}
-          onSelectAction={(action) => handleAttributionSelect({ action })}
-          onDismiss={() => setAttribution(null)}
-          t={t}
-        />
-      )}
-
-      {/* Set-end banner — visible for 3 s after the last point */}
-      {pendingSetEnd && (
-        <View style={styles.setEndBanner}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.setEndBannerTitle}>
-              {pendingSetEnd.isMatchEnd ? t('match.matchOver') : t('match.setOver')} !
-            </Text>
-            <Text style={styles.setEndBannerSubtitle}>{t('stats.setEndStats')}</Text>
+      {/* One slot for the playing area: the sheets below keep their place in the tree,
+          so turning the device never closes a sheet or resets the timeout countdown */}
+      {landscape ? (
+        // Landscape (docs/plans/1.3.md §2.3 A): each team on its side, sets / serve /
+        // attribution in the centre over the whole height
+        <View style={styles.land} testID="referee-landscape">
+          <View style={[styles.landTeam, { width: land.teamWidth }]}>
+            <View style={styles.landScore}>{homeScore}</View>
+            <View style={styles.landControls}>{homeTimeout}{homeSub}</View>
           </View>
-          <Pressable
-            onPress={() => finalizePendingSetEnd(pendingSetEnd)}
-            style={styles.setEndBannerBtn}
-            accessibilityRole="button"
-          >
-            <Text style={styles.setEndBannerBtnText}>
-              {pendingSetEnd.isMatchEnd ? t('common.done') : t('referee.nextSet')} →
-            </Text>
-          </Pressable>
+          <View style={styles.landCentre}>
+            <View style={styles.landSetsRow}>{setTracker}</View>
+            <View style={styles.landHeader}>{setsScore}{help}</View>
+            <ScrollView style={styles.landMiddle} contentContainerStyle={styles.landMiddleContent}>
+              {serviceRow}
+              {setEndBanner}
+              {attributionStrip}
+            </ScrollView>
+            {actionsBar}
+          </View>
+          <View style={[styles.landTeam, { width: land.teamWidth }]}>
+            <View style={styles.landScore}>{awayScore}</View>
+            <View style={styles.landControls}>{awaySub}{awayTimeout}</View>
+          </View>
         </View>
-      )}
+      ) : (
+        <>
+          {/* Sets tracker */}
+          <View style={styles.setsRow}>
+            {setTracker}
+            {help}
+          </View>
 
-      {/* Bottom actions */}
-      {/* Fixed 4-column bar — the former horizontal scroll pushed "End match" off small screens */}
-      <View style={styles.actionsRow}>
-        <ActionButton
-          icon={<ArrowLeft size={18} color={colors.textSecondary} />}
-          label={t('arbitrage.actionMenu')}
-          accessibilityLabel={t('home.backToMenu')}
-          onPress={() => {
-            Alert.alert(t('home.quitMatch'), '', [
-              { text: t('common.cancel'), style: 'cancel' },
-              { text: t('home.backToMenu'), onPress: () => router.replace('/') },
-            ]);
-          }}
-        />
-        <ActionButton
-          icon={<RotateCcw size={18} color={setIsOver ? colors.textMuted : colors.textSecondary} />}
-          label={t('match.undo')}
-          onPress={handleUndo}
-          disabled={setIsOver}
-        />
-        <ActionButton
-          icon={<TacticalBoardIcon size={18} />}
-          label={t('referee.actionTactical')}
-          accessibilityLabel={t('tactical.title')}
-          onPress={() => setShowTactical(true)}
-        />
-        <ActionButton
-          icon={<Flag size={18} color={colors.error} />}
-          label={t('arbitrage.actionEnd')}
-          accessibilityLabel={t('match.endMatch')}
-          onPress={handleEndMatch}
-          danger
-        />
-      </View>
+          {/* Score area */}
+          <View style={styles.scoreArea}>
+            {homeScore}
+            {setsScore}
+            {awayScore}
+          </View>
+
+          {/* Service indicator */}
+          {serviceRow}
+
+          {/* Timeouts */}
+          <View style={styles.infoRow}>
+            {homeTimeout}
+            {awayTimeout}
+          </View>
+
+          {/* Substitution row */}
+          {showSubs && (
+            <View style={styles.subRow}>
+              {homeSub}
+              <Text style={styles.subSeparator}>{t('match.substitution')}</Text>
+              {awaySub}
+            </View>
+          )}
+
+          {attributionStrip}
+          {setEndBanner}
+
+          {/* Bottom actions */}
+          {actionsBar}
+        </>
+      )}
 
       {/* Quick match: rename a team (tap on its name) */}
       <TeamNameSheet
@@ -668,7 +739,7 @@ export default function RefereeScreen() {
       />
 
       {/* Change ends modal (beach) */}
-      <Modal visible={showChangeEnds} transparent animationType="fade">
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={showChangeEnds} transparent animationType="fade">
         <View style={styles.changeEndsOverlay}>
           <View style={styles.changeEndsCard}>
             <Text style={styles.changeEndsTitle}>{t('match.changeEnds')}</Text>
@@ -754,7 +825,7 @@ function AttributionStrip({
           renderItem={({ item }) => {
             const isSelected = item.id === selectedPlayerId;
             const isLibero = item.position === 'libero';
-            const activeChipColor = isLibero ? palette.libero : chipColor;
+            const activeChipColor = isLibero ? colors.libero : chipColor;
             return (
               <Pressable
                 style={[attrStyles.playerChip, isSelected && { borderColor: activeChipColor, backgroundColor: activeChipColor + '20' }]}
@@ -807,7 +878,7 @@ function AttributionStrip({
                 accessibilityRole="radio"
                 accessibilityState={{ selected: isSelected }}
               >
-                <Text style={[attrStyles.actionText, isSelected && { color: colors.error }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{label}</Text>
+                <Text style={[attrStyles.actionText, isSelected && { color: colors.error }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{label}</Text>
               </Pressable>
             );
           })}
@@ -819,52 +890,52 @@ function AttributionStrip({
 
 const makeAttrStyles = (a: AppTheme) => StyleSheet.create({
   strip: {
-    marginHorizontal: 16,
-    marginBottom: 8,
+    marginHorizontal: spacing[4],
+    marginBottom: spacing[2],
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    paddingVertical: 10,
-    gap: 8,
+    paddingVertical: spacing[2],
+    gap: spacing[2],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 12,
+    paddingHorizontal: spacing[3],
   },
-  title: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  skipBtn: { paddingHorizontal: 8, paddingVertical: 2 },
-  skipText: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textMuted },
-  playerList: { paddingHorizontal: 12, gap: 6 },
+  title: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  skipBtn: { paddingHorizontal: spacing[2], paddingVertical: spacing.half },
+  skipText: { fontSize: font.caption, fontFamily: 'Inter_400Regular', color: a.textMuted },
+  playerList: { paddingHorizontal: spacing[3], gap: spacing[1] },
   playerChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
+    gap: spacing[1],
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing[1],
+    borderRadius: radius[5],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: 'transparent',
   },
-  playerNum: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textMuted },
-  playerName: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary, maxWidth: 72 },
-  sectionBlock: { gap: 6, paddingHorizontal: 12 },
-  sectionTitle: { fontSize: 10, fontFamily: 'Inter_600SemiBold', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  playerNum: { fontSize: font.caption, fontFamily: 'Inter_700Bold', color: a.textMuted },
+  playerName: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary, maxWidth: 72 },
+  sectionBlock: { gap: spacing[1], paddingHorizontal: spacing[3] },
+  sectionTitle: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
   faultSectionTitle: { color: a.error + 'AA' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[1] },
   actionBtn: {
-    paddingVertical: 7,
-    paddingHorizontal: 10,
-    borderRadius: 10,
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[2],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: 'transparent',
   },
-  actionText: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
 });
 
 function SubIndicator({
@@ -930,7 +1001,7 @@ function ActionButton({
         style={[styles.actionText, danger && { color: colors.error }]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        minimumFontScale={0.85}
       >
         {label}
       </Text>
@@ -979,80 +1050,110 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   loading: { flex: 1, backgroundColor: a.background, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: a.textSecondary, fontFamily: 'Inter_400Regular' },
-  setsRow: { paddingTop: 12, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingRight: 12 },
+  setsRow: { paddingTop: spacing[3], paddingBottom: spacing[2], flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingRight: spacing[3] },
   scoreArea: {
     flex: 1,
     flexDirection: 'row',
     // Each column takes the whole height and its square shrinks to fit (small screens)
     alignItems: 'stretch',
     overflow: 'hidden',
-    paddingHorizontal: 16,
-    gap: 8,
+    paddingHorizontal: spacing[4],
+    gap: spacing[2],
   },
-  scoreSeparator: { alignItems: 'center', justifyContent: 'center', gap: 4, width: 56 },
-  setsScore: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  setLabel: { fontSize: 9, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1 },
+  scoreSeparator: { alignItems: 'center', justifyContent: 'center', gap: spacing[1], width: 56 },
+  scoreSeparatorLand: { flexDirection: 'row', width: 'auto', alignItems: 'baseline', gap: spacing[2] },
+
+  // Landscape (rows sized by LANDSCAPE, checked by landscape-match-layout.test.ts)
+  land: { flex: 1, flexDirection: 'row', padding: LANDSCAPE.GUTTER, gap: LANDSCAPE.GUTTER },
+  landTeam: { gap: LANDSCAPE.GUTTER },
+  landScore: { flex: 1, alignItems: 'stretch', overflow: 'hidden' },
+  landControls: {
+    height: LANDSCAPE.CONTROL_ROW,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    gap: spacing[2],
+    paddingHorizontal: spacing[2],
+    backgroundColor: a.backgroundSurface,
+    borderRadius: radius[3],
+    borderWidth: 1,
+    borderColor: a.backgroundElevated,
+  },
+  landCentre: { flex: 1, minWidth: 0 },
+  landSetsRow: { height: LANDSCAPE.SETS_ROW, alignItems: 'center', justifyContent: 'center' },
+  landHeader: {
+    height: LANDSCAPE.CENTRE_HEADER,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing[3],
+  },
+  landMiddle: { flex: 1 },
+  landMiddleContent: { gap: spacing[2], paddingBottom: spacing[2] },
+  setsScore: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1, textTransform: 'uppercase' },
   serviceRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    paddingVertical: 10,
-    marginHorizontal: 16,
+    gap: spacing[2],
+    paddingVertical: spacing[2],
+    marginHorizontal: spacing[4],
     backgroundColor: a.backgroundSurface,
-    borderRadius: 12,
+    borderRadius: radius[3],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    marginBottom: 8,
+    marginBottom: spacing[2],
   },
-  serviceBall: { width: 28, height: 28, marginHorizontal: 4 },
-  serviceDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: a.backgroundHover },
+  serviceBall: { width: 28, height: 28, marginHorizontal: spacing[1] },
+  serviceDot: { width: 8, height: 8, borderRadius: radius[1], backgroundColor: a.backgroundHover },
   serviceDotActive: { backgroundColor: a.fill },
-  serviceText: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  serviceText: { flexShrink: 1, fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    marginBottom: 4,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    marginBottom: spacing[1],
   },
   subRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingBottom: 6,
+    paddingHorizontal: spacing[4],
+    paddingBottom: spacing[1],
   },
-  subSeparator: { fontSize: 10, fontFamily: 'Inter_500Medium', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  subGroup: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  subSeparator: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
+  subGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   subGroupReversed: { flexDirection: 'row-reverse' },
   subGroupFull: { opacity: 0.4 },
-  subLabel: { fontSize: 11, fontFamily: 'Inter_700Bold' },
-  subDots: { flexDirection: 'row', gap: 3 },
+  subLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold' },
+  subDots: { flexDirection: 'row', gap: spacing.half },
   subDot: { width: 7, height: 7, borderRadius: 3.5 },
-  subInf: { fontSize: 14, color: a.textMuted, fontFamily: 'Inter_700Bold' },
-  timeoutGroup: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  subInf: { fontSize: font.label, color: a.textMuted, fontFamily: 'Inter_700Bold' },
+  timeoutGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   timeoutGroupReversed: { flexDirection: 'row-reverse' },
-  timeoutLabel: { fontSize: 13, fontFamily: 'Inter_700Bold' },
-  timeoutDots: { flexDirection: 'row', gap: 4 },
-  timeoutDot: { width: 10, height: 10, borderRadius: 5 },
-  timeoutInf: { fontSize: 16, color: a.textMuted, fontFamily: 'Inter_700Bold' },
+  timeoutLabel: { fontSize: font.label, fontFamily: 'Inter_600SemiBold' },
+  timeoutDots: { flexDirection: 'row', gap: spacing[1] },
+  timeoutDot: { width: 10, height: 10, borderRadius: radius[2] },
+  timeoutInf: { fontSize: font.body, color: a.textMuted, fontFamily: 'Inter_700Bold' },
   actionsRow: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-    gap: 8,
+    paddingHorizontal: spacing[4],
+    paddingBottom: spacing[2],
+    gap: spacing[2],
   },
+  actionsRowLand: { height: LANDSCAPE.ACTIONS, paddingHorizontal: 0 },
   actionBtn: {
     flex: 1,
     minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    borderRadius: 12,
+    gap: spacing[1],
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -1060,36 +1161,36 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   actionBtnDanger: { borderColor: a.error + '40' },
   actionBtnDisabled: { opacity: 0.5 },
   actionBtnPressed: { opacity: 0.7 },
-  actionText: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   setEndBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#2EA043',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    gap: 12,
+    backgroundColor: a.success,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    gap: spacing[3],
   },
   setEndBannerTitle: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
-    color: '#fff',
+    color: a.onFill,
   },
   setEndBannerSubtitle: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_400Regular',
     color: 'rgba(255,255,255,0.85)',
-    marginTop: 1,
+    marginTop: 0,
   },
   setEndBannerBtn: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 8,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+    borderRadius: radius[2],
     backgroundColor: 'rgba(255,255,255,0.22)',
   },
   setEndBannerBtnText: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
-    color: '#fff',
+    color: a.onFill,
   },
   changeEndsOverlay: {
     flex: 1,
@@ -1099,23 +1200,23 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   changeEndsCard: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 20,
-    padding: 32,
+    borderRadius: radius[5],
+    padding: spacing[8],
     alignItems: 'center',
-    gap: 20,
-    marginHorizontal: 40,
+    gap: spacing[5],
+    marginHorizontal: spacing[10],
   },
   changeEndsTitle: {
-    fontSize: 22,
+    fontSize: font.title,
     fontFamily: 'Inter_700Bold',
     color: a.textPrimary,
     textAlign: 'center',
   },
   changeEndsBtn: {
     backgroundColor: a.fill,
-    paddingHorizontal: 40,
-    paddingVertical: 14,
-    borderRadius: 14,
+    paddingHorizontal: spacing[10],
+    paddingVertical: spacing[3],
+    borderRadius: radius[4],
   },
-  changeEndsBtnText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  changeEndsBtnText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
 });

@@ -12,7 +12,10 @@ import { evaluateScore, rulesForStage } from '../../../src/features/tournament/e
 import { matchTitle, scoreErrorText, scoreText } from '../../../src/features/tournament/display';
 import { justFinished, resultRoute } from '../../../src/features/tournament/phases';
 import { showFinished } from '../../../src/components/tournament/showFinished';
+import { onTournamentResultSaved } from '../../../src/features/review/reviewPrompt';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 
 /** Organiser: scans the referee's result QR, checks it, then records it like a typed score. */
 export default function ScanResultScreen() {
@@ -55,6 +58,8 @@ export default function ScanResultScreen() {
       const outcome = await recordTournamentResult(id, ready.match.id, { sets: result.sets, forfeitId: null, source: 'qr' });
       if (outcome.ok) {
         const next = resultRoute(id, bundle, outcome.bundle, ready.match.id);
+        // Last result of a real tournament: positive moment for the review request
+        onTournamentResultSaved(id, bundle.tournament, outcome.bundle.tournament);
         // Teams with nothing left to play can leave: say so first
         showFinished(justFinished(bundle, outcome.bundle), t, () => {
           if (next) router.replace(next);
@@ -96,11 +101,11 @@ export default function ScanResultScreen() {
     );
   }
 
-  if (!bundle) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   if (!result && !error) {
     return (
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
         <QrScanner aim={t('scanResult.aim')} onScan={handleScan} active />
       </SafeAreaView>
     );
@@ -109,7 +114,7 @@ export default function ScanResultScreen() {
   const winner = evaluation?.ok && ready ? (evaluation.summary.winner === 'home' ? ready.home : ready.away) : null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll}>
         {shownError && (
           <View style={styles.errorBox}>
@@ -166,7 +171,7 @@ export default function ScanResultScreen() {
             accessibilityRole="button"
           >
             {saving
-              ? <ActivityIndicator color="#fff" />
+              ? <ActivityIndicator color={colors.onFill} />
               : <Text style={styles.primaryText}>{ready.alreadyPlayed ? t('scanResult.replace') : t('scanResult.validate')}</Text>}
           </Pressable>
         )}
@@ -180,37 +185,37 @@ export default function ScanResultScreen() {
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  scroll: { padding: 16, gap: 16 },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[4] },
   errorBox: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 14, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'flex-start', gap: spacing[2], padding: spacing[4], borderRadius: radius[3],
     backgroundColor: a.muted,
   },
-  errorText: { flex: 1, fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 21 },
+  errorText: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary, lineHeight: 21 },
   card: {
-    padding: 16, borderRadius: 16,
+    padding: spacing[4], borderRadius: radius[4],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  title: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, marginTop: 16, marginBottom: 8 },
-  teamHead: { flex: 1, alignItems: 'center', gap: 6 },
-  dot: { width: 14, height: 14, borderRadius: 7 },
-  teamName: { fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  setRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
-  setLabel: { width: 52, fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
-  setScore: { flex: 1, fontSize: 22, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  winner: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.success, marginTop: 12 },
-  error: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.error, marginTop: 8, lineHeight: 20 },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing[3], marginTop: spacing[4], marginBottom: spacing[2] },
+  teamHead: { flex: 1, alignItems: 'center', gap: spacing[1] },
+  dot: { width: 14, height: 14, borderRadius: radius[2] },
+  teamName: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  setRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], paddingVertical: spacing[2] },
+  setLabel: { width: 52, fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  setScore: { flex: 1, fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  winner: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.success, marginTop: spacing[3] },
+  error: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.error, marginTop: spacing[2], lineHeight: 20 },
   warning: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 14, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'flex-start', gap: spacing[2], padding: spacing[4], borderRadius: radius[3],
     backgroundColor: 'rgba(245, 158, 11, 0.12)',
   },
-  warningText: { flex: 1, fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, lineHeight: 21 },
-  info: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.success, textAlign: 'center' },
-  footer: { padding: 16, gap: 10, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  primary: { backgroundColor: a.fill, paddingVertical: 16, borderRadius: 14, alignItems: 'center' },
-  primaryText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
-  secondary: { paddingVertical: 14, borderRadius: 14, alignItems: 'center', borderWidth: 1, borderColor: a.backgroundElevated },
-  secondaryText: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  warningText: { flex: 1, fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, lineHeight: 21 },
+  info: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.success, textAlign: 'center' },
+  footer: { ...readableWidth, padding: spacing[4], gap: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  primary: { backgroundColor: a.fill, paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center' },
+  primaryText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.onFill },
+  secondary: { paddingVertical: spacing[4], borderRadius: radius[4], alignItems: 'center', borderWidth: 1, borderColor: a.backgroundElevated },
+  secondaryText: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

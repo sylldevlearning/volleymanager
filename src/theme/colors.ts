@@ -34,6 +34,12 @@ export interface ThemeColors {
   fill: string;
   onFill: string;
   muted: string;
+  /** Text on `secondaryFill` (blue) buttons */
+  onSecondaryFill: string;
+  /** Libero: text, borders and tints (darker in light mode to stay readable on white) */
+  libero: string;
+  /** Tournament gold: level dots, borders, icons */
+  gold: string;
 }
 
 const RED_FILL = '#D62839';
@@ -59,6 +65,9 @@ export const THEMES: Record<ColorScheme, ThemeColors> = {
     fill: RED_FILL,
     onFill: '#FFFFFF',
     muted: 'rgba(230, 57, 70, 0.12)',
+    onSecondaryFill: '#FFFFFF',
+    libero: '#FBBF24',
+    gold: '#D4AF37',
   },
   light: {
     scheme: 'light',
@@ -80,6 +89,9 @@ export const THEMES: Record<ColorScheme, ThemeColors> = {
     fill: RED_FILL,
     onFill: '#FFFFFF',
     muted: 'rgba(214, 40, 57, 0.10)',
+    onSecondaryFill: '#FFFFFF',
+    libero: '#B45309',
+    gold: '#946F00',
   },
 };
 

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, View, Pressable, useWindowDimensions } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, View, Pressable, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { Text } from '../../../src/components/ui/Text';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, Flag, ArrowLeftRight, X, ListChecks, AlertTriangle, RotateCcw, Timer } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
@@ -42,12 +42,16 @@ import type { Player } from '../../../src/models/player';
 import type { LiberoState } from '../../../src/models/substitution';
 import type { MatchEvent } from '../../../src/models/event';
 import { getPlayerShortName } from '../../../src/features/players/player-helpers';
-import { palette } from '../../../src/theme/tokens';
+import { palette, spacing, radius } from '../../../src/theme/tokens';
 import { CoachMarks } from '../../../src/components/ui/CoachMarks';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { WarningBanner } from '../../../src/components/ui/WarningBanner';
 import { timeoutWarning, substitutionWarning } from '../../../src/features/match/quotaWarnings';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { MODAL_ORIENTATIONS, isLandscape } from '../../../src/hooks/useOrientation';
+import { LANDSCAPE, fitCourt, matchLandscapeLayout } from '../../../src/features/match/landscapeLayout';
+import { SheetFrame } from '../../../src/components/ui/SheetFrame';
 
 type SetupPhase = 'serveChoice' | null;
 
@@ -103,6 +107,14 @@ export default function ArbitrageScreen() {
     restoreLiberoToBench, reset, hydrate, recordEvent,
   } = useScoringStore();
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  // Layout follows the space the window has (rotation is free on every device)
+  const landscape = isLandscape({ width: windowWidth, height: windowHeight });
+  const land = matchLandscapeLayout({ width: windowWidth, height: windowHeight }, useSafeAreaInsets(), 2);
+  const [courtBox, setCourtBox] = useState<{ width: number; height: number } | null>(null);
+  const handleCourtLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setCourtBox((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
+  };
 
   const [homeTeam, setHomeTeam] = useState<Team | null>(null);
   const [awayTeam, setAwayTeam] = useState<Team | null>(null);
@@ -737,210 +749,263 @@ export default function ArbitrageScreen() {
         .filter((p) => !Object.values(lineupPickerTarget.side === 'home' ? draftHomeCourt : draftAwayCourt).includes(p.id))
     : [];
 
+  // Pieces of the playing area, placed in rows (portrait) or per team (landscape).
+  // Defined once so both layouts show exactly the same controls.
+  const setTracker = <SetTracker setScores={setScores} currentSetNumber={currentSetNum} maxSets={maxSets} compact={landscape} />;
+  const help = <InfoTooltip textKey="help.arbitrage" />;
+  const leftScore = (
+    <ScoreButton
+      fitColumn={landscape}
+      teamName={leftData.team.name}
+      score={leftData.score}
+      teamColor={leftData.color}
+      onPress={() => handlePoint(leftData.side)}
+      disabled={lineupSetupMode || setIsOver || showTimeoutSheet}
+    />
+  );
+  const rightScore = (
+    <ScoreButton
+      fitColumn={landscape}
+      teamName={rightData.team.name}
+      score={rightData.score}
+      teamColor={rightData.color}
+      onPress={() => handlePoint(rightData.side)}
+      disabled={lineupSetupMode || setIsOver || showTimeoutSheet}
+    />
+  );
+  const setsScore = (
+    <View style={[styles.scoreSeparator, landscape && styles.scoreSeparatorLand]}>
+      <Text style={styles.setsScore}>{leftData.setsWon} - {rightData.setsWon}</Text>
+      <Text style={styles.setLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.sets')}</Text>
+      {!lineupSetupMode && (
+        <Animated.Image
+          source={BALL_IMG}
+          style={[styles.serveBall, serveBallStyle]}
+          accessibilityLabel={t('referee.serveIndicator')}
+        />
+      )}
+    </View>
+  );
+  const swapButton = (
+    <Pressable
+      ref={swapBtnRef}
+      style={({ pressed }) => [styles.swapBtn, pressed && styles.swapBtnPressed]}
+      onPress={() => setSidesSwapped((s) => !s)}
+      accessibilityRole="button"
+      accessibilityLabel={t('match.changeEnds')}
+    >
+      <ArrowLeftRight size={18} color={colors.textSecondary} />
+    </Pressable>
+  );
+  const lineupHint = lineupSetupMode && (
+    <Text style={styles.lineupHint} numberOfLines={landscape ? 2 : undefined}>
+      {t('arbitrage.tapPosition')} · {leftData.team.shortName ?? leftData.team.name}: {Object.keys(leftData.onCourt).length}/6 · {rightData.team.shortName ?? rightData.team.name}: {Object.keys(rightData.onCourt).length}/6
+    </Text>
+  );
+  // Landscape: the court fills the centre column (measured), portrait proportions kept
+  const court = landscape ? (courtBox ? fitCourt(courtBox) : land.court) : { width: courtWidth, height: courtHeight };
+  const fullCourt = (
+    <FullCourt
+      format={(match ?? pendingMatch)?.format}
+      width={court.width}
+      height={court.height}
+      leftColor={leftData.color}
+      rightColor={rightData.color}
+      left={{
+        players: courtPlayers(leftData.onCourt, leftData.fullRoster, lineupSetupMode ? null : leftData.libero, leftData.displayedCaptainId),
+        isServing: leftData.isServing,
+        liberoColor: leftData.team.liberoColor ?? undefined,
+        onPositionPress: (pos) => handlePositionTap(leftData.side, pos),
+      }}
+      right={{
+        players: courtPlayers(rightData.onCourt, rightData.fullRoster, lineupSetupMode ? null : rightData.libero, rightData.displayedCaptainId),
+        isServing: rightData.isServing,
+        liberoColor: rightData.team.liberoColor ?? undefined,
+        onPositionPress: (pos) => handlePositionTap(rightData.side, pos),
+      }}
+    />
+  );
+  const validateLineup = (
+    <View style={[styles.footer, landscape && styles.footerLand]}>
+      <Pressable
+        style={({ pressed }) => [
+          styles.validateLineupBtn,
+          (!isHomeLineupComplete || !isAwayLineupComplete) && styles.validateLineupBtnDisabled,
+          pressed && styles.validateLineupBtnPressed,
+        ]}
+        onPress={handleValidateLineup}
+        disabled={!isHomeLineupComplete || !isAwayLineupComplete}
+        accessibilityRole="button"
+      >
+        <Text style={styles.validateLineupBtnText}>{t('arbitrage.validateLineup')}</Text>
+      </Pressable>
+    </View>
+  );
+  const timeoutsMax = match?.config.unlimitedTimeouts ? null : maxTimeouts;
+  const leftCounter = (
+    <CounterPill
+      label={leftData.team.shortName ?? leftData.team.name.slice(0, 3).toUpperCase()}
+      used={leftData.timeoutsUsed}
+      max={timeoutsMax}
+      color={leftData.color}
+      onPress={() => handleTimeout(leftData.side)}
+    />
+  );
+  const rightCounter = (
+    <CounterPill
+      label={rightData.team.shortName ?? rightData.team.name.slice(0, 3).toUpperCase()}
+      used={rightData.timeoutsUsed}
+      max={timeoutsMax}
+      color={rightData.color}
+      onPress={() => handleTimeout(rightData.side)}
+      reversed
+    />
+  );
+  const subButton = (side: 'home' | 'away') => (
+    <Pressable
+      style={styles.subBtn}
+      onPress={() => { setSubSide(side); setPreselectedOut(null); setShowSubSheet(true); }}
+      accessibilityRole="button"
+    >
+      <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('match.substitution')}</Text>
+    </Pressable>
+  );
+  const sanctionButton = (side: 'home' | 'away') => (
+    <Pressable
+      style={styles.sanctionBtn}
+      onPress={() => { setSanctionSide(side); setShowSanctionSheet(true); }}
+      accessibilityRole="button"
+    >
+      <AlertTriangle size={14} color={colors.warning} />
+      <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{t('sanction.button')}</Text>
+    </Pressable>
+  );
+  // Each team: Temps mort under its counter (tapping the counter still works), then Carton
+  const leftTimeout = <TimeoutButton label={t('arbitrage.timeoutButton')} color={leftData.color} onPress={() => handleTimeout(leftData.side)} />;
+  const rightTimeout = <TimeoutButton label={t('arbitrage.timeoutButton')} color={rightData.color} onPress={() => handleTimeout(rightData.side)} />;
+  // Fixed 4-column bar — the former horizontal scroll pushed "End match" off-screen
+  const actionsBar = (
+    <View style={[styles.actionsRow, landscape && styles.actionsRowLand]}>
+      <ActionButton
+        icon={<ArrowLeft size={18} color={colors.textSecondary} />}
+        label={t('arbitrage.actionMenu')}
+        accessibilityLabel={t('home.backToMenu')}
+        onPress={() => {
+          Alert.alert(t('home.quitMatch'), '', [
+            { text: t('common.cancel'), style: 'cancel' },
+            { text: t('home.backToMenu'), onPress: () => router.replace('/') },
+          ]);
+        }}
+      />
+      <ActionButton
+        ref={undoRef}
+        icon={<RotateCcw size={18} color={setIsOver ? colors.textMuted : colors.textSecondary} />}
+        label={t('match.undo')}
+        onPress={handleUndo}
+        disabled={setIsOver}
+      />
+      <ActionButton
+        icon={<ListChecks size={18} color={colors.textSecondary} />}
+        label={t('arbitrage.actionRecap')}
+        accessibilityLabel={t('arbitrage.recapButton')}
+        onPress={() => setShowRecap(true)}
+      />
+      <ActionButton
+        icon={<Flag size={18} color={colors.error} />}
+        label={t('arbitrage.actionEnd')}
+        accessibilityLabel={t('match.endMatch')}
+        onPress={handleEndMatch}
+        danger
+      />
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Zero-height anchor: the banner floats just below the safe area, over the sets row */}
       <View style={styles.bannerAnchor}>
         <WarningBanner message={warning} onHidden={() => setWarning(null)} />
       </View>
-      <View style={styles.setsRow}>
-        <SetTracker setScores={setScores} currentSetNumber={currentSetNum} maxSets={maxSets} />
-        <View style={styles.helpBtn}>
-          <InfoTooltip textKey="help.arbitrage" />
-        </View>
-      </View>
-
-      <View ref={scoreAreaRef} collapsable={false} style={styles.scoreArea}>
-        <ScoreButton
-          teamName={leftData.team.name}
-          score={leftData.score}
-          teamColor={leftData.color}
-          onPress={() => handlePoint(leftData.side)}
-          disabled={lineupSetupMode || setIsOver || showTimeoutSheet}
-        />
-        <View style={styles.scoreSeparator}>
-          <Text style={styles.setsScore}>{leftData.setsWon} - {rightData.setsWon}</Text>
-          <Text style={styles.setLabel}>SETS</Text>
-          {!lineupSetupMode && (
-            <Animated.Image
-              source={BALL_IMG}
-              style={[styles.serveBall, serveBallStyle]}
-              accessibilityLabel={t('referee.serveIndicator')}
-            />
-          )}
-        </View>
-        <ScoreButton
-          teamName={rightData.team.name}
-          score={rightData.score}
-          teamColor={rightData.color}
-          onPress={() => handlePoint(rightData.side)}
-          disabled={lineupSetupMode || setIsOver || showTimeoutSheet}
-        />
-      </View>
-
-      <View style={styles.courtLabelsRow}>
-        <View style={styles.courtLabel}>
-          <View style={[styles.teamDot, { backgroundColor: leftData.color }]} />
-          <Text style={styles.courtLabelText} numberOfLines={1}>{leftData.team.name}</Text>
-        </View>
-        <Pressable
-          ref={swapBtnRef}
-          style={({ pressed }) => [styles.swapBtn, pressed && styles.swapBtnPressed]}
-          onPress={() => setSidesSwapped((s) => !s)}
-          accessibilityRole="button"
-          accessibilityLabel={t('match.changeEnds')}
-        >
-          <ArrowLeftRight size={18} color={colors.textSecondary} />
-        </Pressable>
-        <View style={[styles.courtLabel, styles.courtLabelRight]}>
-          <Text style={[styles.courtLabelText, styles.courtLabelTextRight]} numberOfLines={1}>{rightData.team.name}</Text>
-          <View style={[styles.teamDot, { backgroundColor: rightData.color }]} />
-        </View>
-      </View>
-
-      {lineupSetupMode && (
-        <Text style={styles.lineupHint}>
-          {t('arbitrage.tapPosition')} · {leftData.team.shortName ?? leftData.team.name}: {Object.keys(leftData.onCourt).length}/6 · {rightData.team.shortName ?? rightData.team.name}: {Object.keys(rightData.onCourt).length}/6
-        </Text>
-      )}
-
-      <View style={styles.courtWrap}>
-        <FullCourt
-          format={(match ?? pendingMatch)?.format}
-          width={courtWidth}
-          height={courtHeight}
-          leftColor={leftData.color}
-          rightColor={rightData.color}
-          left={{
-            players: courtPlayers(leftData.onCourt, leftData.fullRoster, lineupSetupMode ? null : leftData.libero, leftData.displayedCaptainId),
-            isServing: leftData.isServing,
-            liberoColor: leftData.team.liberoColor ?? undefined,
-            onPositionPress: (pos) => handlePositionTap(leftData.side, pos),
-          }}
-          right={{
-            players: courtPlayers(rightData.onCourt, rightData.fullRoster, lineupSetupMode ? null : rightData.libero, rightData.displayedCaptainId),
-            isServing: rightData.isServing,
-            liberoColor: rightData.team.liberoColor ?? undefined,
-            onPositionPress: (pos) => handlePositionTap(rightData.side, pos),
-          }}
-        />
-      </View>
-
-      {lineupSetupMode ? (
-        <View style={styles.footer}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.validateLineupBtn,
-              (!isHomeLineupComplete || !isAwayLineupComplete) && styles.validateLineupBtnDisabled,
-              pressed && styles.validateLineupBtnPressed,
-            ]}
-            onPress={handleValidateLineup}
-            disabled={!isHomeLineupComplete || !isAwayLineupComplete}
-            accessibilityRole="button"
-          >
-            <Text style={styles.validateLineupBtnText}>{t('arbitrage.validateLineup')}</Text>
-          </Pressable>
+      {/* One slot for the playing area: the sheets below keep their place in the tree,
+          so turning the device never closes a sheet or resets the timeout countdown */}
+      {landscape ? (
+        // Landscape (docs/plans/1.3.md §2.3 A): each team on its side with its buttons,
+        // the court in the centre over the whole height
+        <View style={styles.land} testID="arbitrage-landscape">
+          <View ref={scoreAreaRef} collapsable={false} style={[styles.landTeam, { width: land.teamWidth }]}>
+            <View style={styles.landScore}>{leftScore}</View>
+            {!lineupSetupMode && (
+              <View ref={actionsRef} collapsable={false} style={styles.landControls}>
+                <View style={styles.landControlRow}>{leftCounter}{subButton(leftData.side)}</View>
+                <View style={styles.landControlRow}>{leftTimeout}{sanctionButton(leftData.side)}</View>
+              </View>
+            )}
+          </View>
+          <View style={styles.landCentre}>
+            <View style={styles.landSetsRow}>{setTracker}</View>
+            <View style={styles.landHeader}>{swapButton}{setsScore}{help}</View>
+            {lineupHint}
+            <View style={styles.landCourt} onLayout={handleCourtLayout}>{fullCourt}</View>
+            {lineupSetupMode ? validateLineup : actionsBar}
+          </View>
+          <View style={[styles.landTeam, { width: land.teamWidth }]}>
+            <View style={styles.landScore}>{rightScore}</View>
+            {!lineupSetupMode && (
+              <View style={styles.landControls}>
+                <View style={styles.landControlRow}>{subButton(rightData.side)}{rightCounter}</View>
+                <View style={styles.landControlRow}>{sanctionButton(rightData.side)}{rightTimeout}</View>
+              </View>
+            )}
+          </View>
         </View>
       ) : (
         <>
-          <View ref={actionsRef} collapsable={false}>
-            <View style={styles.infoRow}>
-              <CounterPill
-                label={leftData.team.shortName ?? leftData.team.name.slice(0, 3).toUpperCase()}
-                used={leftData.timeoutsUsed}
-                max={match!.config.unlimitedTimeouts ? null : maxTimeouts}
-                color={leftData.color}
-                onPress={() => handleTimeout(leftData.side)}
-              />
-              <Pressable
-                style={styles.subBtn}
-                onPress={() => { setSubSide(leftData.side); setPreselectedOut(null); setShowSubSheet(true); }}
-                accessibilityRole="button"
-              >
-                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('match.substitution')}</Text>
-              </Pressable>
-              <Pressable
-                style={styles.subBtn}
-                onPress={() => { setSubSide(rightData.side); setPreselectedOut(null); setShowSubSheet(true); }}
-                accessibilityRole="button"
-              >
-                <Text style={styles.subBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('match.substitution')}</Text>
-              </Pressable>
-              <CounterPill
-                label={rightData.team.shortName ?? rightData.team.name.slice(0, 3).toUpperCase()}
-                used={rightData.timeoutsUsed}
-                max={match!.config.unlimitedTimeouts ? null : maxTimeouts}
-                color={rightData.color}
-                onPress={() => handleTimeout(rightData.side)}
-                reversed
-              />
-            </View>
+          <View style={styles.setsRow}>
+            {setTracker}
+            <View style={styles.helpBtn}>{help}</View>
+          </View>
 
-            {/* Each team: Temps mort under its counter (tapping the counter still works), then Carton */}
-            <View style={styles.sanctionRow}>
-              <TimeoutButton
-                label={t('arbitrage.timeoutButton')}
-                color={leftData.color}
-                onPress={() => handleTimeout(leftData.side)}
-              />
-              <Pressable
-                style={styles.sanctionBtn}
-                onPress={() => { setSanctionSide(leftData.side); setShowSanctionSheet(true); }}
-                accessibilityRole="button"
-              >
-                <AlertTriangle size={14} color={colors.warning} />
-                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('sanction.button')}</Text>
-              </Pressable>
-              <Pressable
-                style={styles.sanctionBtn}
-                onPress={() => { setSanctionSide(rightData.side); setShowSanctionSheet(true); }}
-                accessibilityRole="button"
-              >
-                <AlertTriangle size={14} color={colors.warning} />
-                <Text style={styles.sanctionBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t('sanction.button')}</Text>
-              </Pressable>
-              <TimeoutButton
-                label={t('arbitrage.timeoutButton')}
-                color={rightData.color}
-                onPress={() => handleTimeout(rightData.side)}
-              />
+          <View ref={scoreAreaRef} collapsable={false} style={styles.scoreArea}>
+            {leftScore}
+            {setsScore}
+            {rightScore}
+          </View>
+
+          <View style={styles.courtLabelsRow}>
+            <View style={styles.courtLabel}>
+              <View style={[styles.teamDot, { backgroundColor: leftData.color }]} />
+              <Text style={styles.courtLabelText} numberOfLines={1}>{leftData.team.name}</Text>
+            </View>
+            {swapButton}
+            <View style={[styles.courtLabel, styles.courtLabelRight]}>
+              <Text style={[styles.courtLabelText, styles.courtLabelTextRight]} numberOfLines={1}>{rightData.team.name}</Text>
+              <View style={[styles.teamDot, { backgroundColor: rightData.color }]} />
             </View>
           </View>
 
-          {/* Fixed 4-column bar — the former horizontal scroll pushed "End match" off-screen */}
-          <View style={styles.actionsRow}>
-            <ActionButton
-              icon={<ArrowLeft size={18} color={colors.textSecondary} />}
-              label={t('arbitrage.actionMenu')}
-              accessibilityLabel={t('home.backToMenu')}
-              onPress={() => {
-                Alert.alert(t('home.quitMatch'), '', [
-                  { text: t('common.cancel'), style: 'cancel' },
-                  { text: t('home.backToMenu'), onPress: () => router.replace('/') },
-                ]);
-              }}
-            />
-            <ActionButton
-              ref={undoRef}
-              icon={<RotateCcw size={18} color={setIsOver ? colors.textMuted : colors.textSecondary} />}
-              label={t('match.undo')}
-              onPress={handleUndo}
-              disabled={setIsOver}
-            />
-            <ActionButton
-              icon={<ListChecks size={18} color={colors.textSecondary} />}
-              label={t('arbitrage.actionRecap')}
-              accessibilityLabel={t('arbitrage.recapButton')}
-              onPress={() => setShowRecap(true)}
-            />
-            <ActionButton
-              icon={<Flag size={18} color={colors.error} />}
-              label={t('arbitrage.actionEnd')}
-              accessibilityLabel={t('match.endMatch')}
-              onPress={handleEndMatch}
-              danger
-            />
-          </View>
+          {lineupHint}
+
+          <View style={styles.courtWrap}>{fullCourt}</View>
+
+          {lineupSetupMode ? validateLineup : (
+            <>
+              <View ref={actionsRef} collapsable={false}>
+                <View style={styles.infoRow}>
+                  {leftCounter}
+                  {subButton(leftData.side)}
+                  {subButton(rightData.side)}
+                  {rightCounter}
+                </View>
+                <View style={styles.sanctionRow}>
+                  {leftTimeout}
+                  {sanctionButton(leftData.side)}
+                  {sanctionButton(rightData.side)}
+                  {rightTimeout}
+                </View>
+              </View>
+              {actionsBar}
+            </>
+          )}
         </>
       )}
 
@@ -1004,9 +1069,8 @@ export default function ArbitrageScreen() {
       )}
 
       {/* Lineup setup — player picker for the tapped empty position */}
-      <Modal visible={lineupPickerTarget !== null} transparent animationType="fade" onRequestClose={() => setLineupPickerTarget(null)}>
-        <Pressable style={styles.pickerBackdrop} onPress={() => setLineupPickerTarget(null)} />
-        <View style={styles.pickerSheet}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={lineupPickerTarget !== null} transparent animationType="fade" onRequestClose={() => setLineupPickerTarget(null)}>
+        <SheetFrame onBackdropPress={() => setLineupPickerTarget(null)} sheetStyle={styles.pickerSheet}>
           <View style={styles.pickerHeader}>
             <Text style={styles.pickerTitle}>{t('arbitrage.choosePlayer')}</Text>
             <Pressable onPress={() => setLineupPickerTarget(null)} accessibilityRole="button">
@@ -1027,13 +1091,12 @@ export default function ArbitrageScreen() {
               ))
             )}
           </ScrollView>
-        </View>
+        </SheetFrame>
       </Modal>
 
       {/* Acting captain picker — mandatory once the registered captain leaves the court */}
-      <Modal visible={captainPickerSide !== null} transparent animationType="fade">
-        <View style={styles.pickerBackdrop} />
-        <View style={styles.pickerSheet}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={captainPickerSide !== null} transparent animationType="fade">
+        <SheetFrame sheetStyle={styles.pickerSheet}>
           <View style={styles.pickerHeader}>
             <Text style={styles.pickerTitle}>{t('arbitrage.captainPickerTitle')}</Text>
           </View>
@@ -1055,7 +1118,7 @@ export default function ArbitrageScreen() {
               ));
             })()}
           </ScrollView>
-        </View>
+        </SheetFrame>
       </Modal>
 
       <CoachMarks
@@ -1119,7 +1182,7 @@ function TimeoutButton({ label, color, onPress }: { label: string; color: string
       accessibilityLabel={label}
     >
       <Timer size={14} color={color} />
-      <Text style={[styles.timeoutBtnText, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{label}</Text>
+      <Text style={[styles.timeoutBtnText, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>{label}</Text>
     </Pressable>
   );
 }
@@ -1189,7 +1252,7 @@ function ActionButton({
         style={[styles.actionText, danger && { color: colors.error }]}
         numberOfLines={1}
         adjustsFontSizeToFit
-        minimumFontScale={0.8}
+        minimumFontScale={0.85}
       >
         {label}
       </Text>
@@ -1201,132 +1264,155 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
   loading: { flex: 1, backgroundColor: a.background, alignItems: 'center', justifyContent: 'center' },
   loadingText: { color: a.textSecondary, fontFamily: 'Inter_400Regular' },
-  setsRow: { paddingTop: 12, paddingBottom: 8, alignItems: 'center' },
+  setsRow: { paddingTop: spacing[3], paddingBottom: spacing[2], alignItems: 'center' },
   helpBtn: { position: 'absolute', top: 12, right: 12 },
   scoreArea: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    gap: 8,
-    marginBottom: 4,
+    paddingHorizontal: spacing[4],
+    gap: spacing[2],
+    marginBottom: spacing[1],
   },
-  scoreSeparator: { alignItems: 'center', gap: 4, width: 56, position: 'relative', overflow: 'visible' },
-  setsScore: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  setLabel: { fontSize: 9, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1 },
+  scoreSeparator: { alignItems: 'center', gap: spacing[1], width: 56, position: 'relative', overflow: 'visible' },
+  setsScore: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  setLabel: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.textMuted, letterSpacing: 1, textTransform: 'uppercase' },
   serveBall: { position: 'absolute', top: '50%', marginTop: -11, left: '50%', marginLeft: -11, width: 22, height: 22 },
+  // Landscape: "2 - 1 SETS" on one line, the ball slides in the side padding
+  scoreSeparatorLand: {
+    flexDirection: 'row', alignItems: 'baseline', width: 'auto', gap: spacing[1],
+    paddingHorizontal: SERVE_BALL_OFFSET + 12,
+  },
+
+  // Landscape (rows sized by LANDSCAPE, checked by landscape-match-layout.test.ts)
+  land: { flex: 1, flexDirection: 'row', padding: LANDSCAPE.GUTTER, gap: LANDSCAPE.GUTTER },
+  landTeam: { gap: LANDSCAPE.GUTTER },
+  landScore: { flex: 1, alignItems: 'stretch', overflow: 'hidden' },
+  landControls: { gap: LANDSCAPE.CONTROL_GAP },
+  landControlRow: { height: LANDSCAPE.CONTROL_ROW, flexDirection: 'row', alignItems: 'stretch', gap: spacing[1] },
+  landCentre: { flex: 1, minWidth: 0 },
+  landSetsRow: { height: LANDSCAPE.SETS_ROW, alignItems: 'center', justifyContent: 'center' },
+  landHeader: {
+    height: LANDSCAPE.CENTRE_HEADER,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  landCourt: { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
 
   courtLabelsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    marginBottom: 4,
+    paddingHorizontal: spacing[4],
+    marginBottom: spacing[1],
   },
-  courtLabel: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
+  courtLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing[1], flex: 1 },
   courtLabelRight: { flexDirection: 'row-reverse' },
-  teamDot: { width: 10, height: 10, borderRadius: 5 },
-  courtLabelText: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  teamDot: { width: 10, height: 10, borderRadius: radius[2] },
+  courtLabelText: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   courtLabelTextRight: { textAlign: 'right' },
   swapBtn: {
-    width: 36, height: 36, borderRadius: 10,
+    width: 36, height: 36, borderRadius: radius[3],
     alignItems: 'center', justifyContent: 'center',
     backgroundColor: a.backgroundSurface,
     borderWidth: 1, borderColor: a.backgroundElevated,
-    marginHorizontal: 8,
+    marginHorizontal: spacing[2],
   },
   swapBtnPressed: { opacity: 0.7 },
-  courtWrap: { alignItems: 'center', marginBottom: 4 },
+  courtWrap: { alignItems: 'center', marginBottom: spacing[1] },
   lineupHint: {
-    fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary,
-    textAlign: 'center', marginBottom: 6, paddingHorizontal: 16,
+    fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary,
+    textAlign: 'center', marginBottom: spacing[1], paddingHorizontal: spacing[4],
   },
 
-  footer: { paddingHorizontal: 16, paddingBottom: 12, paddingTop: 4 },
+  footer: { paddingHorizontal: spacing[4], paddingBottom: spacing[3], paddingTop: spacing[1] },
+  footerLand: { paddingHorizontal: 0, paddingBottom: spacing[2] },
   validateLineupBtn: {
     backgroundColor: a.fill,
-    paddingVertical: 16,
-    borderRadius: 14,
+    paddingVertical: spacing[4],
+    borderRadius: radius[4],
     alignItems: 'center',
   },
   validateLineupBtnPressed: { opacity: 0.85 },
   validateLineupBtnDisabled: { opacity: 0.4 },
-  validateLineupBtnText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  validateLineupBtnText: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.onFill },
 
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 6,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+    gap: spacing[1],
   },
   subBtn: {
     flex: 1,
-    paddingVertical: 8,
-    borderRadius: 10,
+    paddingVertical: spacing[2],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     alignItems: 'center',
   },
-  subBtnText: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  subBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
 
   sanctionRow: {
     flexDirection: 'row',
-    paddingHorizontal: 12,
-    gap: 6,
-    marginBottom: 4,
+    paddingHorizontal: spacing[3],
+    gap: spacing[1],
+    marginBottom: spacing[1],
   },
   sanctionBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 6,
-    borderRadius: 10,
+    gap: spacing[1],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.warning + '40',
   },
-  sanctionBtnText: { fontSize: 11, fontFamily: 'Inter_600SemiBold', color: a.warning },
+  sanctionBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.warning },
   bannerAnchor: { height: 0, zIndex: 50, elevation: 6 },
   timeoutBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 6,
-    borderRadius: 10,
+    gap: spacing[1],
+    paddingVertical: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
   },
   timeoutBtnPressed: { opacity: 0.7 },
-  timeoutBtnText: { fontSize: 11, fontFamily: 'Inter_600SemiBold' },
+  timeoutBtnText: { fontSize: font.label, fontFamily: 'Inter_600SemiBold' },
 
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: spacing[1] },
   pillReversed: { flexDirection: 'row-reverse' },
-  pillLabel: { fontSize: 12, fontFamily: 'Inter_700Bold' },
-  pillDots: { flexDirection: 'row', gap: 3 },
-  pillDot: { width: 8, height: 8, borderRadius: 4 },
-  pillInf: { fontSize: 14, color: a.textMuted, fontFamily: 'Inter_700Bold' },
+  pillLabel: { fontSize: font.caption, fontFamily: 'Inter_700Bold' },
+  pillDots: { flexDirection: 'row', gap: spacing.half },
+  pillDot: { width: 8, height: 8, borderRadius: radius[1] },
+  pillInf: { fontSize: font.label, color: a.textMuted, fontFamily: 'Inter_700Bold' },
 
   actionsRow: {
     flexDirection: 'row',
-    paddingHorizontal: 12,
-    paddingBottom: 8,
-    gap: 6,
+    paddingHorizontal: spacing[3],
+    paddingBottom: spacing[2],
+    gap: spacing[1],
   },
+  actionsRowLand: { height: LANDSCAPE.ACTIONS, paddingHorizontal: 0 },
   actionBtn: {
     flex: 1,
     minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    borderRadius: 12,
+    gap: spacing[1],
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[1],
+    borderRadius: radius[3],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -1334,46 +1420,45 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   actionBtnDanger: { borderColor: a.error + '40' },
   actionBtnDisabled: { opacity: 0.4 },
   actionBtnPressed: { opacity: 0.7 },
-  actionText: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  actionText: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
 
-  serveChoiceContainer: { flex: 1, justifyContent: 'center', padding: 24, gap: 16 },
+  serveChoiceContainer: { flex: 1, justifyContent: 'center', padding: spacing[6], gap: spacing[4] },
   serveChoiceSubtitle: {
-    fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.color,
+    fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.color,
     textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.5,
   },
   serveChoiceTitle: {
-    fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary,
-    textAlign: 'center', marginBottom: 12,
+    fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary,
+    textAlign: 'center', marginBottom: spacing[3],
   },
   serveChoiceBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    padding: 20, borderRadius: 16, borderWidth: 2,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[3],
+    padding: spacing[5], borderRadius: radius[4], borderWidth: 2,
     backgroundColor: a.backgroundSurface,
   },
-  serveChoiceBtnText: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  serveChoiceBtnText: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
 
-  pickerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' },
   pickerSheet: {
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     maxHeight: '70%',
-    paddingBottom: 24,
+    paddingBottom: spacing[6],
   },
   pickerHeader: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: 20, paddingVertical: 16,
+    paddingHorizontal: spacing[5], paddingVertical: spacing[4],
     borderBottomWidth: 1, borderBottomColor: a.backgroundElevated,
   },
-  pickerTitle: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  pickerList: { padding: 16, gap: 8 },
+  pickerTitle: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  pickerList: { padding: spacing[4], gap: spacing[2] },
   pickerRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    paddingVertical: 12, paddingHorizontal: 14,
-    backgroundColor: a.backgroundElevated, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[3],
+    paddingVertical: spacing[3], paddingHorizontal: spacing[3],
+    backgroundColor: a.backgroundElevated, borderRadius: radius[3],
   },
-  pickerNumBadge: { width: 34, height: 34, borderRadius: 9, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  pickerNumText: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  pickerName: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
-  emptyHint: { fontSize: 13, color: a.textMuted, textAlign: 'center', paddingVertical: 16 },
+  pickerNumBadge: { width: 34, height: 34, borderRadius: radius[3], borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  pickerNumText: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  pickerName: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  emptyHint: { fontSize: font.label, color: a.textMuted, textAlign: 'center', paddingVertical: spacing[4] },
 });

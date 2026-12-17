@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { Home, List, Users, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useAppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
 
 export default function TabLayout() {
   const colors = useAppTheme();
@@ -18,7 +19,7 @@ export default function TabLayout() {
           borderTopWidth: 1,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: font.caption,
           fontFamily: 'Inter_500Medium',
         },
         headerStyle: {

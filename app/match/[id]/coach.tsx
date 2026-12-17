@@ -18,9 +18,10 @@ import type { StatEventType, MatchEvent } from '../../../src/models/event';
 import type { PlayerStats } from '../../../src/models/stats';
 import { StatButton } from '../../../src/components/stats/StatButton';
 import { useResponsive } from '../../../src/hooks/useResponsive';
-import { palette } from '../../../src/theme/tokens';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius, readableWidth, SCREEN_EDGES_IMMERSIVE } from '../../../src/theme/tokens';
 
 interface StatAction {
   type: StatEventType;
@@ -168,7 +169,7 @@ export default function CoachScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES_IMMERSIVE}>
       {/* Header */}
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
@@ -194,13 +195,14 @@ export default function CoachScreen() {
         horizontal
         data={players}
         keyExtractor={(p) => p.id}
+        style={styles.playerStrip}
         contentContainerStyle={styles.playerList}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => {
           const isSelected = selectedPlayer?.id === item.id;
           const isLibero = item.position === 'libero';
-          const chipBorder = isLibero ? palette.libero : (isSelected ? colors.color : 'transparent');
-          const chipBg = isLibero ? palette.libero + '20' : (isSelected ? colors.muted : colors.backgroundSurface);
+          const chipBorder = isLibero ? colors.libero : (isSelected ? colors.color : 'transparent');
+          const chipBg = isLibero ? colors.libero + '20' : (isSelected ? colors.muted : colors.backgroundSurface);
           return (
             <Pressable
               style={[styles.playerChip, { borderColor: chipBorder, backgroundColor: chipBg }]}
@@ -209,7 +211,7 @@ export default function CoachScreen() {
               accessibilityState={{ selected: isSelected }}
               accessibilityLabel={`${item.firstName ?? ''} ${item.lastName ?? ''}`}
             >
-              <Text style={[styles.playerChipNum, { color: isLibero ? palette.libero : isSelected ? colors.color : colors.textMuted }]}>
+              <Text style={[styles.playerChipNum, { color: isLibero ? colors.libero : isSelected ? colors.color : colors.textMuted }]}>
                 {isLibero ? '⚡' : ''}#{item.number}
               </Text>
               <Text style={[styles.playerChipName, isSelected && styles.playerChipNameActive]} numberOfLines={1}>
@@ -259,21 +261,24 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
-    gap: 10,
+    gap: spacing[2],
   },
-  backBtn: { padding: 4 },
-  statsBtn: { padding: 8 },
-  headerTitle: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  headerSubtitle: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  playerList: { paddingHorizontal: 12, paddingVertical: 10, gap: 8 },
+  backBtn: { padding: spacing[1] },
+  statsBtn: { padding: spacing[2] },
+  headerTitle: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  // A horizontal list grows by default: keep it to the chips' height so the
+  // stat buttons get the rest (360 dp in landscape)
+  playerStrip: { flexGrow: 0 },
+  playerList: { paddingHorizontal: spacing[3], paddingVertical: spacing[3], gap: spacing[2] },
   playerChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[2],
+    borderRadius: radius[5],
     backgroundColor: a.backgroundSurface,
     borderWidth: 1,
     borderColor: a.backgroundElevated,
@@ -281,26 +286,26 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     alignItems: 'center',
   },
   playerChipActive: { borderColor: a.color, backgroundColor: a.muted },
-  playerChipNum: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textMuted },
+  playerChipNum: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textMuted },
   playerChipNumActive: { color: a.color },
-  playerChipName: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  playerChipName: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   playerChipNameActive: { color: a.textPrimary },
-  statsScroll: { padding: 16, gap: 16 },
-  statsScrollTablet: { paddingHorizontal: 32 },
+  statsScroll: { ...readableWidth, padding: spacing[4], gap: spacing[4] },
+  statsScrollTablet: { paddingHorizontal: spacing[8] },
   category: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
-    padding: 14,
+    borderRadius: radius[4],
+    padding: spacing[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
   },
   categoryTitle: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 10,
+    marginBottom: spacing[2],
   },
-  categoryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  categoryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },
 });

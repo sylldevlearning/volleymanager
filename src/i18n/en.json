@@ -446,7 +446,12 @@
       "clearAll": "Clear all",
       "tracedArrow": "Traced arrow",
       "link": "🔗 Link",
-      "linkActive": "🔗 Group {{number}}"
+      "linkActive": "🔗 Group {{number}}",
+      "short": {
+        "move": "Move",
+        "arrow": "Arrow",
+        "pencil": "Pencil"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Load play",
@@ -616,6 +621,11 @@
       "hint": "Invented teams, match and tournament to discover the app. Your own data is not touched.",
       "confirmTitle": "Delete the samples?",
       "confirmMessage": "The sample teams, match and tournament will be deleted. Your own data stays."
+    },
+    "feedback": {
+      "title": "Your feedback",
+      "rate": "Rate the app and suggest an idea",
+      "hint": "Your rating and ideas are posted as a review on Google Play. The developer reads and answers them."
     }
   },
   "scoring": {

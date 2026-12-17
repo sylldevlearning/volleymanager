@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import QRCode from 'react-native-qrcode-svg';
 import type { ResultQr } from '../../features/tournament/matchQr';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 /** Referee: the result of a quick match started from a tournament QR, scanned by the organiser. */
 export function ResultQrCard({ value, result }: { value: string; result: ResultQr }) {
@@ -28,12 +30,12 @@ export function ResultQrCard({ value, result }: { value: string; result: ResultQ
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   card: {
-    alignItems: 'center', gap: 8, padding: 16, borderRadius: 16, marginBottom: 16,
+    alignItems: 'center', gap: spacing[2], padding: spacing[4], borderRadius: radius[4], marginBottom: spacing[4],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
-  title: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  teams: { fontSize: 15, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
-  sets: { fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  qrBox: { marginTop: 8, padding: 16, borderRadius: 12, backgroundColor: '#FFFFFF' },
-  hint: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
+  title: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  teams: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
+  sets: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  qrBox: { marginTop: spacing[2], padding: spacing[4], borderRadius: radius[3], backgroundColor: '#FFFFFF' },
+  hint: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, lineHeight: 20, textAlign: 'center' },
 });

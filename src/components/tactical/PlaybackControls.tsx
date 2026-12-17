@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../ui/Text';
 import { useTranslation } from 'react-i18next';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 type StepPhase = 'idle' | 'showing' | 'animating' | 'done';
 
@@ -98,9 +100,9 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    gap: spacing[1],
+    paddingVertical: spacing[2],
+    paddingHorizontal: spacing[3],
     backgroundColor: a.backgroundSurface,
     borderTopWidth: 1,
     borderTopColor: a.backgroundElevated,
@@ -108,7 +110,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   btn: {
     width: 40,
     height: 40,
-    borderRadius: 10,
+    borderRadius: radius[3],
     backgroundColor: a.backgroundElevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -120,7 +122,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     opacity: 0.35,
   },
   btnIcon: {
-    fontSize: 16,
+    fontSize: font.body,
     color: a.textPrimary,
   },
   btnPrimaryIcon: { color: a.onFill },
@@ -133,13 +135,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'center',
   },
   indicatorText: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
     textAlign: 'center',
   },
   indicatorTextMuted: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
     textAlign: 'center',

@@ -22,6 +22,9 @@ import {
 } from '../../../src/features/tournament/display';
 import { finishedTeamIds, phaseStatuses, type PhaseInfo, type PhaseStatus } from '../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
+import { MODAL_ORIENTATIONS, useOrientation } from '../../../src/hooks/useOrientation';
 
 type Tab = 'planning' | 'matches' | 'standings';
 type StatusFilter = 'all' | 'toPlay' | 'done';
@@ -36,6 +39,8 @@ const TAB_HELP: Record<Tab, string> = {
 export default function TournamentScreen() {
   const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
+  // Landscape (1.3 step 2.5): phases and tabs share one row, the planning keeps the height
+  const { landscape } = useOrientation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -70,7 +75,7 @@ export default function TournamentScreen() {
       .sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0) || (a.court ?? 0) - (b.court ?? 0));
   }, [bundle, groups, phase, team, status]);
 
-  if (!bundle) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   const done = bundle.matches.filter((m) => m.status === 'validated').length;
   const openMatch = (matchId: string) => router.push(`/tournament/${id}/match/${matchId}`);
@@ -111,7 +116,7 @@ export default function TournamentScreen() {
   const finished = finishedTeamIds(bundle);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen
         options={{
           title: bundle?.tournament.name,
@@ -130,8 +135,9 @@ export default function TournamentScreen() {
         {bundle.tournament.status === 'finished' ? t('tournament.view.finished') : t('tournament.view.progress', { done, total: bundle.matches.length })}
       </Text>
 
+      <View style={landscape && styles.topRow}>
       {phases.length > 1 && (
-        <View ref={phasesRef} collapsable={false}>
+        <View ref={phasesRef} collapsable={false} style={landscape && styles.phasesInRow}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.phaseStrip} contentContainerStyle={styles.phaseStripContent}>
           {phases.map((ph) => (
             <Pressable key={ph.key} style={[styles.phaseChip, ph.status === 'live' && styles.phaseChipLive]} onPress={() => openPhase(ph)}
@@ -147,7 +153,7 @@ export default function TournamentScreen() {
         </View>
       )}
 
-      <View ref={tabsRef} style={styles.tabBar}>
+      <View ref={tabsRef} style={[styles.tabBar, landscape && styles.tabBarInRow]}>
         {(['planning', 'matches', 'standings'] as Tab[]).map((key) => (
           <Pressable key={key} style={[styles.tab, tab === key && styles.tabActive]} onPress={() => setTab(key)}
             accessibilityRole="tab" accessibilityState={{ selected: tab === key }}>
@@ -156,6 +162,7 @@ export default function TournamentScreen() {
             </Text>
           </Pressable>
         ))}
+      </View>
       </View>
 
       <View ref={contentRef} style={styles.content} collapsable={false}>
@@ -229,7 +236,7 @@ export default function TournamentScreen() {
               ))}
               {phases.some((ph) => ph.screen?.kind === 'levels') && (
                 <Pressable style={styles.phaseRow} onPress={() => router.push(`/tournament/${id}/levels`)} accessibilityRole="button">
-                  <View style={[styles.statusDot, { backgroundColor: '#D4AF37' }]} />
+                  <View style={[styles.statusDot, { backgroundColor: colors.gold }]} />
                   <Text style={styles.phaseRowLabel}>{t('tournament.levels.title')}</Text>
                   <ChevronRight size={16} color={colors.textMuted} />
                 </Pressable>
@@ -264,10 +271,12 @@ export default function TournamentScreen() {
 
       </View>
 
-      <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
+      <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMenuOpen(false)}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>{t('tournament.view.menu')}</Text>
+            {/* 6 entries do not fit a phone turned sideways (360 dp): they scroll */}
+            <ScrollView style={styles.sheetBody} contentContainerStyle={styles.sheetBodyContent}>
             <MenuItem icon={<ScanQrCode size={20} color={colors.textPrimary} />} label={t('tournament.view.menuScanResult')}
               onPress={() => { setMenuOpen(false); router.push(`/tournament/${id}/scan-result`); }} />
             <MenuItem icon={<Share2 size={20} color={colors.textPrimary} />} label={t('tournament.view.menuExport')}
@@ -289,6 +298,7 @@ export default function TournamentScreen() {
               />
             )}
             <MenuItem icon={<Trash2 size={20} color={colors.error} />} label={t('tournament.view.menuDelete')} danger onPress={confirmDelete} />
+            </ScrollView>
           </View>
         </Pressable>
       </Modal>
@@ -326,61 +336,67 @@ function MenuItem({ icon, label, onPress, danger }: { icon: ReactNode; label: st
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing[4] },
   content: { flex: 1 },
   finishedBadge: {
-    fontSize: 11, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
-    paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, backgroundColor: 'rgba(46, 160, 67, 0.15)',
+    fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.success, overflow: 'hidden',
+    paddingHorizontal: spacing[2], paddingVertical: spacing.half, borderRadius: radius[2], backgroundColor: 'rgba(46, 160, 67, 0.15)',
   },
-  progress: { fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary, paddingHorizontal: 16, paddingBottom: 8 },
-  phaseStrip: { flexGrow: 0, marginBottom: 8 },
-  phaseStripContent: { paddingHorizontal: 16, gap: 8 },
+  progress: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary, paddingHorizontal: spacing[4], paddingBottom: spacing[2] },
+  phaseStrip: { flexGrow: 0, marginBottom: spacing[2] },
+  phaseStripContent: { paddingHorizontal: spacing[4], gap: spacing[2] },
   phaseChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingVertical: spacing[2], paddingHorizontal: spacing[3], borderRadius: radius[3],
     backgroundColor: a.backgroundSurface, borderWidth: 1, borderColor: a.backgroundElevated,
   },
   phaseChipLive: { borderColor: a.info },
-  statusDot: { width: 10, height: 10, borderRadius: 5 },
-  phaseLabel: { fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  phaseStatus: { fontSize: 12, fontFamily: 'Inter_600SemiBold' },
+  statusDot: { width: 10, height: 10, borderRadius: radius[2] },
+  phaseLabel: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  phaseStatus: { fontSize: font.label, fontFamily: 'Inter_600SemiBold' },
   phaseCard: {
-    backgroundColor: a.backgroundSurface, borderRadius: 14, borderWidth: 1,
-    borderColor: a.backgroundElevated, padding: 12, gap: 2,
+    backgroundColor: a.backgroundSurface, borderRadius: radius[4], borderWidth: 1,
+    borderColor: a.backgroundElevated, padding: spacing[3], gap: spacing.half,
   },
-  phaseRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, borderTopWidth: 1, borderTopColor: a.backgroundElevated },
-  phaseRowLabel: { flex: 1, fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  phaseRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingVertical: spacing[2], borderTopWidth: 1, borderTopColor: a.backgroundElevated },
+  phaseRowLabel: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  topRow: { flexDirection: 'row', alignItems: 'center' },
+  phasesInRow: { flex: 1 },
+  tabBarInRow: { flex: 1, maxWidth: 360 },
   tabBar: {
-    flexDirection: 'row', marginHorizontal: 16, marginBottom: 8, padding: 4, gap: 4,
-    backgroundColor: a.backgroundSurface, borderRadius: 12,
+    flexDirection: 'row', marginHorizontal: spacing[4], marginBottom: spacing[2], padding: spacing[1], gap: spacing[1],
+    backgroundColor: a.backgroundSurface, borderRadius: radius[3],
   },
-  tab: { flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
+  tab: { flex: 1, paddingVertical: spacing[3], borderRadius: radius[2], alignItems: 'center' },
   tabActive: { backgroundColor: a.backgroundElevated },
-  tabText: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  tabText: { fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   tabTextActive: { fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  list: { paddingHorizontal: 16, paddingBottom: 32 },
-  sectionTitle: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: 14, marginBottom: 6 },
-  item: { marginBottom: 8 },
-  filters: { gap: 8, marginBottom: 10 },
-  chipRow: { gap: 8 },
-  empty: { fontSize: 14, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center', paddingVertical: 32 },
-  standings: { gap: 12 },
+  list: { ...readableWidth, paddingHorizontal: spacing[4], paddingBottom: spacing[8] },
+  sectionTitle: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, marginTop: spacing[3], marginBottom: spacing[1] },
+  item: { marginBottom: spacing[2] },
+  filters: { gap: spacing[2], marginBottom: spacing[2] },
+  chipRow: { gap: spacing[2] },
+  empty: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center', paddingVertical: spacing[8] },
+  standings: { gap: spacing[3] },
   rankingCard: {
-    backgroundColor: a.backgroundSurface, borderRadius: 14, borderWidth: 1,
-    borderColor: a.warning, padding: 12, gap: 4,
+    backgroundColor: a.backgroundSurface, borderRadius: radius[4], borderWidth: 1,
+    borderColor: a.warning, padding: spacing[3], gap: spacing[1],
   },
-  rankingTitle: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.warning, marginBottom: 4 },
-  rankingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
-  rankingRank: { width: 26, fontSize: 15, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
-  rankingName: { flex: 1, fontSize: 15, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  rankingTitle: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.warning, marginBottom: spacing[1] },
+  rankingRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingVertical: spacing[1] },
+  rankingRank: { width: 26, fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary, textAlign: 'center' },
+  rankingName: { flex: 1, fontSize: font.body, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   bracketRound: {},
   backdrop: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.5)', justifyContent: 'flex-end' },
   sheet: {
-    backgroundColor: a.backgroundSurface, borderTopLeftRadius: 20, borderTopRightRadius: 20,
-    padding: 16, paddingBottom: 32, gap: 4,
+    ...readableWidth, maxHeight: '100%',
+    backgroundColor: a.backgroundSurface, borderTopLeftRadius: radius[5], borderTopRightRadius: radius[5],
+    padding: spacing[4], paddingBottom: spacing[8], gap: spacing[1],
   },
-  sheetTitle: { fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, marginBottom: 8, textTransform: 'uppercase' },
-  menuItem: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 8, borderRadius: 10 },
+  sheetBody: { flexGrow: 0 },
+  sheetBodyContent: { gap: spacing[1] },
+  sheetTitle: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, marginBottom: spacing[2], textTransform: 'uppercase' },
+  menuItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], paddingVertical: spacing[4], paddingHorizontal: spacing[2], borderRadius: radius[3] },
   menuItemPressed: { backgroundColor: a.backgroundElevated },
-  menuText: { fontSize: 16, fontFamily: 'Inter_500Medium', color: a.textPrimary },
+  menuText: { fontSize: font.headline, fontFamily: 'Inter_500Medium', color: a.textPrimary },
   menuDanger: { color: a.error },
 });

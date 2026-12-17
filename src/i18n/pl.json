@@ -452,7 +452,12 @@
       "clearAll": "Wyczyść wszystko",
       "tracedArrow": "Strzałka rysowana",
       "link": "🔗 Połącz",
-      "linkActive": "🔗 Grupa {{number}}"
+      "linkActive": "🔗 Grupa {{number}}",
+      "short": {
+        "move": "Przesuń",
+        "arrow": "Strzałka",
+        "pencil": "Ołówek"
+      }
     },
     "menu": "Menu",
     "loadPlay": "Wczytaj zagrywkę",
@@ -626,6 +631,11 @@
       "hint": "Fikcyjne drużyny, mecz i turniej do poznania aplikacji. Twoje własne dane pozostają nietknięte.",
       "confirmTitle": "Usunąć przykłady?",
       "confirmMessage": "Przykładowe drużyny, mecz i turniej zostaną usunięte. Twoje własne dane zostaną."
+    },
+    "feedback": {
+      "title": "Twoja opinia",
+      "rate": "Oceń aplikację i zaproponuj pomysł",
+      "hint": "Twoja ocena i pomysły są publikowane jako opinia w Google Play. Twórca je czyta i odpowiada."
     }
   },
   "scoring": {

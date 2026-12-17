@@ -12,8 +12,9 @@ import * as Haptics from 'expo-haptics';
 import type { PlayerPosition } from '../../models/tactical';
 import { clamp } from '../../features/tactical/positionUtils';
 import { getPlayerShortName } from '../../features/players/player-helpers';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius } from '../../theme/tokens';
 import { BallToken } from './BallToken';
+import { font } from '../../theme/typography';
 
 const TOKEN_RADIUS = 20;
 const WRAPPER_WIDTH = 64;
@@ -198,28 +199,28 @@ const styles = StyleSheet.create({
     right: -4,
     width: 14,
     height: 14,
-    borderRadius: 7,
+    borderRadius: radius[2],
     backgroundColor: '#E63946',
     alignItems: 'center',
     justifyContent: 'center',
   },
   liberoBadgeText: {
     color: '#fff',
-    fontSize: 10,
+    fontSize: 10, // glyph badge: 11 pt does not fit in the 14 px circle
     fontFamily: 'Inter_700Bold',
   },
   label: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_700Bold',
     textAlign: 'center',
   },
   nameLabel: {
     color: '#8B949E',
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     textAlign: 'center',
     width: WRAPPER_WIDTH,
-    marginTop: 2,
+    marginTop: spacing.half,
   },
 });

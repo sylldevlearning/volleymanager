@@ -2,6 +2,8 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from '../ui/Text';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 interface ProgressBarProps {
   value: number;   // 0-100
@@ -47,37 +49,37 @@ export function ProgressBar({ value, total, count, label, showLabel = true }: Pr
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
-  container: { marginVertical: 4 },
+  container: { marginVertical: spacing[1] },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    marginBottom: spacing[1],
   },
   label: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
   pct: {
-    fontSize: 12,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
   },
   track: {
     height: 8,
     backgroundColor: a.backgroundElevated,
-    borderRadius: 4,
+    borderRadius: radius[1],
     overflow: 'hidden',
   },
   bar: {
     height: '100%',
-    borderRadius: 4,
+    borderRadius: radius[1],
   },
   sub: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
-    marginTop: 3,
+    marginTop: spacing.half,
   },
 });

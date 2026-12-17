@@ -30,7 +30,7 @@ const TIGHT: Record<string, number> = {
   'referee.attribution.attackFault': 16,
   'referee.attribution.blockFault': 16,
   'referee.attribution.defenseFault': 16,
-  // Tactical board toolbar (small text under an icon)
+  // Tactical board: match actions (⋮ menu since 1.3)
   'tactical.syncFromMatch': 20,
   'tactical.apply.button': 20,
   // Bottom tabs, tournament tabs
@@ -68,8 +68,13 @@ describe('long languages do not overflow the buttons', () => {
   it('and if a phone font is bigger, those buttons stay on one line and shrink', () => {
     const read = (p: string) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
     const FIT = 'numberOfLines={1} adjustsFontSizeToFit';
-    expect(read('app/match/[id]/arbitrage.tsx').split(FIT).length - 1).toBeGreaterThanOrEqual(5);
-    expect(read('src/components/tactical/ToolBar.tsx').split(FIT).length - 1).toBe(2);
+    // Arbitrage: every tight label (each written once since the landscape layout, 1.3 §2.3 A)
+    const arbitrage = read('app/match/[id]/arbitrage.tsx');
+    for (const label of ["{t('match.sets')}", "{t('match.substitution')}", "{t('sanction.button')}", '{label}']) {
+      expect(arbitrage).toContain(`${FIT} minimumFontScale={0.85}>${label}</Text>`);
+    }
+    // Tactical toolbar: short labels (tactical.tools.short.*) on one line — see tactical-toolbar.test.ts
+    expect(read('src/components/tactical/ToolBar.tsx')).toContain('numberOfLines={1}');
     expect(read('app/match/[id]/referee.tsx')).toContain(FIT);
     expect(read('src/components/tournament/MatchRow.tsx')).toContain(FIT);
     expect(read('src/components/tournament/StandingsTableView.tsx')).toContain(FIT);

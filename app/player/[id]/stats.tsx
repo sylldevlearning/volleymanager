@@ -12,6 +12,9 @@ import { RadarChart } from '../../../src/components/stats/RadarChart';
 import { LineChart } from '../../../src/components/charts/LineChart';
 import { StatCard } from '../../../src/components/charts/StatCard';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
+import { Section } from '../../../src/components/ui/Section';
 
 type EvolutionKey = 'attack' | 'reception' | 'serve' | 'defense';
 
@@ -49,7 +52,7 @@ export default function PlayerCareerScreen() {
 
   if (!career || career.matchCount === 0) {
     return (
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
             <ArrowLeft size={22} color={colors.textSecondary} />
@@ -97,7 +100,7 @@ export default function PlayerCareerScreen() {
   }));
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
           <ArrowLeft size={22} color={colors.textSecondary} />
@@ -120,18 +123,16 @@ export default function PlayerCareerScreen() {
 
         {/* Radar */}
         {hasRadarData && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.career.averages')}</Text>
+          <Section title={t('stats.career.averages')}>
             <View style={styles.radarWrap}>
               <RadarChart metrics={radarMetrics} size={200} color={colors.accentSecondary} />
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Evolution line chart */}
         {lineData.length >= 2 && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('stats.career.evolution')}</Text>
+          <Section title={t('stats.career.evolution')}>
             <View style={styles.toggleRow}>
               {evolutionKeys.map(({ key, label }) => (
                 <Pressable
@@ -150,12 +151,11 @@ export default function PlayerCareerScreen() {
             <View style={styles.lineWrap}>
               <LineChart data={lineData} color={colors.accentSecondary} height={120} />
             </View>
-          </View>
+          </Section>
         )}
 
         {/* Records */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('stats.career.records')}</Text>
+        <Section title={t('stats.career.records')}>
           <RecordRow
             label={t('stats.career.mostKills')}
             value={career.records.mostKills.value}
@@ -178,11 +178,10 @@ export default function PlayerCareerScreen() {
             suffix="%"
             date={career.records.worstEfficiency.matchDate}
           />
-        </View>
+        </Section>
 
         {/* Match history */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('stats.career.matchHistory')}</Text>
+        <Section title={t('stats.career.matchHistory')}>
           {career.history.map((h) => (
             <Pressable
               key={h.matchId}
@@ -204,7 +203,7 @@ export default function PlayerCareerScreen() {
               </View>
             </Pressable>
           ))}
-        </View>
+        </Section>
       </ScrollView>
     </SafeAreaView>
   );
@@ -242,48 +241,31 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    gap: spacing[3],
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  backBtn: { padding: 4 },
+  backBtn: { padding: spacing[1] },
   headerInfo: { flex: 1 },
-  headerTitle: { fontSize: 17, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  headerSub: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: 2 },
-  scroll: { padding: 16, gap: 14, paddingBottom: 40 },
-  summaryRow: { flexDirection: 'row', gap: 10 },
-  section: {
-    backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    overflow: 'hidden',
-  },
-  sectionTitle: {
-    fontSize: 11,
-    fontFamily: 'Inter_700Bold',
-    color: a.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    padding: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
-  radarWrap: { alignItems: 'center', paddingVertical: 12 },
+  headerTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  headerSub: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing.half },
+  scroll: { ...readableWidth, padding: spacing[4], gap: spacing[3], paddingBottom: spacing[10] },
+  summaryRow: { flexDirection: 'row', gap: spacing[2] },
+  radarWrap: { alignItems: 'center', paddingVertical: spacing[3] },
   toggleRow: {
     flexDirection: 'row',
-    gap: 6,
+    gap: spacing[1],
     flexWrap: 'wrap',
-    padding: 12,
+    padding: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   toggleChip: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 16,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[1],
+    borderRadius: radius[4],
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: 'transparent',
@@ -292,37 +274,37 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     borderColor: a.accentSecondary,
     backgroundColor: `${a.accentSecondary}20`,
   },
-  toggleLabel: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  toggleLabel: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   toggleLabelActive: { color: a.accentSecondary },
-  lineWrap: { paddingHorizontal: 4, paddingVertical: 8 },
+  lineWrap: { paddingHorizontal: spacing[1], paddingVertical: spacing[2] },
   recordRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  recordLabel: { flex: 1, fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  recordRight: { alignItems: 'flex-end', gap: 2 },
-  recordValue: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  recordDate: { fontSize: 10, fontFamily: 'Inter_400Regular', color: a.textMuted },
+  recordLabel: { flex: 1, fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  recordRight: { alignItems: 'flex-end', gap: spacing.half },
+  recordValue: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  recordDate: { fontSize: font.caption, fontFamily: 'Inter_400Regular', color: a.textMuted },
   historyRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: spacing[4],
+    paddingVertical: spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
   historyRowPressed: { opacity: 0.7 },
-  historyLeft: { gap: 2 },
-  historyDate: { fontSize: 12, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  historyOpponent: { fontSize: 12, fontFamily: 'Inter_400Regular', color: a.textSecondary },
-  historyRight: { alignItems: 'flex-end', gap: 2 },
-  historyPoints: { fontSize: 14, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  historyEff: { fontSize: 12, fontFamily: 'Inter_500Medium', color: a.textMuted },
+  historyLeft: { gap: spacing.half },
+  historyDate: { fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  historyOpponent: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  historyRight: { alignItems: 'flex-end', gap: spacing.half },
+  historyPoints: { fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  historyEff: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textMuted },
   emptyText: { color: a.textMuted, fontFamily: 'Inter_400Regular', textAlign: 'center' },
 });

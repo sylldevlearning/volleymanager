@@ -1,19 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../ui/Text';
+import { KeyboardAvoider } from '../ui/KeyboardAvoider';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { palette } from '../../theme/tokens';
+import { palette, spacing, radius, CONTENT_MAX_WIDTH } from '../../theme/tokens';
 import type { PlayerPosition } from '../../models/tactical';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { Button } from '../ui/Button';
+import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
 const JERSEY_COLORS = [
   '#1D4ED8',
@@ -77,7 +81,7 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
   const headerColor = player.customColor ?? (player.isLibero ? '#FBBF24' : teamColor);
 
   return (
-    <Modal
+    <Modal supportedOrientations={MODAL_ORIENTATIONS}
       visible={visible}
       animationType="slide"
       transparent
@@ -86,10 +90,7 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
     >
       <View style={styles.overlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.kav}
-        >
+        <KeyboardAvoider fill={false} style={styles.kav}>
           <View style={[styles.sheet, { paddingBottom: (Platform.OS === 'ios' ? 32 : 20) + insets.bottom }]}>
             <View style={styles.handle} />
 
@@ -101,6 +102,8 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
               </Pressable>
             </View>
 
+            {/* Landscape phone: 360 dp high, the content scrolls under the header */}
+            <ScrollView style={styles.body} keyboardShouldPersistTaps="handled">
             <View style={styles.fields}>
               <View style={styles.fieldNumber}>
                 <Text style={styles.fieldLabel}>{t('player.numberOnly')}</Text>
@@ -177,15 +180,10 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
 
             {!!error && <Text style={styles.error}>{error}</Text>}
 
-            <Pressable
-              style={({ pressed }) => [styles.saveBtn, pressed && styles.saveBtnPressed]}
-              onPress={handleSave}
-              accessibilityRole="button"
-            >
-              <Text style={styles.saveBtnText}>{t('common.save')}</Text>
-            </Pressable>
+            <Button label={t('common.save')} onPress={handleSave} style={styles.saveBtn} />
+            </ScrollView>
           </View>
-        </KeyboardAvoidingView>
+        </KeyboardAvoider>
       </View>
     </Modal>
   );
@@ -199,11 +197,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  kav: { width: '100%' },
+  kav: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, maxHeight: '100%', alignSelf: 'center' },
+  body: { flexGrow: 0 },
   sheet: {
+    flexShrink: 1,
     backgroundColor: a.backgroundSurface,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: radius[5],
+    borderTopRightRadius: radius[5],
     paddingBottom: Platform.OS === 'ios' ? 32 : 20,
     borderTopWidth: 1,
     borderColor: a.backgroundElevated,
@@ -211,66 +211,66 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   handle: {
     width: 40,
     height: 4,
-    borderRadius: 2,
+    borderRadius: radius[1],
     backgroundColor: a.backgroundHover,
     alignSelf: 'center',
-    marginTop: 10,
-    marginBottom: 4,
+    marginTop: spacing[2],
+    marginBottom: spacing[1],
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    gap: 10,
+    paddingHorizontal: spacing[5],
+    paddingVertical: spacing[3],
+    gap: spacing[2],
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
   },
-  headerDot: { width: 10, height: 10, borderRadius: 5 },
-  title: { flex: 1, fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  closeBtn: { padding: 4 },
+  headerDot: { width: 10, height: 10, borderRadius: radius[2] },
+  title: { flex: 1, fontSize: font.body, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  closeBtn: { padding: spacing[1] },
   fields: {
     flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 8,
+    gap: spacing[3],
+    paddingHorizontal: spacing[5],
+    paddingTop: spacing[4],
+    paddingBottom: spacing[2],
   },
   fieldNumber: { width: 72 },
   fieldName: { flex: 1 },
   fieldLabel: {
-    fontSize: 11,
+    fontSize: font.caption,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 6,
+    marginBottom: spacing[1],
   },
   input: {
     backgroundColor: a.backgroundElevated,
     borderWidth: 1,
     borderColor: a.backgroundHover,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 11,
-    fontSize: 15,
+    borderRadius: radius[3],
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[3],
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textPrimary,
   },
   inputNumber: {
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: font.title,
     fontFamily: 'Inter_700Bold',
   },
   // Colour picker
   colorSection: {
-    paddingHorizontal: 20,
-    paddingBottom: 12,
+    paddingHorizontal: spacing[5],
+    paddingBottom: spacing[3],
   },
   colorRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: spacing[2],
   },
   colorSwatch: {
     width: SWATCH_SIZE,
@@ -294,7 +294,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   colorSwatchInner: {
     width: 14,
     height: 14,
-    borderRadius: 7,
+    borderRadius: radius[2],
   },
   resetX: {
     position: 'absolute',
@@ -302,35 +302,26 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     right: 1,
     width: 13,
     height: 13,
-    borderRadius: 6,
+    borderRadius: radius[2],
     backgroundColor: a.backgroundSurface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   resetXText: {
-    fontSize: 8,
+    fontSize: 8, // glyph badge: "×" in a 13 px button
     color: a.textSecondary,
     lineHeight: 10,
   },
   checkmark: {
-    fontSize: 14,
+    fontSize: font.label,
     fontFamily: 'Inter_700Bold',
   },
   error: {
-    fontSize: 12,
+    fontSize: font.caption,
     fontFamily: 'Inter_400Regular',
     color: a.error,
-    paddingHorizontal: 20,
-    marginBottom: 4,
+    paddingHorizontal: spacing[5],
+    marginBottom: spacing[1],
   },
-  saveBtn: {
-    marginHorizontal: 20,
-    marginTop: 8,
-    backgroundColor: a.fill,
-    paddingVertical: 14,
-    borderRadius: 14,
-    alignItems: 'center',
-  },
-  saveBtnPressed: { opacity: 0.85 },
-  saveBtnText: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.onFill },
+  saveBtn: { marginHorizontal: spacing[5], marginTop: spacing[2] },
 });

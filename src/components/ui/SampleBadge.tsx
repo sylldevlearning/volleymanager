@@ -2,6 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Text } from './Text';
 import { useThemedStyles, type AppTheme } from '../../theme/useAppTheme';
+import { font } from '../../theme/typography';
+import { spacing, radius } from '../../theme/tokens';
 
 /** « Exemple »: marks sample teams, matches and tournaments. */
 export function SampleBadge() {
@@ -17,12 +19,12 @@ export function SampleBadge() {
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   badge: {
     alignSelf: 'flex-start',
-    borderRadius: 6,
+    borderRadius: radius[2],
     borderWidth: 1,
     borderColor: a.accentSecondary + '66',
     backgroundColor: a.accentSecondary + '1A',
-    paddingHorizontal: 6,
-    paddingVertical: 1,
+    paddingHorizontal: spacing[2],
+    paddingVertical: spacing.half,
   },
-  text: { fontSize: 10, fontFamily: 'Inter_600SemiBold', color: a.accentSecondary, textTransform: 'uppercase', letterSpacing: 0.4 },
+  text: { fontSize: font.caption, fontFamily: 'Inter_600SemiBold', color: a.accentSecondary, textTransform: 'uppercase', letterSpacing: 0.4 },
 });

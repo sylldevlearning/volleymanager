@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, Pressable } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../../../src/components/ui/Text';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Trophy, BarChart2 } from 'lucide-react-native';
+import { Trophy, BarChart2, Home } from 'lucide-react-native';
 
 import { getMatchById, getSetsForMatch } from '../../../src/services/matchService';
 import { getTeamById } from '../../../src/services/teamService';
@@ -28,12 +28,15 @@ import {
 } from '../../../src/features/match/summaryStats';
 import { getPlayerDisplayName } from '../../../src/features/players/player-helpers';
 import { RadarChart } from '../../../src/components/stats/RadarChart';
-import { palette } from '../../../src/theme/tokens';
+import { Button } from '../../../src/components/ui/Button';
+import { Section } from '../../../src/components/ui/Section';
+import { palette, spacing, radius, readableWidth } from '../../../src/theme/tokens';
 import { useInterstitialAd } from '../../../src/components/ads/useInterstitialAd';
 import { maybeRequestReview } from '../../../src/features/review/reviewPrompt';
 import { encodeResultQr, resultQrOf } from '../../../src/features/tournament/matchQr';
 import { ResultQrCard } from '../../../src/components/qr/ResultQrCard';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
+import { font } from '../../../src/theme/typography';
 
 export default function SummaryScreen() {
   const colors = useAppTheme();
@@ -134,52 +137,66 @@ export default function SummaryScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll}>
-        {winner && (
-          <View style={styles.winnerBanner}>
-            <Trophy size={28} color={colors.warning} />
-            <Text style={styles.winnerLabel}>{t('match.winner')}</Text>
-            <Text style={styles.winnerName}>{winner.name}</Text>
-          </View>
-        )}
-        {summary.stopped && (
-          <View style={styles.stoppedBanner}>
-            <Text style={styles.stoppedTitle}>{t('summary.stopped')}</Text>
-            <Text style={styles.stoppedHint}>{t('summary.stoppedHint')}</Text>
-          </View>
-        )}
-
         <View style={styles.scoreCard}>
-          <TeamScore name={homeTeam.name} color={homeTeam.color} sets={setsHome} />
-          <Text style={styles.vs}>-</Text>
-          <TeamScore name={awayTeam.name} color={palette.teamAway} sets={setsAway} />
+          {winner && (
+            <View style={styles.winnerRow}>
+              <Trophy size={18} color={colors.gold} />
+              <Text style={styles.winnerLabel}>{t('match.winner')}</Text>
+            </View>
+          )}
+          <View style={styles.scoreRow}>
+            <TeamScore name={homeTeam.name} color={homeColor} sets={setsHome} state={teamState(match.teamHomeId)} />
+            <Text style={styles.vs}>–</Text>
+            <TeamScore name={awayTeam.name} color={awayColor} sets={setsAway} state={teamState(match.teamAwayId)} />
+          </View>
+          {summary.sets.length > 0 && (
+            <View style={styles.setChips}>
+              {summary.sets.map((set) => {
+                const homeWon = set.scoreHome > set.scoreAway;
+                const awayWon = set.scoreAway > set.scoreHome;
+                return (
+                  <View key={set.id} style={[styles.setChip, set.stopped && styles.setChipStopped]}>
+                    <Text style={styles.setChipLabel} numberOfLines={1}>
+                      {t(set.stopped ? 'summary.setStopped' : 'summary.setNumber', { n: set.setNumber })}
+                    </Text>
+                    <Text style={styles.setChipScore}>
+                      <Text style={homeWon ? [styles.setChipWon, { color: homeColor }] : undefined}>{set.scoreHome}</Text>
+                      {' – '}
+                      <Text style={awayWon ? [styles.setChipWon, { color: awayColor }] : undefined}>{set.scoreAway}</Text>
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+          )}
         </View>
+
+        {summary.stopped && (
+          <Section>
+            <View style={styles.stoppedBody}>
+              <Text style={styles.stoppedTitle}>{t('summary.stopped')}</Text>
+              <Text style={styles.stoppedHint}>{t('summary.stoppedHint')}</Text>
+            </View>
+          </Section>
+        )}
 
         {resultQr && <ResultQrCard value={encodeResultQr(resultQr)} result={resultQr} />}
 
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('match.sets')}</Text>
-          {summary.sets.map((set) => (
-            <View key={set.id} style={styles.setRow}>
-              <Text style={styles.setNum}>
-                {t(set.stopped ? 'summary.setStopped' : 'summary.setNumber', { n: set.setNumber })}
-              </Text>
-              <Text style={styles.setScore}>{set.scoreHome} — {set.scoreAway}</Text>
+        <Section
+          title={t('summary.teamStats')}
+          right={
+            <View style={styles.legendRow}>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: homeColor }]} />
+                <Text style={styles.legendText} numberOfLines={1}>{homeTeam.name}</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: awayColor }]} />
+                <Text style={styles.legendText} numberOfLines={1}>{awayTeam.name}</Text>
+              </View>
             </View>
-          ))}
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('summary.teamStats')}</Text>
-          <View style={styles.legendRow}>
-            <View style={styles.legendItem}>
-              <View style={[styles.legendDot, { backgroundColor: homeColor }]} />
-              <Text style={styles.legendText} numberOfLines={1}>{homeTeam.name}</Text>
-            </View>
-            <View style={styles.legendItem}>
-              <View style={[styles.legendDot, { backgroundColor: awayColor }]} />
-              <Text style={styles.legendText} numberOfLines={1}>{awayTeam.name}</Text>
-            </View>
-          </View>
+          }
+        >
           {hasPlayerStats ? (
             <>
               {hasRadar && (
@@ -201,21 +218,18 @@ export default function SummaryScreen() {
           ) : (
             <Text style={styles.noStats}>{t('summary.noTeamStats')}</Text>
           )}
-        </View>
+        </Section>
 
-        <Pressable
-          style={({ pressed }) => [styles.statsDetailBtn, pressed && { opacity: 0.75 }]}
+        <Button
+          label={t('stats.detailed')}
+          variant="outline"
+          icon={<BarChart2 size={18} color={colors.textPrimary} />}
           onPress={() => router.push(`/match/${id}/stats` as never)}
-          accessibilityRole="button"
-        >
-          <BarChart2 size={18} color={colors.accentSecondary} />
-          <Text style={styles.statsDetailBtnText}>{t('stats.detailed')}</Text>
-        </Pressable>
+        />
 
         {hasPlayerStats && (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('summary.playerStats')}</Text>
-            <Text style={styles.ratesHint}>{t('summary.successRates')}</Text>
+          <Section title={t('summary.playerStats')} hint={t('summary.successRates')}>
+            <View style={styles.groupsGap} />
             {groups.map((group) => {
               const isHome = group.side === 'home';
               const teamColor = isHome ? homeColor : awayColor;
@@ -231,27 +245,34 @@ export default function SummaryScreen() {
                 </View>
               );
             })}
-          </View>
+          </Section>
         )}
 
-        <Pressable
-          style={({ pressed }) => [styles.backToMenuBtn, pressed && { opacity: 0.75 }]}
+        <Button
+          label={t('summary.backToMenu')}
+          icon={<Home size={20} color={colors.onFill} />}
+          size="lg"
           onPress={() => router.replace('/')}
-          accessibilityRole="button"
-        >
-          <Text style={styles.backToMenuText}>🏠  {t('summary.backToMenu')}</Text>
-        </Pressable>
+          style={styles.backToMenu}
+        />
       </ScrollView>
     </SafeAreaView>
   );
+
+  function teamState(teamId: string): TeamResult {
+    if (!winner) return 'none';
+    return winner.id === teamId ? 'won' : 'lost';
+  }
 }
 
-function TeamScore({ name, color, sets }: { name: string; color: string; sets: number }) {
+type TeamResult = 'won' | 'lost' | 'none';
+
+function TeamScore({ name, color, sets, state }: { name: string; color: string; sets: number; state: TeamResult }) {
   const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.teamScore}>
-      <Text style={styles.teamScoreName} numberOfLines={2}>{name}</Text>
-      <Text style={[styles.teamScoreSets, { color }]}>{sets}</Text>
+      <Text style={[styles.teamScoreName, state === 'won' && styles.teamScoreNameWon]} numberOfLines={2}>{name}</Text>
+      <Text style={[styles.teamScoreSets, { color }, state === 'lost' && styles.teamScoreLost]}>{sets}</Text>
     </View>
   );
 }
@@ -359,109 +380,74 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.background,
   },
   loadingText: { color: a.textSecondary, fontFamily: 'Inter_400Regular' },
-  scroll: { padding: 20, gap: 16 },
-  winnerBanner: {
-    backgroundColor: a.warning + '15',
-    borderWidth: 1,
-    borderColor: a.warning + '40',
-    borderRadius: 16,
-    padding: 20,
-    alignItems: 'center',
-    gap: 8,
-  },
+  scroll: { ...readableWidth, padding: spacing[5], gap: spacing[4] },
   winnerLabel: {
-    fontSize: 12,
-    fontFamily: 'Inter_600SemiBold',
-    color: a.textMuted,
+    fontSize: font.caption,
+    fontFamily: 'Inter_700Bold',
+    color: a.gold,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
-  winnerName: { fontSize: 22, fontFamily: 'Inter_700Bold', color: a.warning },
   scoreCard: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
+    padding: spacing[4],
+    gap: spacing[3],
   },
-  teamScore: { flex: 1, alignItems: 'center', gap: 6 },
+  winnerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing[2] },
+  scoreRow: { flexDirection: 'row', alignItems: 'center' },
+  teamScore: { flex: 1, alignItems: 'center', gap: spacing[1] },
   teamScoreName: {
-    fontSize: 14,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textSecondary,
     textAlign: 'center',
   },
-  teamScoreSets: { fontSize: 52, fontFamily: 'Inter_900Black', lineHeight: 56 },
-  vs: { fontSize: 20, fontFamily: 'Inter_500Medium', color: a.textMuted, marginHorizontal: 8 },
-  section: {
-    backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    overflow: 'hidden',
-  },
-  sectionTitle: {
-    fontSize: 12,
-    fontFamily: 'Inter_700Bold',
-    color: a.textMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-    padding: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
-  sectionHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-    paddingRight: 14,
-  },
-  legendRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 14, rowGap: 4, paddingHorizontal: 14, paddingBottom: 6 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '100%' },
-  subTitle: { fontSize: 12, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, paddingHorizontal: 14, paddingTop: 8, paddingBottom: 4 },
-  ratesHint: { fontSize: 11, fontFamily: 'Inter_400Regular', color: a.textMuted, paddingHorizontal: 14, marginTop: -6, paddingBottom: 6 },
-  teamGroupHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: a.backgroundElevated },
-  teamGroupName: { flex: 1, fontSize: 13, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  pointsTable: { paddingHorizontal: 14, paddingBottom: 12 },
-  pointsRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, gap: 8 },
-  pointsHead: { flex: 1, height: 4, borderRadius: 2 },
-  pointsKind: { flex: 1.3, fontSize: 13, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  pointsValue: { flex: 1, fontSize: 13, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
-  pointsTotalRow: { borderTopWidth: 1, borderTopColor: a.backgroundElevated, marginTop: 2 },
+  teamScoreNameWon: { fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  teamScoreLost: { opacity: 0.45 },
+  // fontSize 52: score figure, not text
+  teamScoreSets: { fontSize: 52, fontFamily: 'Inter_900Black', lineHeight: 56 }, // score figure
+  vs: { fontSize: font.title, fontFamily: 'Inter_500Medium', color: a.textMuted, marginHorizontal: spacing[2] },
+  legendRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing[3], rowGap: spacing[1], flexShrink: 1 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[1], maxWidth: '100%' },
+  subTitle: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, paddingHorizontal: spacing[4], paddingTop: spacing[2], paddingBottom: spacing[1] },
+  teamGroupHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing[2], paddingHorizontal: spacing[4], paddingVertical: spacing[2], backgroundColor: a.backgroundElevated },
+  teamGroupName: { flex: 1, fontSize: font.label, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  pointsTable: { paddingHorizontal: spacing[4], paddingBottom: spacing[3] },
+  pointsRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing[1], gap: spacing[2] },
+  pointsHead: { flex: 1, height: 4, borderRadius: radius[1] },
+  pointsKind: { flex: 1.3, fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  pointsValue: { flex: 1, fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textPrimary, textAlign: 'center' },
+  pointsTotalRow: { borderTopWidth: 1, borderTopColor: a.backgroundElevated, marginTop: spacing.half },
   pointsTotal: { fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  legendDot: { width: 8, height: 8, borderRadius: 4 },
-  legendText: { fontSize: 11, fontFamily: 'Inter_500Medium', color: a.textSecondary },
+  legendDot: { width: 8, height: 8, borderRadius: radius[1] },
+  legendText: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   noStats: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
-    padding: 14,
+    padding: spacing[4],
   },
-  stoppedBanner: {
-    backgroundColor: a.backgroundSurface,
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    borderRadius: 16,
-    padding: 20,
+  stoppedBody: { padding: spacing[4], alignItems: 'center', gap: spacing[1] },
+  setChips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing[2] },
+  setChip: {
+    minWidth: 72,
     alignItems: 'center',
-    gap: 6,
+    paddingVertical: spacing[1],
+    paddingHorizontal: spacing[2],
+    borderRadius: radius[2],
+    backgroundColor: a.backgroundElevated,
   },
-  stoppedTitle: { fontSize: 20, fontFamily: 'Inter_700Bold', color: a.textPrimary },
-  stoppedHint: { fontSize: 13, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center' },
-  setRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: a.backgroundElevated,
-  },
-  setNum: { fontSize: 14, fontFamily: 'Inter_500Medium', color: a.textSecondary },
-  setScore: { fontSize: 16, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  setChipStopped: { borderWidth: 1, borderStyle: 'dashed', borderColor: a.textMuted, backgroundColor: 'transparent' },
+  setChipLabel: { fontSize: font.caption, fontFamily: 'Inter_500Medium', color: a.textMuted },
+  setChipScore: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
+  setChipWon: { fontFamily: 'Inter_700Bold' },
+  groupsGap: { height: spacing[2] },
+  backToMenu: { marginTop: spacing[2] },
+  stoppedTitle: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  stoppedHint: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary, textAlign: 'center' },
   playerCard: {
     borderBottomWidth: 1,
     borderBottomColor: a.backgroundElevated,
@@ -469,57 +455,26 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   playerCardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    gap: 10,
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[4],
+    gap: spacing[2],
   },
-  playerTeamBar: { width: 3, height: 20, borderRadius: 2 },
-  playerStatName: { fontSize: 14, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
+  playerTeamBar: { width: 3, height: 20, borderRadius: radius[1] },
+  playerStatName: { fontSize: font.body, fontFamily: 'Inter_600SemiBold', color: a.textPrimary },
   playerCardBody: {
     alignItems: 'stretch',
-    paddingHorizontal: 14,
-    paddingBottom: 12,
-    gap: 12,
+    paddingHorizontal: spacing[4],
+    paddingBottom: spacing[3],
+    gap: spacing[3],
   },
   radarWrap: { alignItems: 'center', justifyContent: 'center' },
-  statGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 },
+  statGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing[2] },
   statCell: { minWidth: 48, alignItems: 'center' },
-  statCellValue: { fontSize: 18, fontFamily: 'Inter_700Bold', color: a.textPrimary },
+  statCellValue: { fontSize: font.headline, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   statCellLabel: {
-    fontSize: 10,
+    fontSize: font.caption,
     fontFamily: 'Inter_500Medium',
     color: a.textMuted,
-    marginTop: 2,
-  },
-  statsDetailBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: a.backgroundSurface,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: a.accentSecondary + '40',
-    paddingVertical: 14,
-  },
-  statsDetailBtnText: {
-    fontSize: 15,
-    fontFamily: 'Inter_600SemiBold',
-    color: a.accentSecondary,
-  },
-  backToMenuBtn: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: a.backgroundElevated,
-    paddingVertical: 18,
-    marginTop: 8,
-  },
-  backToMenuText: {
-    fontSize: 16,
-    fontFamily: 'Inter_700Bold',
-    color: a.textPrimary,
+    marginTop: spacing.half,
   },
 });

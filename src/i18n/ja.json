@@ -446,7 +446,12 @@
       "clearAll": "すべて消す",
       "tracedArrow": "手描き矢印",
       "link": "🔗 リンク",
-      "linkActive": "🔗 グループ {{number}}"
+      "linkActive": "🔗 グループ {{number}}",
+      "short": {
+        "move": "移動",
+        "arrow": "矢印",
+        "pencil": "ペン"
+      }
     },
     "menu": "メニュー",
     "loadPlay": "プレーを読み込む",
@@ -616,6 +621,11 @@
       "hint": "アプリを試すための架空のチーム、試合、大会です。あなた自身のデータには影響しません。",
       "confirmTitle": "サンプルを削除しますか？",
       "confirmMessage": "サンプルのチーム、試合、大会が削除されます。あなた自身のデータは残ります。"
+    },
+    "feedback": {
+      "title": "ご意見",
+      "rate": "アプリを評価してアイデアを送る",
+      "hint": "評価とアイデアは Google Play のレビューとして公開されます。開発者がすべて読んで返信します。"
     }
   },
   "scoring": {

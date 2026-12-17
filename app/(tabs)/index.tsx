@@ -15,10 +15,17 @@ import { AdBanner } from '../../src/components/ads/AdBanner';
 import { getInProgressAdHocMatch, updateMatchStatus } from '../../src/services/matchService';
 import { createQuickMatch } from '../../src/services/quickMatchService';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
+import { font } from '../../src/theme/typography';
+import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { useOrientation } from '../../src/hooks/useOrientation';
+import { homeHeaderPadding } from '../../src/features/layout/landscapeScreens';
 
 export default function HomeScreen() {
   const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
+  const { width, height } = useOrientation();
+  // Landscape: tighter header so Quick match shows without scrolling
+  const headerPadding = homeHeaderPadding({ width, height });
   const router = useRouter();
   const { t } = useTranslation();
   const [showTactical, setShowTactical] = useState(false);
@@ -69,11 +76,11 @@ export default function HomeScreen() {
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.background} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* Header */}
-        <View style={styles.header}>
+        <View style={[styles.header, { paddingTop: headerPadding, paddingBottom: headerPadding }]}>
           <Image source={BALL_IMG} style={styles.logo} resizeMode="contain" />
           <Text style={styles.title}>{t('home.title')}</Text>
           <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
-          <View style={styles.headerTooltip}>
+          <View style={[styles.headerTooltip, { top: headerPadding }]}>
             <InfoTooltip textKey="help.home" />
           </View>
         </View>
@@ -213,14 +220,14 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
     backgroundColor: a.background,
   },
-  scroll: {
-    paddingHorizontal: 20,
-    paddingBottom: 32,
+  scroll: { ...readableWidth,
+    paddingHorizontal: spacing[5],
+    paddingBottom: spacing[8],
   },
   header: {
     alignItems: 'center',
-    paddingTop: 32,
-    paddingBottom: 32,
+    paddingTop: spacing[8],
+    paddingBottom: spacing[8],
   },
   headerTooltip: {
     position: 'absolute',
@@ -230,30 +237,30 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   logo: {
     width: 72,
     height: 72,
-    marginBottom: 12,
+    marginBottom: spacing[3],
   },
   title: {
-    fontSize: 28,
+    fontSize: font.display,
     fontFamily: 'Inter_900Black',
     color: a.textPrimary,
     letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_400Regular',
     color: a.textSecondary,
-    marginTop: 6,
+    marginTop: spacing[1],
   },
   quickMatchButton: {
     backgroundColor: a.backgroundSurface,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 16,
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    marginBottom: 12,
+    marginBottom: spacing[3],
   },
   quickMatchButtonPressed: {
     opacity: 0.8,
@@ -264,25 +271,25 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   quickMatchTitle: {
     color: a.textPrimary,
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
-    marginBottom: 3,
+    marginBottom: spacing.half,
   },
   quickMatchDesc: {
     color: a.textSecondary,
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
   },
   ctaButton: {
     backgroundColor: a.backgroundSurface,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 16,
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   ctaButtonPressed: {
     opacity: 0.8,
@@ -293,19 +300,19 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   },
   ctaText: {
     color: a.textPrimary,
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
   },
   arbitrageButton: {
     backgroundColor: a.backgroundSurface,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 16,
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   arbitrageButtonPressed: {
     opacity: 0.8,
@@ -315,13 +322,13 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
   },
   arbitrageTitle: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
-    marginBottom: 3,
+    marginBottom: spacing.half,
   },
   arbitrageDesc: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textSecondary,
   },
@@ -329,12 +336,12 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: a.backgroundSurface,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    padding: 16,
-    borderRadius: 16,
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.success + '40',
-    marginBottom: 16,
+    marginBottom: spacing[4],
   },
   tacticalButtonPressed: {
     opacity: 0.8,
@@ -344,19 +351,19 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     flex: 1,
   },
   tacticalTitle: {
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_600SemiBold',
     color: a.textPrimary,
-    marginBottom: 3,
+    marginBottom: spacing.half,
   },
   tacticalDesc: {
-    fontSize: 13,
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textSecondary,
   },
   quickLinks: {
     backgroundColor: a.backgroundSurface,
-    borderRadius: 16,
+    borderRadius: radius[4],
     borderWidth: 1,
     borderColor: a.backgroundElevated,
     overflow: 'hidden',
@@ -364,27 +371,27 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   quickLink: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    gap: spacing[3],
+    paddingVertical: spacing[4],
+    paddingHorizontal: spacing[4],
   },
   quickLinkPressed: {
     backgroundColor: a.backgroundElevated,
   },
   quickLinkLabel: {
     flex: 1,
-    fontSize: 15,
+    fontSize: font.body,
     fontFamily: 'Inter_500Medium',
     color: a.textPrimary,
   },
   divider: {
     height: 1,
     backgroundColor: a.backgroundElevated,
-    marginLeft: 16,
+    marginLeft: spacing[4],
   },
-  footer: {
-    marginTop: 24,
-    fontSize: 12,
+  footer: { ...readableWidth,
+    marginTop: spacing[6],
+    fontSize: font.label,
     fontFamily: 'Inter_400Regular',
     color: a.textMuted,
     textAlign: 'center',
