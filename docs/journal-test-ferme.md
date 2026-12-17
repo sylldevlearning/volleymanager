@@ -23,7 +23,7 @@
 | Date | Version | versionCode | Contenu principal | État |
 |---|---|---|---|---|
 | 15/12/2026 | 1.2.7 | 18 | Première version de production (promue depuis l'Alpha), 177 pays/régions + reste du monde | Publiée le 15/12 |
-| 17/12/2026 | 1.3.0 | 19 | Nouveau design plus lisible (échelle de 6 tailles, `Button` commun, mode clair nettoyé), rotation libre sur tous les appareils, écrans de match en paysage (fenêtres en panneau latéral), autres écrans utilisables en paysage (défilement, largeur lisible, bords sûrs), champs toujours au-dessus du clavier, tableau tactique et planning tournoi en paysage, lien « Noter l'appli / proposer une idée » dans Réglages, ballon de l'accueil sans marque. EAS build `13600f6a` (AAB), submit `751e1eb1` sur la piste production en **brouillon** (100 %, tous les pays ciblés). Notes en 11 langues : `docs/release-notes/1.3.0.txt`. Avertissement console : pas de fichier de désobscurcissement (comme les versions précédentes). APK de test (build `1aac0dd9`) validé par le développeur le 17/12. | **Envoyée pour examen** le 17/12 (« Lancer le déploiement complet », 1 modification). Publication gérée désactivée : publiée automatiquement une fois acceptée. |
+| 17/12/2026 | 1.3.0 | 19 | Nouveau design plus lisible (échelle de 6 tailles, `Button` commun, mode clair nettoyé), rotation libre sur tous les appareils, écrans de match en paysage (fenêtres en panneau latéral), autres écrans utilisables en paysage (défilement, largeur lisible, bords sûrs), champs toujours au-dessus du clavier, tableau tactique et planning tournoi en paysage, lien « Noter l'appli / proposer une idée » dans Réglages, ballon de l'accueil sans marque. EAS build `13600f6a` (AAB), submit `751e1eb1` sur la piste production en **brouillon** (100 %, tous les pays ciblés). Notes en 11 langues : `docs/release-notes/1.3.0.txt`. Avertissement console : pas de fichier de désobscurcissement (comme les versions précédentes). APK de test (build `1aac0dd9`) validé par le développeur le 17/12. | Envoyée pour examen le 17/12, **publiée le 17/12** (« Mise à jour de l'appli publiée », 100 %, plus rien en attente). |
 
 ## Versions publiées en test fermé
 
@@ -53,6 +53,14 @@
 - Envoyé pour examen : 1.2.7 sur Alpha + Sécurité des données (+ déclaration Identifiant publicitaire).
 - Examen terminé le 14/12 : « Mise à jour de l'appli publiée », plus rien en attente. Bouton « Demander à publier en production » toujours actif. Aucun nouvel avis testeur depuis le 09/12.
 - Quand la pub reviendra : voir `docs/plans/1.2.7.md`.
+
+### 17/12/2026 soir (référence pour les prochains relevés)
+
+- **Publication** : 1.3.0 (19) publiée en production (notification « Mise à jour de l'appli publiée » du 17 déc.), déploiement 100 %, aucune modification en attente.
+- **Avis publics** : 0 (aucune note Google Play).
+- **Commentaires des testeurs** : aucun nouveau, le plus récent reste celui du 09/12 (Sal Syl, 5/5, 1.2.6).
+- **Statistiques (28 derniers jours vs 28 précédents)** : acquisitions d'appareils 13 (−7 %), premières ouvertures par appareil 3 (−40 %), appareils actifs par mois 6 (+20 %). Taux de plantages / ANR : pas encore de données.
+- **Notifications** : rien de nouveau hormis la publication (rappels « règles Google Play » du 14/12 et « taxes en Tanzanie » du 01/12, déjà connus). Bandeau compte : « Déclarez votre statut de professionnel d'ici février 2027 » (action requise, non faite).
 
 ## Testeurs de la piste Alpha
 
