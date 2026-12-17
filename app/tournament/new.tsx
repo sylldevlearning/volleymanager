@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../src/components/ui/KeyboardAvoider';
 import { Stack, useNavigation, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -28,7 +29,7 @@ import {
 import type { TournamentTemplate } from '../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -132,7 +133,7 @@ export default function NewTournamentScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen options={{ headerRight: () => <InfoTooltip textKey="help.tournamentWizard" /> }} />
       <View style={styles.progress}>
         <View style={styles.progressBar}>
@@ -143,7 +144,7 @@ export default function NewTournamentScreen() {
         </Text>
       </View>
 
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoider>
         <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           {step === 1 && (
             <DetailsStep state={state} onChange={update} templates={templates}
@@ -195,14 +196,13 @@ export default function NewTournamentScreen() {
             />
           </View>
         )}
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  flex: { flex: 1 },
   progress: { paddingHorizontal: spacing[4], paddingBottom: spacing[2], gap: spacing[2] },
   progressBar: { flexDirection: 'row', gap: spacing[1] },
   progressSegment: { flex: 1, height: 4, borderRadius: radius[1], backgroundColor: a.backgroundElevated },

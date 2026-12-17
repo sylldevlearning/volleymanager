@@ -12,7 +12,7 @@ import { getTournaments } from '../../src/services/tournamentService';
 import type { Tournament } from '../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 export default function TournamentListScreen() {
@@ -30,7 +30,7 @@ export default function TournamentListScreen() {
   }, []));
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen options={{ headerRight: () => <InfoTooltip textKey="help.tournaments" /> }} />
       {/* Referee side: quick match filled from the "QR du match" of a tournament run on another phone.
           Above the list, so it shows even with no tournament here. */}

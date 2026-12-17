@@ -23,7 +23,7 @@ import {
 import { finishedTeamIds, phaseStatuses, type PhaseInfo, type PhaseStatus } from '../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 import { MODAL_ORIENTATIONS } from '../../../src/hooks/useOrientation';
 
 type Tab = 'planning' | 'matches' | 'standings';
@@ -73,7 +73,7 @@ export default function TournamentScreen() {
       .sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0) || (a.court ?? 0) - (b.court ?? 0));
   }, [bundle, groups, phase, team, status]);
 
-  if (!bundle) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   const done = bundle.matches.filter((m) => m.status === 'validated').length;
   const openMatch = (matchId: string) => router.push(`/tournament/${id}/match/${matchId}`);
@@ -114,7 +114,7 @@ export default function TournamentScreen() {
   const finished = finishedTeamIds(bundle);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen
         options={{
           title: bundle?.tournament.name,
@@ -271,6 +271,8 @@ export default function TournamentScreen() {
         <Pressable style={styles.backdrop} onPress={() => setMenuOpen(false)}>
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>{t('tournament.view.menu')}</Text>
+            {/* 6 entries do not fit a phone turned sideways (360 dp): they scroll */}
+            <ScrollView style={styles.sheetBody} contentContainerStyle={styles.sheetBodyContent}>
             <MenuItem icon={<ScanQrCode size={20} color={colors.textPrimary} />} label={t('tournament.view.menuScanResult')}
               onPress={() => { setMenuOpen(false); router.push(`/tournament/${id}/scan-result`); }} />
             <MenuItem icon={<Share2 size={20} color={colors.textPrimary} />} label={t('tournament.view.menuExport')}
@@ -292,6 +294,7 @@ export default function TournamentScreen() {
               />
             )}
             <MenuItem icon={<Trash2 size={20} color={colors.error} />} label={t('tournament.view.menuDelete')} danger onPress={confirmDelete} />
+            </ScrollView>
           </View>
         </Pressable>
       </Modal>
@@ -378,9 +381,12 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   bracketRound: {},
   backdrop: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.5)', justifyContent: 'flex-end' },
   sheet: {
+    ...readableWidth, maxHeight: '100%',
     backgroundColor: a.backgroundSurface, borderTopLeftRadius: radius[5], borderTopRightRadius: radius[5],
     padding: spacing[4], paddingBottom: spacing[8], gap: spacing[1],
   },
+  sheetBody: { flexGrow: 0 },
+  sheetBodyContent: { gap: spacing[1] },
   sheetTitle: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary, marginBottom: spacing[2], textTransform: 'uppercase' },
   menuItem: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], paddingVertical: spacing[4], paddingHorizontal: spacing[2], borderRadius: radius[3] },
   menuItemPressed: { backgroundColor: a.backgroundElevated },

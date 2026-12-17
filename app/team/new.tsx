@@ -7,11 +7,12 @@ import {
   Alert,
 } from 'react-native';
 import { Text, TextInput } from '../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../src/components/ui/KeyboardAvoider';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { createTeam } from '../../src/services/teamService';
-import { jerseyColors, spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { jerseyColors, spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { Button } from '../../src/components/ui/Button';
@@ -50,8 +51,9 @@ export default function NewTeamScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
+      <KeyboardAvoider>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <FormField label={t('team.name')} required>
           <TextInput
             style={styles.input}
@@ -95,6 +97,7 @@ export default function NewTeamScreen() {
 
         <Button label={t('common.save')} onPress={handleSave} loading={loading} size="lg" style={styles.saveButton} />
       </ScrollView>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getTournamentBundle, type TournamentBundle } from '../../../src/services/tournamentService';
 import { levelsSummary } from '../../../src/features/tournament/phases';
-import { palette, spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
 
@@ -30,7 +30,7 @@ export default function TournamentLevelsScreen() {
   const levels = bundle ? levelsSummary(bundle, t) : null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       {bundle && (
         <ScrollView contentContainerStyle={styles.scroll}>
           {!levels && <Text style={styles.hint}>{t('tournament.levels.pending')}</Text>}

@@ -12,7 +12,7 @@ import type { Team } from '../../src/models/team';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 
 interface TeamWithCount {
   team: Team;
@@ -43,7 +43,7 @@ export default function TeamsScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <View style={styles.topBar}>
         <InfoTooltip textKey="help.teams" />
       </View>

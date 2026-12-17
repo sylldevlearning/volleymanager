@@ -17,10 +17,15 @@ import { createQuickMatch } from '../../src/services/quickMatchService';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { useOrientation } from '../../src/hooks/useOrientation';
+import { homeHeaderPadding } from '../../src/features/layout/landscapeScreens';
 
 export default function HomeScreen() {
   const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
+  const { width, height } = useOrientation();
+  // Landscape: tighter header so Quick match shows without scrolling
+  const headerPadding = homeHeaderPadding({ width, height });
   const router = useRouter();
   const { t } = useTranslation();
   const [showTactical, setShowTactical] = useState(false);
@@ -71,11 +76,11 @@ export default function HomeScreen() {
       <StatusBar barStyle={colors.statusBar} backgroundColor={colors.background} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* Header */}
-        <View style={styles.header}>
+        <View style={[styles.header, { paddingTop: headerPadding, paddingBottom: headerPadding }]}>
           <Image source={BALL_IMG} style={styles.logo} resizeMode="contain" />
           <Text style={styles.title}>{t('home.title')}</Text>
           <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
-          <View style={styles.headerTooltip}>
+          <View style={[styles.headerTooltip, { top: headerPadding }]}>
             <InfoTooltip textKey="help.home" />
           </View>
         </View>

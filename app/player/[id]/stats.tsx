@@ -13,7 +13,7 @@ import { LineChart } from '../../../src/components/charts/LineChart';
 import { StatCard } from '../../../src/components/charts/StatCard';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 import { Section } from '../../../src/components/ui/Section';
 
 type EvolutionKey = 'attack' | 'reception' | 'serve' | 'defense';
@@ -52,7 +52,7 @@ export default function PlayerCareerScreen() {
 
   if (!career || career.matchCount === 0) {
     return (
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
             <ArrowLeft size={22} color={colors.textSecondary} />
@@ -100,7 +100,7 @@ export default function PlayerCareerScreen() {
   }));
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
           <ArrowLeft size={22} color={colors.textSecondary} />

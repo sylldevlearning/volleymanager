@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../ui/Text';
+import { KeyboardAvoider } from '../ui/KeyboardAvoider';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { palette, spacing, radius } from '../../theme/tokens';
+import { palette, spacing, radius, CONTENT_MAX_WIDTH } from '../../theme/tokens';
 import type { PlayerPosition } from '../../models/tactical';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
@@ -89,10 +90,7 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
     >
       <View style={styles.overlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.kav}
-        >
+        <KeyboardAvoider fill={false} style={styles.kav}>
           <View style={[styles.sheet, { paddingBottom: (Platform.OS === 'ios' ? 32 : 20) + insets.bottom }]}>
             <View style={styles.handle} />
 
@@ -104,6 +102,8 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
               </Pressable>
             </View>
 
+            {/* Landscape phone: 360 dp high, the content scrolls under the header */}
+            <ScrollView style={styles.body} keyboardShouldPersistTaps="handled">
             <View style={styles.fields}>
               <View style={styles.fieldNumber}>
                 <Text style={styles.fieldLabel}>{t('player.numberOnly')}</Text>
@@ -181,8 +181,9 @@ export function PlayerEditSheet({ visible, player, onClose, onSave }: PlayerEdit
             {!!error && <Text style={styles.error}>{error}</Text>}
 
             <Button label={t('common.save')} onPress={handleSave} style={styles.saveBtn} />
+            </ScrollView>
           </View>
-        </KeyboardAvoidingView>
+        </KeyboardAvoider>
       </View>
     </Modal>
   );
@@ -196,8 +197,10 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  kav: { width: '100%' },
+  kav: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, maxHeight: '100%', alignSelf: 'center' },
+  body: { flexGrow: 0 },
   sheet: {
+    flexShrink: 1,
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[5],
     borderTopRightRadius: radius[5],

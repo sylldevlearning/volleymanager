@@ -83,3 +83,12 @@ export const radius = {
  */
 export const CONTENT_MAX_WIDTH = 720;
 export const readableWidth = { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' } as const;
+
+/**
+ * Safe-area edges of a screen under a navigation header (docs/plans/1.3.md §2.3 bis).
+ * The header covers the top; left and right matter once the phone is turned
+ * sideways (3-button navigation bar or camera cut-out on one side).
+ */
+export const SCREEN_EDGES = ['bottom', 'left', 'right'] as const;
+/** Same, for immersive screens without a navigation header */
+export const SCREEN_EDGES_IMMERSIVE = ['top', 'bottom', 'left', 'right'] as const;

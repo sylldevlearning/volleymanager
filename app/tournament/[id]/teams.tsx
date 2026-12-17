@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '../../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../../src/components/ui/KeyboardAvoider';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,7 +10,7 @@ import type { TournamentTeam } from '../../../src/models/tournament';
 import { finishedTeamIds } from '../../../src/features/tournament/phases';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 
 /** Rename the teams of a tournament — saved when leaving the field. */
 export default function TournamentTeamsScreen() {
@@ -54,7 +55,8 @@ export default function TournamentTeamsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
+      <KeyboardAvoider>
       <FlatList
         data={teams}
         keyExtractor={(x) => x.id}
@@ -82,6 +84,7 @@ export default function TournamentTeamsScreen() {
           </View>
         )}
       />
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }

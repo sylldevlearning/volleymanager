@@ -21,7 +21,7 @@ import { useResponsive } from '../../../src/hooks/useResponsive';
 import { InfoTooltip } from '../../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES_IMMERSIVE } from '../../../src/theme/tokens';
 
 interface StatAction {
   type: StatEventType;
@@ -169,7 +169,7 @@ export default function CoachScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES_IMMERSIVE}>
       {/* Header */}
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
@@ -195,6 +195,7 @@ export default function CoachScreen() {
         horizontal
         data={players}
         keyExtractor={(p) => p.id}
+        style={styles.playerStrip}
         contentContainerStyle={styles.playerList}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => {
@@ -270,6 +271,9 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   statsBtn: { padding: spacing[2] },
   headerTitle: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   headerSubtitle: { fontSize: font.label, fontFamily: 'Inter_400Regular', color: a.textSecondary },
+  // A horizontal list grows by default: keep it to the chips' height so the
+  // stat buttons get the rest (360 dp in landscape)
+  playerStrip: { flexGrow: 0 },
   playerList: { paddingHorizontal: spacing[3], paddingVertical: spacing[3], gap: spacing[2] },
   playerChip: {
     paddingHorizontal: spacing[4],
@@ -286,7 +290,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
   playerChipNumActive: { color: a.color },
   playerChipName: { fontSize: font.label, fontFamily: 'Inter_500Medium', color: a.textSecondary },
   playerChipNameActive: { color: a.textPrimary },
-  statsScroll: { padding: spacing[4], gap: spacing[4] },
+  statsScroll: { ...readableWidth, padding: spacing[4], gap: spacing[4] },
   statsScrollTablet: { paddingHorizontal: spacing[8] },
   category: {
     backgroundColor: a.backgroundSurface,

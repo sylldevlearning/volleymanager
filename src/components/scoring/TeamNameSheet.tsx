@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../ui/Text';
+import { KeyboardAvoider } from '../ui/KeyboardAvoider';
 import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { normalizeTeamName, TEAM_NAME_MAX_LENGTH } from '../../features/match/teamRename';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
-import { spacing, radius } from '../../theme/tokens';
+import { spacing, radius, CONTENT_MAX_WIDTH } from '../../theme/tokens';
 import { Button } from '../ui/Button';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
@@ -57,7 +57,7 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
     <Modal supportedOrientations={MODAL_ORIENTATIONS} visible={visible} animationType="slide" transparent onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.overlay}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('common.close')} />
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.kav}>
+        <KeyboardAvoider fill={false} style={styles.kav}>
           <View style={[styles.sheet, { paddingBottom: spacing[8] + insets.bottom }]}>
             <View style={styles.header}>
               <View style={[styles.headerDot, { backgroundColor: teamColor }]} />
@@ -72,6 +72,7 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
               </Pressable>
             </View>
 
+            <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
             <TextInput
               style={styles.input}
               value={value}
@@ -94,8 +95,9 @@ export function TeamNameSheet({ visible, name, teamColor, onClose, onSave }: Tea
               <Button label={t('common.cancel')} variant="outline" onPress={onClose} style={styles.button} />
               <Button label={t('common.save')} onPress={handleSave} style={styles.button} />
             </View>
+            </ScrollView>
           </View>
-        </KeyboardAvoidingView>
+        </KeyboardAvoider>
       </View>
     </Modal>
   );
@@ -107,8 +109,11 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  kav: { width: '100%' },
+  kav: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, maxHeight: '100%', alignSelf: 'center' },
+  body: { flexGrow: 0 },
+  bodyContent: { gap: spacing[4] },
   sheet: {
+    flexShrink: 1,
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[5],
     borderTopRightRadius: radius[5],

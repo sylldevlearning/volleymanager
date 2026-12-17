@@ -4,18 +4,20 @@ import {
   FlatList,
   Modal,
   Pressable,
+  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../ui/Text';
+import { KeyboardAvoider } from '../ui/KeyboardAvoider';
 import { useTranslation } from 'react-i18next';
 import { getAllPlays, savePlay, updatePlay, deletePlay } from '../../features/tactical/tacticalService';
 import type { TacticalPlay, PlayerPosition, Arrow, TacticalCategory } from '../../models/tactical';
 import type { MatchFormat } from '../../models/match';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { font } from '../../theme/typography';
-import { spacing, radius } from '../../theme/tokens';
+import { spacing, radius, readableWidth } from '../../theme/tokens';
 import { Button } from '../ui/Button';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
 
@@ -136,6 +138,8 @@ export function PlaybookSheet({
       animationType="slide"
       onRequestClose={onClose}
     >
+      {/* The name field stays above the keyboard; the sheet shrinks and scrolls on a 360 dp phone */}
+      <KeyboardAvoider>
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={[styles.sheet, { paddingBottom: spacing[8] + insets.bottom }]}>
         <View style={styles.handle} />
@@ -159,7 +163,7 @@ export function PlaybookSheet({
         </View>
 
         {mode === 'save' ? (
-          <View style={styles.saveForm}>
+          <ScrollView style={styles.saveScroll} contentContainerStyle={styles.saveForm} keyboardShouldPersistTaps="handled">
             <TextInput
               style={styles.input}
               value={saveName}
@@ -191,7 +195,7 @@ export function PlaybookSheet({
               disabled={!saveName.trim()}
               loading={saving}
             />
-          </View>
+          </ScrollView>
         ) : (
           <FlatList
             data={[]}
@@ -223,6 +227,7 @@ export function PlaybookSheet({
           />
         )}
       </View>
+      </KeyboardAvoider>
     </Modal>
   );
 }
@@ -315,6 +320,8 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   sheet: {
+    ...readableWidth,
+    flexShrink: 1,
     backgroundColor: a.backgroundSurface,
     borderTopLeftRadius: radius[6],
     borderTopRightRadius: radius[6],
@@ -373,6 +380,7 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     textAlign: 'center',
     paddingVertical: spacing[6],
   },
+  saveScroll: { flexGrow: 0 },
   saveForm: { gap: spacing[3] },
   input: {
     backgroundColor: a.backgroundElevated,

@@ -15,7 +15,7 @@ import { showFinished } from '../../../src/components/tournament/showFinished';
 import { onTournamentResultSaved } from '../../../src/features/review/reviewPrompt';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 
 /** Organiser: scans the referee's result QR, checks it, then records it like a typed score. */
 export default function ScanResultScreen() {
@@ -101,11 +101,11 @@ export default function ScanResultScreen() {
     );
   }
 
-  if (!bundle) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   if (!result && !error) {
     return (
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
         <QrScanner aim={t('scanResult.aim')} onScan={handleScan} active />
       </SafeAreaView>
     );
@@ -114,7 +114,7 @@ export default function ScanResultScreen() {
   const winner = evaluation?.ok && ready ? (evaluation.summary.winner === 'home' ? ready.home : ready.away) : null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll}>
         {shownError && (
           <View style={styles.errorBox}>

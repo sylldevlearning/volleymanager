@@ -6,8 +6,10 @@ import {
   Pressable,
   Alert,
   Modal,
+  ScrollView,
 } from 'react-native';
 import { Text, TextInput } from '../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../src/components/ui/KeyboardAvoider';
 import { Stack, useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Plus, Trash2, X, BarChart2, ScanLine } from 'lucide-react-native';
@@ -22,7 +24,7 @@ import { ScannerSheet } from '../../src/features/scanner/ScannerSheet';
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
 
@@ -75,7 +77,7 @@ export default function TeamDetailScreen() {
   if (!team) return null;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen options={{ title: team?.name ?? t('nav.team') }} />
       <View style={styles.header}>
         <View style={[styles.colorBand, { backgroundColor: team.color }]} />
@@ -275,7 +277,8 @@ function AddPlayerModal({
           </Pressable>
         </View>
 
-        <View style={styles.modalBody}>
+        <KeyboardAvoider>
+        <ScrollView style={styles.modalBody} contentContainerStyle={styles.modalBodyContent} keyboardShouldPersistTaps="handled">
           <View style={styles.row}>
             <View style={styles.numberInput}>
               <Text style={styles.fieldLabel}>{t('player.numberOnly')} *</Text>
@@ -328,7 +331,7 @@ function AddPlayerModal({
               </Pressable>
             ))}
           </View>
-        </View>
+        </ScrollView>
 
         <View style={styles.modalButtons}>
           <Button
@@ -340,6 +343,7 @@ function AddPlayerModal({
           />
           <Button label={t('player.done')} onPress={() => handleAdd(false)} loading={loading} style={styles.modalButton} />
         </View>
+        </KeyboardAvoider>
       </SafeAreaView>
     </Modal>
   );
@@ -463,7 +467,8 @@ const makeStyles = (a: AppTheme) => StyleSheet.create({
     color: a.success,
     marginTop: spacing.half,
   },
-  modalBody: { flex: 1, padding: spacing[5] },
+  modalBody: { flex: 1 },
+  modalBodyContent: { ...readableWidth, padding: spacing[5] },
   row: { flexDirection: 'row', gap: spacing[3], marginBottom: 0 },
   numberInput: { width: 72 },
   fieldLabel: {

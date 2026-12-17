@@ -8,7 +8,7 @@ import QRCode from 'react-native-qrcode-svg';
 import { getTournamentBundle, type TournamentBundle } from '../../../../src/services/tournamentService';
 import { matchTitle } from '../../../../src/features/tournament/display';
 import { encodeMatchQr, matchQrOf } from '../../../../src/features/tournament/matchQr';
-import { palette, spacing, radius, readableWidth } from '../../../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth, SCREEN_EDGES } from '../../../../src/theme/tokens';
 import { useThemedStyles, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
 
@@ -26,13 +26,13 @@ export default function TournamentMatchQrScreen() {
 
   const match = bundle?.matches.find((m) => m.id === matchId) ?? null;
   const qr = bundle && match ? matchQrOf(bundle, match) : null;
-  if (!bundle || !match || !qr) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle || !match || !qr) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   const r = qr.rules;
   const size = Math.min(width - 80, 320);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.title}>{matchTitle(match, bundle, t)}</Text>
         <View style={styles.teams}>

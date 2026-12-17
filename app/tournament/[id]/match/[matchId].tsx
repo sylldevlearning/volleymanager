@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '../../../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../../../src/components/ui/KeyboardAvoider';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatClock } from '../../../../src/i18n/format';
@@ -21,7 +22,7 @@ import { matchQrOf } from '../../../../src/features/tournament/matchQr';
 import type { SetScore, TournamentTeam } from '../../../../src/models/tournament';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../../src/theme/tokens';
 
 type Row = [string, string];
 
@@ -61,7 +62,7 @@ export default function TournamentMatchScreen() {
   const sets = useMemo(() => parseRows(rows), [rows]);
   const evaluation = useMemo(() => (rules ? evaluateScore(sets, rules) : null), [sets, rules]);
 
-  if (!bundle || !match || !rules) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!bundle || !match || !rules) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   const teamOf = (teamId: string | null) => bundle.teams.find((x) => x.id === teamId) ?? null;
   const home = teamOf(match.homeId);
@@ -141,8 +142,8 @@ export default function TournamentMatchScreen() {
   const forfeitTeam = teamOf(match.forfeitId);
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
+      <KeyboardAvoider>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <Text style={styles.title}>{matchTitle(match, bundle, t)}</Text>
           {time && match.court !== null && <Text style={styles.meta}>{t('tournament.score.scheduled', { time, court: match.court })}</Text>}
@@ -252,14 +253,13 @@ export default function TournamentMatchScreen() {
             </Pressable>
           </View>
         )}
-      </KeyboardAvoidingView>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
-  flex: { flex: 1 },
   scroll: { ...readableWidth, padding: spacing[4], paddingBottom: spacing[8] },
   title: { fontSize: font.title, fontFamily: 'Inter_700Bold', color: a.textPrimary },
   meta: { fontSize: font.body, fontFamily: 'Inter_400Regular', color: a.textSecondary, marginTop: spacing[1] },

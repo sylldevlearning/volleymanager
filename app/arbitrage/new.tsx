@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { Text, TextInput } from '../../src/components/ui/Text';
+import { KeyboardAvoider } from '../../src/components/ui/KeyboardAvoider';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,7 +23,7 @@ import { FORMAT_PROFILES, applyPreset, defaultArbitrageConfig, isOfficial, prese
 import { validateAdHocTeam, validateAdHocRules, type AdHocTeamDraft } from '../../src/utils/adHocSetupValidation';
 import { createAdHocMatch } from '../../src/services/adHocMatchService';
 import type { AdHocTeamInput } from '../../src/services/adHocMatchService';
-import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { Button } from '../../src/components/ui/Button';
@@ -139,9 +140,10 @@ export default function ArbitrageSetupScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       {/* What the format and the Leisure / Official rules change */}
       <Stack.Screen options={{ headerRight: () => <InfoTooltip textKey="help.arbitrageSetup" /> }} />
+      <KeyboardAvoider>
       <View style={styles.formatRow} accessibilityRole="radiogroup" accessibilityLabel={t('arbitrageSetup.format')}>
         {(['indoor_6v6', 'indoor_4v4', 'indoor_3v3', 'beach_2v2'] as MatchFormat[]).map((f) => (
           <Pressable
@@ -168,6 +170,7 @@ export default function ArbitrageSetupScreen() {
       <View style={styles.footer}>
         <Button label={t('arbitrageSetup.startMatch')} onPress={handleStart} loading={submitting} size="lg" />
       </View>
+      </KeyboardAvoider>
     </SafeAreaView>
   );
 }
@@ -234,7 +237,7 @@ function TeamTab({
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <FormField label={t('arbitrageSetup.teamName')} required>
         <TextInput
           style={styles.input}
@@ -401,7 +404,7 @@ function RulesTab({
   if (preset) return <SmallFormatRules format={format} config={config} onChange={onChange} labelKey={preset.labelKey} t={t} />;
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <Text style={styles.rulesPreset}>{t('arbitrageSetup.rulesPreset')}</Text>
 
       <Stepper label={t('arbitrageSetup.setsToWin')} value={config.setsToWin} min={1} max={5}
@@ -452,7 +455,7 @@ function SmallFormatRules({
   const switching = config.courtSwitch ?? null;
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <View style={styles.presetRow}>
         {(['leisure', 'official'] as const).map((p) => {
           const active = p === 'official' ? official : !official;

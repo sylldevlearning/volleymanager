@@ -9,7 +9,7 @@ import { getTournamentBundle, type TournamentBundle } from '../../../../src/serv
 import { roundSummary } from '../../../../src/features/tournament/phases';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../../src/theme/useAppTheme';
 import { font } from '../../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../../src/theme/tokens';
 
 /**
  * "Tour N terminé": ranking of the mixing round and the pools of the next one.
@@ -35,7 +35,7 @@ export default function TournamentRoundScreen() {
   const done = inRound.filter((m) => m.status === 'validated').length;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <Stack.Screen options={{ title: summary?.complete ? t('tournament.round.titleDone', { n }) : t('tournament.round.titleLive', { n }) }} />
       {bundle && summary && (
         <ScrollView contentContainerStyle={styles.scroll}>

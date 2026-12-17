@@ -25,7 +25,7 @@ import {
 import { InfoTooltip } from '../../src/components/ui/InfoTooltip';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { Button } from '../../src/components/ui/Button';
 
 type FormatOption = { id: MatchFormat; label: string };
@@ -93,7 +93,7 @@ export default function NewMatchScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <View style={styles.topBar}>
         <InfoTooltip textKey="help.newMatch" />
       </View>

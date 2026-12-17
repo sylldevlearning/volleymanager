@@ -11,7 +11,7 @@ import { dateFromTime, timeFromDate } from '../../../src/features/tournament/wiz
 import type { TournamentSchedule } from '../../../src/models/tournament';
 import { useThemedStyles, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
-import { spacing, radius, readableWidth } from '../../../src/theme/tokens';
+import { spacing, radius, readableWidth, SCREEN_EDGES } from '../../../src/theme/tokens';
 import { Button } from '../../../src/components/ui/Button';
 
 /** Courts and times changed during the day: matches still to play are placed again. */
@@ -27,7 +27,7 @@ export default function TournamentScheduleScreen() {
     getTournamentBundle(id).then((b) => setSchedule(b?.tournament.schedule ?? null));
   }, [id]);
 
-  if (!schedule) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  if (!schedule) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
 
   async function apply() {
     if (saving || !schedule) return;
@@ -43,7 +43,7 @@ export default function TournamentScheduleScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <Text style={styles.hint}>{t('tournament.scheduleScreen.hint')}</Text>
         <Stepper label={t('tournament.wizard.courts')} value={schedule.courts} min={1} max={20}

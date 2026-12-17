@@ -21,9 +21,11 @@ import {
   type ExportContent,
   type ExportFormat,
 } from '../../../src/features/tournament/exportDoc';
-import { palette, spacing, radius } from '../../../src/theme/tokens';
+import { palette, spacing, radius, SCREEN_EDGES } from '../../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../../src/theme/useAppTheme';
 import { font } from '../../../src/theme/typography';
+import { useOrientation } from '../../../src/hooks/useOrientation';
+import { exportLayout } from '../../../src/features/layout/landscapeScreens';
 
 /** Gives the shared file a readable name (mail attachment, Drive…). */
 async function renamed(uri: string, name: string): Promise<string> {
@@ -38,6 +40,7 @@ export default function TournamentExportScreen() {
   const colors = useAppTheme();
   const styles = useThemedStyles(makeStyles);
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { width, height } = useOrientation();
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [bundle, setBundle] = useState<TournamentBundle | null>(null);
@@ -92,60 +95,88 @@ export default function TournamentExportScreen() {
     }
   }
 
-  if (!bundle || !doc) return <SafeAreaView style={styles.container} edges={['bottom']} />;
+  const layout = exportLayout({ width, height });
+
+  if (!bundle || !doc) return <SafeAreaView style={styles.container} edges={SCREEN_EDGES} />;
+
+  const choices = (
+    <View style={styles.choices}>
+      <Text style={styles.label}>{t('tournament.export.content')}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+        {options.map((o) => <Chip key={o.id} label={o.label} active={content === o.id} onPress={() => setContent(o.id)} />)}
+      </ScrollView>
+      <Text style={styles.label}>{t('tournament.export.format')}</Text>
+      <View style={styles.chips}>
+        <Chip label={t('tournament.export.pdf')} active={format === 'pdf'} onPress={() => setFormat('pdf')} />
+        <Chip label={t('tournament.export.image')} active={format === 'png'} onPress={() => setFormat('png')} />
+      </View>
+      <Text style={styles.hint}>{t('tournament.export.hint')}</Text>
+      {imageTooTall && <Text style={styles.warning}>{t('tournament.export.imageTooTall')}</Text>}
+    </View>
+  );
+
+  // Preview — also the image that is shared
+  const preview = (
+    <ScrollView
+      ref={previewRef}
+      style={styles.preview}
+      contentContainerStyle={styles.previewContent}
+      onContentSizeChange={(w, h) => setContentSize({ w, h })}
+    >
+      <ExportView doc={doc} />
+    </ScrollView>
+  );
+
+  const footer = (
+    <View style={styles.footer}>
+      <Pressable
+        style={({ pressed }) => [styles.primary, pressed && styles.pressed, (busy || imageTooTall) && styles.disabled]}
+        onPress={share}
+        disabled={busy || imageTooTall}
+        accessibilityRole="button"
+      >
+        {busy ? (
+          <>
+            <ActivityIndicator color={colors.onFill} />
+            <Text style={styles.primaryText}>{t('tournament.export.preparing')}</Text>
+          </>
+        ) : (
+          <>
+            <Share2 size={18} color={colors.onFill} />
+            <Text style={styles.primaryText}>{t('tournament.export.share')}</Text>
+          </>
+        )}
+      </Pressable>
+    </View>
+  );
+
+  // Landscape (640 × 360 phone included): settings and Share in a side column,
+  // the preview keeps the full height. Portrait unchanged.
+  if (layout.direction === 'row') {
+    return (
+      <SafeAreaView style={[styles.container, styles.containerRow]} edges={SCREEN_EDGES}>
+        <View style={[styles.side, { width: layout.sideWidth }]}>
+          <ScrollView>{choices}</ScrollView>
+          {footer}
+        </View>
+        {preview}
+      </SafeAreaView>
+    );
+  }
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
-      <View style={styles.choices}>
-        <Text style={styles.label}>{t('tournament.export.content')}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          {options.map((o) => <Chip key={o.id} label={o.label} active={content === o.id} onPress={() => setContent(o.id)} />)}
-        </ScrollView>
-        <Text style={styles.label}>{t('tournament.export.format')}</Text>
-        <View style={styles.chips}>
-          <Chip label={t('tournament.export.pdf')} active={format === 'pdf'} onPress={() => setFormat('pdf')} />
-          <Chip label={t('tournament.export.image')} active={format === 'png'} onPress={() => setFormat('png')} />
-        </View>
-        <Text style={styles.hint}>{t('tournament.export.hint')}</Text>
-        {imageTooTall && <Text style={styles.warning}>{t('tournament.export.imageTooTall')}</Text>}
-      </View>
-
-      {/* Preview — also the image that is shared */}
-      <ScrollView
-        ref={previewRef}
-        style={styles.preview}
-        contentContainerStyle={styles.previewContent}
-        onContentSizeChange={(w, h) => setContentSize({ w, h })}
-      >
-        <ExportView doc={doc} />
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <Pressable
-          style={({ pressed }) => [styles.primary, pressed && styles.pressed, (busy || imageTooTall) && styles.disabled]}
-          onPress={share}
-          disabled={busy || imageTooTall}
-          accessibilityRole="button"
-        >
-          {busy ? (
-            <>
-              <ActivityIndicator color={colors.onFill} />
-              <Text style={styles.primaryText}>{t('tournament.export.preparing')}</Text>
-            </>
-          ) : (
-            <>
-              <Share2 size={18} color={colors.onFill} />
-              <Text style={styles.primaryText}>{t('tournament.export.share')}</Text>
-            </>
-          )}
-        </Pressable>
-      </View>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
+      {choices}
+      {preview}
+      {footer}
     </SafeAreaView>
   );
 }
 
 const makeStyles = (a: AppTheme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: a.background },
+  containerRow: { flexDirection: 'row' },
+  side: { borderRightWidth: 1, borderRightColor: a.backgroundElevated },
   choices: { padding: spacing[4], paddingBottom: spacing[2], gap: spacing[2] },
   label: { fontSize: font.label, fontFamily: 'Inter_600SemiBold', color: a.textSecondary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2] },

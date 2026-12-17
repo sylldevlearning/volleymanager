@@ -10,7 +10,7 @@ import { createMatchFromQr } from '../src/services/qrMatchService';
 import { QrScanner } from '../src/components/qr/QrScanner';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../src/theme/useAppTheme';
 import { font } from '../src/theme/typography';
-import { spacing, radius } from '../src/theme/tokens';
+import { spacing, radius, SCREEN_EDGES } from '../src/theme/tokens';
 
 /** Referee: reads the "QR du match" of a tournament and opens a filled quick match. */
 export default function ScanMatchQrScreen() {
@@ -49,7 +49,7 @@ export default function ScanMatchQrScreen() {
   const r = scanned?.rules;
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       {!scanned && !error ? (
         <QrScanner aim={t('scan.aim')} onScan={handleScan} active={!scanned && !error} />
       ) : (

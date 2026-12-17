@@ -20,6 +20,7 @@ import { createPlayer } from '../../services/playerService';
 import type { Player } from '../../models/player';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../theme/useAppTheme';
 import { MODAL_ORIENTATIONS } from '../../hooks/useOrientation';
+import { SCREEN_EDGES } from '../../theme/tokens';
 
 interface ScannerSheetProps {
   visible: boolean;
@@ -185,7 +186,7 @@ export function ScannerSheet({
       presentationStyle="pageSheet"
       onRequestClose={handleClose}
     >
-      <SafeAreaView style={styles.container} edges={['bottom']}>
+      <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
         {/* Header */}
         <View style={styles.header}>
           <Text style={styles.title}>{t('scanner.title')}</Text>

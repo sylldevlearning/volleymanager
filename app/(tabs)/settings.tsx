@@ -17,7 +17,7 @@ import { isPrivacyOptionsRequired, openPrivacyOptions } from '../../src/features
 import type { Appearance } from '../../src/theme/colors';
 import { DriveBackupSection } from '../../src/components/settings/DriveBackupSection';
 import { isDriveAvailable } from '../../src/features/backup/googleAccount';
-import { palette, spacing, radius, readableWidth } from '../../src/theme/tokens';
+import { palette, spacing, radius, readableWidth, SCREEN_EDGES } from '../../src/theme/tokens';
 import { useThemedStyles, useAppTheme, type AppTheme } from '../../src/theme/useAppTheme';
 import { font } from '../../src/theme/typography';
 import { MODAL_ORIENTATIONS } from '../../src/hooks/useOrientation';
@@ -76,7 +76,7 @@ export default function SettingsScreen() {
   const languageChoices: LanguagePreference[] = ['system', ...LANGUAGES.map((l) => l.code)];
 
   return (
-    <SafeAreaView style={styles.container} edges={['bottom']}>
+    <SafeAreaView style={styles.container} edges={SCREEN_EDGES}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
       <View style={styles.topBar}>
         <InfoTooltip textKey="help.settings" />
